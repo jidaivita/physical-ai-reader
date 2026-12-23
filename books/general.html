@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132e38"><title>物理智能研读室 · 三十篇中文讲义</title>
+<style>:root{--ink:#152f39;--sub:#526971;--paper:#f8f8f4;--rule:#dce3df;--teal:#006f66;--pale:#e5f4ee;--orange:#b05226;--amber:#fff3e7;--rail:264px;--fs:16px;--ser:"Songti SC","STSong","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs)/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button{border:none;padding:0;background:none;cursor:pointer;font-size:14px;font-weight:500;line-height:1.45;transition:background .15s,color .15s,border-color .15s}
+button:disabled{opacity:.4;cursor:default}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #d7864b;outline-offset:3px}
+::selection{background:#a9e5d6;color:#0f3538}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.38;letter-spacing:-.025em}
+h1{font:800 clamp(29px,2.62vw,42px)/1.36 var(--ser);letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:1.35em}h3{font-size:1.1em}p+p{margin-top:.7em}
+.row,.between,.tools,.flag,.link,.brand,.btn,.meta,.navbtn,.num,.search{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between;flex-wrap:wrap}.wrap,.meta,.tools{flex-wrap:wrap}.grid{display:grid;gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.muted,.meta,small,.tiny{color:var(--sub)}small,.tiny,.meta{font-size:13px;line-height:1.65}
+.icon,.search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:fixed;top:-100px;z-index:30;background:white}.skip:focus{top:12px;left:12px}
+#side{position:fixed;left:0;top:0;bottom:0;width:var(--rail);background:#122e39;color:#e2ebec;display:flex;flex-direction:column;z-index:12}
+#side header{padding:26px 20px 12px}.brand{font-size:18px;line-height:1.45;font-weight:650;letter-spacing:.03em;color:white}.brand small{display:block;font-size:11px;letter-spacing:.14em;margin-top:2px;font-weight:400;color:#acbec2}
+.search{margin:25px 0 14px;padding:8px 10px;background:#233f49;border:1px solid #39545d;border-radius:8px;font-size:13px;color:#c5d6d9}.search:focus-within{outline:1px solid #9dd8cc}.search input{background:none;outline:none;border:none;width:0;flex:1;padding:0;color:white;line-height:1.8}.search input::placeholder{color:#afc3c9}kbd{border:1px solid #557079;color:#a3bbc1;border-radius:4px;padding:0 5px}
+#filters{gap:3px}#filters button{flex:1;padding:6px 0;color:#b8cbce;font-size:13px;border-radius:6px}#filters button.on{background:#36535c;color:white}
+#list{padding:0 13px 18px;overflow:auto;scrollbar-color:#49646b transparent;scrollbar-width:thin;flex:1}
+#list details{border-bottom:1px solid #29454f;padding:4px 0}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+#list summary{padding:12px 7px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+#list summary .icon{width:15px;margin-left:auto;transform:rotate(-90deg);color:#94adb2}#list details[open] summary .icon{transform:none}
+.roman{color:#8bd1c1;font:600 12px Georgia;min-width:18px;letter-spacing:.03em}
+.entry{display:flex;align-items:center;text-align:left;color:#c5d6d9;width:100%;border-radius:7px;padding:10px 8px;gap:8px;font-weight:400;font-size:13.5px;margin-bottom:2px}
+.entry:hover,#filters button:hover{background:#24434f}.entry.active{color:#fff;background:#26535a;font-weight:600;box-shadow:inset 3px 0 #8ee1c8}.entry em{margin-left:auto;font-style:normal;color:#93dfc9}.entry b{font:12px ui-monospace,monospace;color:#91afb7}.entry.active b{color:#a8efd8}
+#progress{border-top:1px solid #32505a;padding:17px 22px 21px;font-size:12px;color:#c5d8dc}.track{height:5px;border-radius:3px;background:#35525a;overflow:hidden;margin-top:9px}.track span{display:block;height:100%;background:#93e1c6}
+#close,#menu,#veil{display:none}#shell{margin-left:var(--rail)}
+#top{height:64px;padding:0 clamp(20px,4.8vw,74px);position:sticky;top:0;display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--rule);background:rgba(248,248,244,.96);backdrop-filter:blur(10px);z-index:6}
+#top>div{display:flex;gap:22px;align-items:stretch}
+.navbtn{color:var(--sub);border-bottom:2px solid transparent;gap:7px;white-space:nowrap}.navbtn.on{color:var(--teal);font-weight:620;border-color:var(--teal)}.navbtn:hover,.textbtn:hover{color:var(--teal)}
+#main{max-width:1130px;margin:auto;padding:36px clamp(25px,4.8vw,74px) 72px;outline:none}
+.hero{display:grid;grid-template-columns:1fr 23%;gap:25px;align-items:center;margin-bottom:22px}
+.hero .art{width:100%;max-width:230px;justify-self:end}
+.flag{font-size:13px;letter-spacing:.05em;font-weight:600;color:var(--teal);margin-bottom:13px;gap:11px;flex-wrap:wrap}.flag i{width:24px;height:1px;background:var(--teal)}
+.lead{font-size:1.05em;color:#324f58;line-height:1.85;margin-top:14px;max-width:46em}
+.tag{background:var(--pale);color:var(--teal);display:inline-block;border-radius:5px;padding:3px 8px;font-size:12px;letter-spacing:.025em;font-weight:550}.tag.warm{color:var(--orange);background:var(--amber)}
+.proof{display:flex;align-items:flex-start;gap:10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0;flex-wrap:wrap;font-size:14px;line-height:1.72}
+.proof a,.textbtn,.link{color:var(--teal);font-weight:550;font-size:14px}.proof a{display:inline-flex;align-items:center;gap:6px}.proof .muted{font-size:13px}
+.tools{margin:15px 0 0;gap:8px}
+.btn,.link{justify-content:center;gap:6px;display:inline-flex}
+.btn{border:1px solid #ccd9d5;border-radius:8px;color:#294651;background:#ffffffa8;padding:9px 14px;line-height:1.5;font-size:14px}
+.btn:hover:not(:disabled),.btn.on{background:var(--pale);color:var(--teal);border-color:#87c6b8}.btn.solid{background:var(--teal);color:white;border-color:var(--teal)}.btn.solid:hover{background:#005950;color:white}.btn.sm{padding:6px 10px;font-size:13px}
+.tools .sp{margin-left:auto}
+.jump{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:15px}.jump button{font-size:13px;color:var(--sub);border-bottom:1px dashed #c1cece}.jump button:hover{color:var(--teal)}
+section{margin-top:36px;scroll-margin-top:85px}.sectionHead{display:flex;align-items:center;gap:9px;margin-bottom:16px;flex-wrap:wrap}
+.sectionHead:before{content:"";width:4px;height:19px;background:var(--teal);border-radius:4px}.sectionHead .tiny{margin-left:auto}
+.box{border-radius:14px;border:1px solid var(--rule);background:#fff;padding:22px 24px}
+#flow{margin-top:28px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lane{--fg:var(--teal);--bg:var(--pale);--edge:#c0dfd5}.lane.second{--fg:#985022;--bg:#fdf0df;--edge:#eed8bf}
+.lane h4{font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--fg);margin-bottom:11px}
+.nodes{display:flex;gap:15px}
+.node{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;flex:1;background:var(--bg);color:var(--fg);border:1px solid var(--edge);border-radius:9px;min-height:82px;padding:9px 4px;font-size:14px;font-weight:600;text-wrap:balance}
+.node b{font:600 12px ui-monospace,monospace;opacity:.8;letter-spacing:.07em}
+.node:not(:last-child):after{content:'→';position:absolute;left:calc(100% + 1px);font-size:14px;color:var(--fg);width:15px;text-align:center;font-weight:500}
+.node.on{background:var(--fg);color:white;border-color:var(--fg)}.node:hover{box-shadow:0 0 0 2px var(--edge)}
+.stepBox{margin-top:18px;padding:18px 23px;border:1px solid #d6e1dd;border-radius:12px;background:white;box-shadow:0 3px 8px #193c3910}
+.stepBox .tag{font-size:13px}.stepBox h3{font-size:1.025em}.stepBox .between{margin-bottom:12px}
+.io{display:grid;grid-template-columns:1fr 2.12fr 1fr;gap:18px;line-height:1.75;font-size:.94em}
+.io>div+div{border-left:1px solid var(--rule);padding-left:18px}
+.io label,.eyebrow{display:block;color:var(--teal);font-size:12px;font-weight:650;letter-spacing:.06em;margin-bottom:5px}
+.nextline{margin-top:11px;font-size:13px;color:var(--sub)}
+.story{font-size:1.04em;line-height:1.92;margin:0 0 17px}.story .tag{margin-right:10px;vertical-align:2px}
+.explain{font-size:.97em;line-height:1.88}.explain b,.key b{margin-bottom:7px;display:block;color:var(--teal)}.explain:first-child b{color:var(--sub)}
+.key{background:#e7f1ed;padding:18px 23px;margin-top:15px;border-radius:10px;font-size:.96em}
+.terms{margin-top:14px;line-height:1.75;font-size:.93em;color:var(--sub)}.terms strong{color:var(--ink);margin-right:10px}
+#evidence .box h3{font-size:1em;margin:0 0 19px}
+.bars{display:grid;gap:13px}.bar{display:grid;grid-template-columns:155px 1fr 104px;align-items:center;gap:13px;font-size:14px}
+.bar .bg{background:#eff3f1;border-radius:4px;height:15px;overflow:hidden}.bar .fill{display:block;height:100%;background:#74b7aa;border-radius:4px}
+.bar .number{font-variant-numeric:tabular-nums;font-weight:650;font-size:16px;text-align:right}.bar small{font-size:12px;display:block}.bar.a .fill{background:#376d8c}.bar.b .fill{background:#cf7943}
+select,textarea{padding:8px 10px;border:1px solid #cfdbd7;border-radius:7px;max-width:100%;background:#fff;line-height:1.6;font-size:14px}
+select:focus,textarea:focus{outline:2px solid #6abaa8}select{min-height:36px}
+.delta{background:#f4f6f5;border-radius:9px;padding:12px 15px;margin-top:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.delta select{font-size:13px;max-width:180px}.delta b{font-size:15px}
+.interpret{margin-top:18px}.edge{font-size:.96em;margin-top:12px;color:#79431d;background:var(--amber);border-radius:9px;padding:13px 18px}
+.relbtn{display:block;text-align:left}.relbtn .num{color:var(--teal);font:600 14px ui-monospace,monospace}.relbtn h3{margin:10px 0 7px;font-size:1.16em}.relbtn p{font-size:14px;line-height:1.75;color:var(--sub)}
+.relbtn:hover,.choice:hover{border-color:#8bbdb0;background:#f4fbf7}
+.choice{width:100%;text-align:left;border:1px solid #d4dfdb;border-radius:9px;background:white;padding:13px 16px;font-size:.95em;line-height:1.58}
+.choice.active{background:var(--pale);border-color:#60ac9d;color:var(--teal)}.choice.wrong{background:#fff1e1;border-color:#d3a774;color:#854522}
+.answers{margin-top:14px;gap:10px}.answer:not(:empty){margin-top:15px;padding:12px 16px;background:#f2f6f4;border-radius:8px;font-size:.94em}
+.labrow{display:grid;grid-template-columns:128px 1fr;gap:14px}.labrow+.labrow{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}.labrow b{color:var(--teal);font-size:14px}
+.resource{padding-top:16px;border-top:1px solid var(--rule);margin-top:18px;font-size:.92em}.resource a{display:inline-flex;align-items:center;margin:8px 16px 0 0;font-size:14px}
+textarea{width:100%;resize:vertical;display:block;font-size:1em}.bottom{padding-top:20px;margin-top:22px;border-top:1px solid var(--rule)}
+footEr{font-size:12px;color:var(--sub);margin-top:32px;line-height:1.8}
+#toast{position:fixed;z-index:20;pointer-events:none;bottom:20px;left:50%;transform:translate(-50%,100px);background:var(--ink);color:white;padding:9px 20px;border-radius:10px;opacity:0;transition:.2s;font-size:14px}#toast.show{transform:translate(-50%,0);opacity:1}
+dialog{border:none;border-radius:18px;width:620px;max-width:94%;padding:25px;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#0d2938a1}
+#notes .box{white-space:pre-wrap;margin-top:12px;font-size:.93em}#notes a{display:block}
+.chapter{display:grid;grid-template-columns:170px 1fr;gap:16px;background:white;border:1px solid var(--rule);border-radius:13px;padding:18px}
+.chapter h3{font-size:1em}.chapter p{font-size:.94em;line-height:1.65;margin-bottom:8px}.pills{display:flex;gap:7px;flex-wrap:wrap}.pills button{font-size:13px;padding:7px 11px;background:var(--pale);color:var(--teal);border-radius:6px}.pills button:hover{background:#c7e7de}
+.crow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.crow>div{min-width:0}.crow select{width:100%}
+.compareSticky{position:sticky;top:63px;background:var(--paper);padding:14px 0;z-index:2}.clabel{color:var(--teal);font-weight:600;font-size:.92em;margin:18px 0 8px}.compareLine{padding:15px;border-radius:10px;background:white;border:1px solid var(--rule);font-size:.95em}.compareLine p{font-size:.95em}
+.demo{border-radius:14px;padding:20px 23px;background:#163740;color:#fafaf5}.demo small{color:#c2d6d4}.demo h3{margin:7px 0}.demo .btn{background:transparent;color:white;border-color:#5b7c81}.demo .btn.on{background:#b5eedb;color:#17413a;border-color:#b5eedb}
+.demo .out{margin-top:15px;background:#254954;border-radius:8px;padding:13px 16px;font-size:.95em}.demo input{accent-color:#90dfc4;max-width:100%}.demo .scale{display:flex;gap:3px;margin:13px 0}.scale i{height:23px;background:#95e4d4;flex:1;border-radius:2px}
+.demo strong{color:#abeed8}.demo .out strong{display:block;font-size:1.08em}.demo label{font-size:14px}.demo select{background:#204a56;border-color:#67868b}
+@media(min-width:1450px){#main{max-width:1190px}#top{padding:0 max(74px,calc((100% - 1042px)/2))}}
+@media(max-width:1190px){:root{--rail:232px}#main,#top{padding-left:32px;padding-right:32px}.hero{grid-template-columns:1fr 20%;gap:12px}#side header{padding:22px 14px 12px}#list{padding:0 10px 15px}.entry{font-size:13px}.lanes{gap:16px}.node{font-size:13px}.nodes{gap:13px}.node:not(:last-child):after{width:13px;font-size:12px}.brand{font-size:17px}#top>div{gap:17px}}
+@media(max-width:1020px){:root{--rail:265px}#side{transform:translateX(-104%);visibility:hidden}body.open #side{transform:none;visibility:visible}body.open #veil{display:block;position:fixed;inset:0;z-index:10;background:#0b222b88}body.open{overflow:hidden}#menu,#close{display:flex;align-items:center}#close{margin-left:auto;color:white;font-size:26px}#shell{margin:0}#main{max-width:930px}}
+@media(max-width:770px){.lanes{grid-template-columns:1fr;gap:16px}.node{min-height:63px;font-size:14px;gap:4px}.nodes{gap:18px}.node:not(:last-child):after{width:18px;font-size:14px}.hero{display:block}.hero .art{display:none}.io{grid-template-columns:1fr;gap:10px}.io>div+div{border:0;padding:0}.io label{display:inline-block;margin:0 10px 0 0}.two,.three{grid-template-columns:1fr}.grid{gap:12px}.bar{grid-template-columns:130px 1fr 92px;gap:9px}#top .icon{display:none}#menu .icon,#top .iconOnly .icon{display:block}.chapter{grid-template-columns:1fr;gap:8px}.labrow{grid-template-columns:1fr;gap:3px}}
+@media(max-width:580px){#main{padding:24px 17px 50px}#top{height:55px;padding:0 14px}#top>div{gap:14px}#top .navbtn{font-size:13px}#top .minor{display:none}.compareSticky{top:54px}.hero{margin-bottom:17px}h1{font-size:1.67em}.lead{font-size:1em}.flag{margin-bottom:10px;gap:7px;font-size:12px}.flag i{width:12px}.proof{gap:5px}.proof a{display:inline}.proof .icon{display:none}.tools{gap:7px}.tools .sp{margin:0}.btn{padding:8px 11px;font-size:13px}.btn.sm{font-size:12px}.jump{gap:12px}.sectionHead{margin-bottom:14px}.sectionHead h2{font-size:1.18em}.sectionHead .tiny{font-size:12px}.box,.demo,.stepBox{padding:16px}.node{font-size:13px}.stepBox .row{gap:6px}.bar{grid-template-columns:minmax(90px,40%) 1fr 74px;gap:6px;font-size:13px;line-height:1.45}.bar .number{font-size:14px}.bar small{font-size:11px}.delta{padding:10px;gap:6px}.delta select{max-width:100%;width:100%}.crow{gap:8px}.compareLine{padding:10px;font-size:14px}.crow select{padding:8px 5px;font-size:13px}.key{padding:15px}.labrow{font-size:.95em}section{margin-top:28px;scroll-margin-top:66px}.grid.answers{gap:8px}.brand{font-size:16px}.chapter{padding:16px}.edge{padding:13px}.hero p{margin-top:10px}}
+@media(max-width:375px){#top>div{gap:10px}.sectionHead .tiny{margin:0}.stepBox .between{gap:6px}.stepBox h3{font-size:.95em}.node{font-size:12px}#main{padding:20px 14px 40px}}
+@media print{#top,#side,.tools,.jump,.btn,.art,.delta,#personal,#toast{display:none!important}#shell{margin:0}#main{padding:0}.hero{display:block}.box,.stepBox,.demo,.chapter,.key,.choice{break-inside:avoid}.demo,.demo *{color:var(--ink)!important;background:white!important}body{font-size:12pt;background:white}section{margin-top:18px}.stepBox{box-shadow:none}*{print-color-adjust:exact}}
+.identity{display:block;text-align:left;color:#506972;font-size:13px;line-height:1.65;margin-top:8px}.identity span{color:var(--teal);white-space:nowrap}.identity:hover{text-decoration:underline}
+.sample{border-top:1px solid var(--rule);margin-top:13px;padding-top:11px;font-size:.9em;color:#405964;line-height:1.75}.sample b{color:#8a4d26;font-size:13px;margin-right:12px}
+[id^="quest"]{scroll-margin-top:80px}
+.relbtn .link{margin-top:10px}
+@media(max-width:580px){#top>div{gap:11px}#top .navbtn{font-size:12px}.identity{font-size:12px}.sample b{display:block}.jump{gap:10px}.hero{margin-bottom:12px}.lead{margin-top:8px}.bar .number{word-break:normal}.bar .number{white-space:normal}}
+@media(max-width:355px){#top>div{gap:8px}#top{padding:0 10px}}
+.cup p{margin:12px 0}.cup svg{max-width:620px;display:block;width:100%;margin:24px auto}.sliders{font-size:14px;margin-bottom:20px}.sliders input{display:block;accent-color:var(--teal);width:100%;margin:10px auto 0;cursor:pointer}.trackline{display:grid;grid-template-columns:70px 1fr 70px;gap:10px;font-size:14px;align-items:center;padding:7px 0}.ruler{height:15px;background:#edf1f0;position:relative}.ruler i{display:block;height:100%}.ruler em{position:absolute;left:66.6667%;top:-4px;height:23px;border-left:2px dashed #1c4244}.trackline span{text-align:right}.labBadge{display:flex;align-items:center;justify-content:space-between;color:#b5eddf;background:#1c424b;padding:10px 12px;margin:6px 0 8px;gap:6px;border-radius:8px;font-size:13px;width:100%}.labBadge.on,.labBadge:hover{background:#305960}
+/* 论文图解 */
+#visual{margin-top:21px;scroll-margin-top:82px}
+.viz{border-radius:16px;background:#fff;border:1px solid #cedcd8;overflow:hidden;box-shadow:0 4px 16px #0c3b3006}
+.vHead{padding:18px 21px 0;display:flex;gap:13px;align-items:center}
+.vHead h2{font-size:1.12em;letter-spacing:0}
+.vNo{color:#087366;font-weight:650;letter-spacing:.04em;font-size:12px;border-right:1px solid var(--rule);padding:2px 12px 2px 0;white-space:nowrap}
+.vZoom{margin-left:auto;color:var(--sub);font-size:13px;white-space:nowrap;padding:4px 6px}
+.vOptions,.vNav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.viz>.vOptions{padding:13px 20px 16px}
+.vOptions button,.vNav button{background:#f0f4f3;padding:6px 12px;color:#37565d;border:1px solid transparent;border-radius:7px;font-size:13px;line-height:1.4}
+.vOptions button:hover,.vNav button:hover,.vZoom:hover{color:var(--teal);background:#dceee9}
+.vOptions button[aria-pressed=true]{color:white;background:#145257}
+.vBody{display:grid;grid-template-columns:minmax(0,2.23fr) minmax(245px,1fr);gap:0;border-block:1px solid var(--rule);background:#f8fbfa}
+.vScene{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--rule);background:#eff6f5;min-width:0}
+.vScreen{width:100%;aspect-ratio:600/334;align-self:center;margin:auto}
+.plateSvg{width:100%;display:block;height:auto;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.vControl{display:flex;align-items:center;gap:13px;background:#e5f0ed;border-top:1px solid #cfdfd9;padding:9px 16px}
+.vTime{flex:1;min-width:0;max-width:100%;accent-color:#0c7468;cursor:ew-resize;height:22px;margin:0}
+.vPlay,.vSpeed{background:#fff;color:#134c4d;padding:5px 8px;border-radius:6px;min-width:67px;white-space:nowrap;font-size:13px;font-weight:580}
+.vPlay{color:white;background:#105b58}.vPlay:hover{background:#007262}.vSpeed{min-width:58px}.vSpeed:hover{color:#073337;background:#c5e8df}
+.vSecs{font-variant-numeric:tabular-nums;color:#35585e;font-size:12px;white-space:nowrap;min-width:58px;text-align:center}
+.vWords{display:flex;flex-direction:column;justify-content:center;padding:20px 22px;align-items:flex-start}
+.vWords .vLens{font-size:13px;font-weight:600;color:var(--teal);display:flex;align-items:center;gap:6px}
+.vLens:before{content:"";width:14px;height:2px;background:#398e82}
+.vWords h3{font-size:1.11em;margin:8px 0 10px;letter-spacing:0}
+.vWords p,.vDual p{font-size:.935em;color:#34515a;line-height:1.82}
+.vNav{margin-top:19px;gap:6px}
+.vNav:empty{display:none}.vNav button{font-size:12px;padding:5px 8px;background:#fff;border:1px solid #ccdcd8}
+.vNav .vAt{background:#d9eee5;color:#095d52;border-color:#86c5b8}
+.vFine{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;color:#536d73;font-size:12px;line-height:1.65}
+.vText{white-space:nowrap;color:#076c64;font-size:13px}
+.vText:hover{text-decoration:underline}
+#enlarge{max-width:min(96vw,1450px);max-height:95dvh;padding:0;margin:auto;width:100%;border-radius:16px;overscroll-behavior:contain}
+#enlarge::backdrop{background:#071e28cb}
+#enlarge .viz{border:none}
+#enlarge .vScreen{max-width:calc((95dvh - 220px)*600/334)}
+body:has(#enlarge[open]){overflow:hidden}
+.vFilters{margin:24px 0 16px}.vFilters .textbtn{background:transparent;color:var(--teal);margin-left:auto}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}
+.vTile{display:flex;flex-direction:column;overflow:hidden;text-align:left;border-radius:13px;background:white;border:1px solid #d2e1df}
+.vTile:hover{border-color:#47a799;box-shadow:0 5px 15px #0053490c}
+.vTile span{display:flex;width:100%;gap:7px;justify-content:space-between;padding:13px 17px 0}
+.vTile small{font-size:13px;color:var(--teal)}.vTile b{font-size:17px;padding:5px 17px 17px;line-height:1.65;font-weight:630}
+#toolshelf{display:flex;gap:8px;padding:0 16px}#toolshelf button{padding:10px 9px;justify-content:center}
+#toolshelf button.on{background:#97e1c8;color:#143c44}
+#vCompare{border-radius:12px;background:white;border:1px solid var(--rule);padding:18px 21px 14px}
+#vCompare>.vOptions{margin:14px 0 0}
+.vDual{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 0}
+.vDual>div{min-width:0}.vDual .plateSvg{border-radius:10px;margin-bottom:8px}
+#vCompare .vOptions button{padding:5px 9px}
+@media(min-width:1230px){.vBody{grid-template-columns:minmax(0,2fr) minmax(260px,1fr)}.vNav button{font-size:13px}.vWords{padding:23px 25px}}
+@media(max-width:1160px){.vHead{flex-wrap:wrap;gap:8px}.vBody{grid-template-columns:minmax(0,1.85fr) minmax(222px,1fr)}.vWords{padding:14px 16px}.vWords h3{font-size:1em}.vNav{margin-top:12px}.vControl{gap:8px;padding:9px 11px}.vWords p{font-size:.91em;line-height:1.75}}
+@media(max-width:820px){.vBody{grid-template-columns:1fr}.vScene{border-right:0;border-bottom:1px solid var(--rule)}.vWords{display:block;padding:15px 20px;min-height:165px}.vWords .vLens{display:none}.vWords h3{margin:0 0 6px}.vNav{margin-top:10px}.vOptions button,.vNav button{padding:7px 11px}.vScreen{max-width:610px}.vHead h2{order:3;flex-basis:100%}.vNo{border:0}.vZoom{padding:1px 3px}.vTile b{font-size:15px}.vTile span{padding:10px 12px 0}.vTile b{padding:6px 12px 13px}.vTile small{font-size:12px}}
+@media(max-width:600px){.gallery{grid-template-columns:1fr;gap:18px}.vTile b{font-size:17px}.vHead{padding:12px 14px 0;gap:6px}.vHead h2{font-size:1em}.vOptions button{font-size:12px;padding:6px 8px}.viz>.vOptions{padding:10px 13px 12px;gap:5px}.vWords{padding:13px 14px;min-height:0}.vWords p{font-size:.89em}.vFine{padding:10px 14px;align-items:flex-start;flex-wrap:wrap;gap:5px}.vFine .vText{font-size:12px}.vControl{padding:8px 9px;gap:6px}.vPlay,.vSpeed{font-size:12px;padding:5px;min-width:54px}.vSpeed{min-width:47px}.vSecs{font-size:11px;min-width:54px}.vNav button{padding:5px 8px}.vNav{gap:5px}.vFilters .textbtn{margin-left:0}#vCompare{padding:13px}.vDual{grid-template-columns:1fr}.vDual p{font-size:14px}#enlarge{max-width:100vw;width:100vw}#enlarge .vScreen{max-width:none}#enlarge .viz{border:0}#visual{scroll-margin-top:66px}}
+@media(max-height:500px){#enlarge .vScreen{max-width:none}#visual{scroll-margin-top:60px}.vHead{padding-top:12px}#enlarge{max-height:100dvh;max-width:100vw}}
+@media print{.vOptions,.vControl,.vNav,.vText,.vZoom{display:none}.viz{break-inside:avoid}.vHead{padding-bottom:10px}}
+.vViewport{width:100%;min-width:0;margin:auto}
+.vDetail{display:none;font-size:13px;white-space:nowrap;color:var(--teal);margin-left:auto;padding:4px 6px}
+#enlarge .vDetail{display:block}
+#enlarge .vZoom{margin-left:0}
+#enlarge .vMagnified{overflow-x:auto;overscroll-behavior-x:contain}
+#enlarge .vMagnified .vScreen{max-width:none;width:max(580px,135%)}
+#enlarge .vDetail[aria-pressed=true]{background:#d7eee4;border-radius:5px}
+.vPaths{gap:8px;margin-bottom:19px}.vPaths small{margin-right:6px;color:#537175;font-size:13px}
+.vPaths button{background:#fff;border-color:#c9dcd8}
+.vFilters{margin-bottom:13px}
+.vGuide,.vFollow{background:#eaf5f0;padding:14px 17px;display:flex;align-items:center;gap:15px;justify-content:space-between;color:#174841}
+.vGuide{margin-bottom:21px;border-radius:11px}.vFollow{border-bottom:1px solid #d5e5dd}
+.vGuide p,.vFollow p{font-size:14px;line-height:1.7;margin:3px 0 0}
+.vGuide b,.vFollow small{font-size:13px;font-weight:650;color:#0d7567}
+.vGuide button,.vFollow button{border-radius:7px;font-size:13px;white-space:nowrap;line-height:1.4;padding:8px 12px;color:white;background:#105552}
+.vGuide button:hover,.vFollow button:hover{background:#0e7567}
+.vWays{display:flex;align-items:center;gap:6px}
+.vFollow button:not(:last-child){color:#1b605a;background:transparent}.vFollow button:not(:last-child):hover{background:#d5eee7}
+@media(max-width:700px){.vGuide,.vFollow{align-items:start;flex-direction:column;gap:10px;padding:12px 14px}.vPaths{gap:6px}.vPaths small{flex-basis:100%}.vGuide button,.vFollow button{padding:6px 9px}.vGuide p,.vFollow p{font-size:13px}.vDetail{padding:2px 5px;font-size:12px}}
+@media print{.vDetail,.vWays{display:none}}</style></head>
+<body><a href="#main" class="skip">跳到正文</a><div id="veil"></div>
+<aside id="side"><header><div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 3 36 12 20 21 4 12Z" fill="#8bdbcc" stroke="#8bdbcc"/><path d="M4 17v10l16 9 16-9V17M20 26v10"/><circle cx="20" cy="12" r="3.5" fill="#16323d" stroke="none"/></svg><div>物理智能研读室<small>三十篇论文 · 中文精读</small></div><button id="close" data-act="close" aria-label="关闭目录">×</button></div>
+<div class="search"><svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg><input id="search" type="search" aria-label="搜索论文" placeholder="搜问题、模型或编号"><kbd>/</kbd></div><div id="filters" class="row"></div></header>
+<div id="toolshelf"><button class="labBadge" id="atlasLink" data-v="atlas">图解索引 ↗</button><button class="labBadge" id="cupLink" data-act="cup">蓝杯实验</button></div><nav id="list" aria-label="论文目录"></nav><div id="progress"></div></aside>
+<div id="shell"><div id="top"></div><main id="main" tabindex="-1"></main></div><div id="toast" role="status"></div>
+<dialog id="enlarge" aria-label="放大图解"></dialog><dialog id="notes"></dialog><noscript>请在浏览器中打开并启用脚本，也可以阅读配套的中文讲义。</noscript>
+<script id="content" type="application/json">[{"sample":["两只杯子挨在一起","训练照片里，标注者把蓝杯和杯柄所在区域作为答案。","整图编码仍包含邻近的白杯，指令指出要操作蓝色那只。","手伸对了方向，重建却缺少杯柄，模型还会因漏掉局部细节收到误差信号。","桌上两杯交换位置，模型只能看到新照片和文字。","若特征保留了杯柄的朝向，动作就有机会在正确的一侧闭合夹爪。","先查第一下伸向哪只杯子，再查最后能否把它放稳。"],"ref":["重建式视觉语言动作模型如何改善机器人感知","ReconVLA"],"n":1,"id":"01","name":"目标区域重建","q":"能指认蓝杯，为什么还会抓错？","tag":"局部重建监督","en":"ReconVLA","src":"https://arxiv.org/html/2508.10333v1","cite":"https://arxiv.org/html/2508.10333v1#:~:text=Table%202","url":"https://arxiv.org/abs/2508.10333","title":"让机器人重建自己应该关注的区域","credit":"宋文轩第一作者，香港科技大学（广州）等。2026 年人工智能学会杰出论文奖","res":[["杰出论文奖，见第 49 页","https://aaai.org/wp-content/uploads/2026/01/AAAI-26-Opening-Ceremony.pdf#page=49"],["作者方法图","https://zionchow.github.io/ReconVLA/"],["作者公开仓库","https://github.com/OpenHelix-Team/ReconVLA"]],"core":"让模型在练动作时还要还原目标附近的图像，迫使它把小物体的细节保留下来。真正检验这招的办法，是把重建范围换掉。","story":"桌上有十只杯子。机器人回答“蓝杯在左边”，手却伸向隔壁的白杯。语言答案只需大致方位，夹爪需要杯沿和把手精确到能下手的位置。","old":"只用专家动作训练，模型即使盯着固定桌角也可能学到一条常用轨迹。另一条路是先让模型说出目标框，再把框传给控制器。框一旦画偏，后面的动作也可能偏。","new":"作者把定位要求放进训练任务。负责动作的特征还得让另一个模块复原目标局部。整张图里墙面占了大半，单独考杯子附近，就把学习重点移到了交互区域。","terms":["监督信号","训练时用什么判定模型答得好不好。这里除了动作误差，还有局部图像的重建误差。","隐式定位","特征里包含物体的位置和形状，执行时不必先输出一对坐标。"],"phase":["训练 · 给视觉出一道附加题","执行 · 保留会找目标的策略"],"steps":[["圈出交互区","多视角示范、指令、操作目标","在训练样本中确定与操作最相关的局部区域。这里的“注视”指图像里的监督区域，不要求机器人有眼动传感器。","目标区域与专家动作"],["提取共同特征","画面和语言","视觉语言模型把“蓝色”和图中的局部联系起来。让同一份视觉信息既能供控制使用，也能供重建使用。","带指令条件的视觉表示"],["同时交两份答案","视觉表示、带噪局部图像表示","重建分支学习去除噪声，动作分支学习模仿示范。局部还原不准时，误差信号会推动共享特征保留细节。","更新后的模型参数"],["看新桌面","新图像和“拿蓝杯”","用训练好的视觉模块处理新画面。测试时不需要人替它提供正确的杯子局部作为答案。","当前场景特征"],["生成动作","特征和任务指令","动作分支依据目标相关特征产生控制输出。重建的价值主要在训练阶段，不需要把一张重建图交给外部程序定位。","机械臂控制信号"],["观察下一步","机器人执行后的新画面","重新读取杯子相对夹爪的位置，继续控制。连续任务要看后面的放置是否也顺利，不能只查第一下。","连续完成的任务数"]],"key":["动作学得好 ＋ 目标细节还原得好","把重建当作教师出的附加题。若重建桌布也能带来同样提升，说明“特意关注目标”这个解释还不够强。因而全图重建是有价值的对照。"],"caption":"表 2 · 三个场景训练后转到未见场景，连续完成五项的比例","unit":"%","bars":[["只学动作","49.0","无额外预训练"],["普通重建","46.5","无额外预训练"],["目标区重建","58.2","无额外预训练"],["再加预训练","64.1","完整方法"]],"read":"第二、三行训练条件最接近，换成目标区域后提高 11.7 个百分点。普通重建甚至低于只学动作，说明增加一道训练题并不自动有益。","limit":"首尾同时改变了重建方式和预训练。这里统计的是五项连续成功，不能把差值说成定位精度直接提高了这么多。","what":["如果模型忙着还原无关物体呢？","还原整张桌面","大面积背景也能贡献很多误差，优化目标可能偏向墙面和纹理。","只还原杯子附近","更重视目标细节，但抓取还需要障碍物位置。可尝试逐步扩大区域，找出丢失上下文的代价。"],"quiz":["想单独测预训练的作用，应该比较哪两行？","目标区重建和完整方法","只学动作和完整方法","前一组保留相同的重建范围，只切换预训练。两项以上同时变动就无法单独归因。"],"lab":["把两个杯子交换位置，保持指令不动，检查手是否跟着蓝杯走。","保持光照和相机不变，分别记第一次伸手选对杯子的比例和最后入篮率。","如果目标选对而入篮仍差，应把精力转向抓后姿态和控制。"],"rel":["24","简单策略也能拿高分时，怎样排除场景记忆？","08","还原局部是一种约束，另一种办法是直接预测未来特征。"],"quick":["从普通重建换成目标区域重建，连续五项成功率高出 11.7 个百分点。","这是连续成功率，无法直接量出定位精度。","当前图像","目标局部监督","精细动作"],"access":"八张 80 吉字节加速卡是官方训练示例。普通电脑先检查局部裁剪和评测设置。","loc":"作者方法图。区分训练时提供的目标、部署时看到的画面，以及真实抓取是否改善。"},{"sample":["机械臂等不等下一批命令","把时刻零的桌面照片，对到之后十个控制时刻的示范上。","提炼“蓝杯、手在左、夹爪已张开”等与任务相关的信息。","从一段杂乱的动作逐步接近示范里的伸手与闭合轨迹。","假设每秒执行二十步，十步动作可撑半秒。","剩六步就开始计算，可用时间约三百毫秒。","计算加传输若用三百五十毫秒，理想化估计仍会空等五十毫秒。"],"ref":["面向低成本与高效率机器人的视觉语言动作模型","SmolVLA"],"n":2,"id":"02","name":"小型动作策略","q":"控制机器人，一定需要庞大的模型吗？","tag":"紧凑策略与异步推理","en":"SmolVLA","src":"https://arxiv.org/html/2506.01844v1","cite":"https://arxiv.org/html/2506.01844v1#:~:text=Table%202","url":"https://arxiv.org/abs/2506.01844","title":"一台普通设备能带动多小的机器人策略","credit":"抱抱脸开源机器人团队，2025.06。可动手","res":[["官方模型卡","https://huggingface.co/lerobot/smolvla_base"]],"core":"把“理解画面”和“生成连续动作”交给不同部分，再让计算和执行交叠。判断模型是否够用，需要同时看任务成绩和机器人等待的时间。","story":"蓝杯就在手边。大模型想出了漂亮的抓法，机械臂却走两步停一下。问题可能出在每次等下一批动作算完，而非夹爪不会抓。","old":"直接调用完整视觉语言模型，再逐条生成控制信号，计算可能赶不上机器人。一次生成很多步能省计算，但执行太久不看新画面，杯子移动时又来不及修正。","new":"作者利用紧凑视觉语言骨干、减少视觉标记，并安排较小的动作专家生成动作块。运行时可以一边消费上一批动作，一边请求下一批。","terms":["动作块","模型一次提出未来若干个控制时刻的动作。生成长度和实际连续执行长度可以不同。","异步推理","机器人与模型计算各有自己的节奏，靠暂存的动作衔接，不必每次都等对方结束。"],"phase":["训练 · 学会生成一段动作","执行 · 边走边算"],"steps":[["整理示范","多种低成本机械臂的社区记录","把图像、指令、关节状态和后续动作按时间配好。对齐动作起点比随意抽一张相邻图片更重要。","同一时刻的观测和目标动作段"],["压缩视觉信息","不同相机画面、文字和当前状态","通过小型视觉语言模型提取特征，减少要传递的视觉标记和计算层。动作专家读取这些条件。","简化的任务上下文"],["学习修正方向","真实动作段和随机噪声","在噪声与真实动作之间取中间样本，让动作专家学习朝目标动作移动的方向，多次修正形成连贯轨迹。","可生成连续动作的策略"],["装入第一段","实时图像、指令和机器人状态","根据新场景提出若干步动作，按执行时间排进队列。第一段生成前仍要等待。","待执行的动作队列"],["提前请求","剩余动作数量和新观测","队列尚未耗尽时发出下一次请求，给模型留出计算时间。越早请求，使用的观测可能越旧。","下一段计算与当前动作并行"],["接续与纠偏","新动作段和当前控制时钟","按时序衔接计划，及时淘汰过时动作。通过观察是否卡顿、是否追回被碰动的杯子判断效果。","实际任务时间与成败"]],"key":["可用缓冲时间 ＝ 剩余动作步数 ÷ 每秒执行步数","举个例子，每秒 20 步，队列还剩 6 步，约有 0.3 秒准备下一段。即使推理只需 0.2 秒，加上传输和预处理仍可能来不及。"],"caption":"表 2 · 四套语言操作任务的平均成功率，未用机器人预训练的同系列模型","unit":"%","bars":[["约 2.4 亿参数","82.75","小档"],["约 4.5 亿参数","87.3","中档"],["约 22.5 亿参数","88.75","大档"]],"read":"从中档到大档，参数变为五倍，平均成功率增加约 1.45 个百分点。这提示先在目标任务上量清收益，再决定是否扩大模型。","limit":"这是容量对照，不能用它证明异步更快。另一套任务的差距更大，低成本方案是否足够取决于任务分布。","what":["下一批动作何时开始算？","最后一步执行完","画面新，但下一次推理期间机械臂可能停顿。","还剩六步","能用缓冲覆盖延迟。若杯子突然移动，早算的动作可能需要废弃。"],"quiz":["同样的成功率，怎样知道异步是否值得？","同时记录空等时长与目标移动后的纠偏延迟","只比较参数量","队列改变的是时间安排，吞吐量和对新信息的反应都要测。"],"lab":["用模型卡的一批录制数据做推理，改为不同长度的模拟队列。","固定观测序列和策略，记录首次输出耗时、队列耗尽次数和过时动作数。","若总时间减少但纠偏变差，应缩短提前量，另做闭环验证。"],"rel":["01","压缩输入前，先问目标的小细节能不能丢。","04","在更大规模上，动作还可以改变整个预训练过程。"],"quick":["参数增至中档的五倍，四组平均成功率多 1.45 个百分点。","容量实验没有测量异步等待时间。","多路观测","动作队列","连续控制"],"access":"模型、样本和单批次示例包含无独立显卡的执行路径。给定一段录制观测，查输入形状、输出动作长度和耗时，先不接真机。能输出动作不代表任务成功，普通处理器速度待测。","loc":"官方模型卡中的单批次推理，先看一段图像和指令如何变成动作序列。"},{"sample":["桌子两侧的两台机械臂","甲的“向前”朝北，乙的“向前”朝南。","同一段人手向北推杯，甲可能前伸，乙反而需要往回收。","先把两段动作都标到同一桌面方向，才看得出在完成相同的推杯意图。","新相机搬到东侧，先确定照片里的左边对应桌面哪一侧。","根据当前手臂安装方向，把期望的北向位移换回本机指令。","先只换相机，再只换手臂，区分视觉偏差与身体适配错误。"],"ref":["千问机器人操作技术报告，数据对齐如何释放规模效应","Qwen-RobotManip"],"n":3,"id":"03","name":"让动作说同一种话","q":"十台机器人做同一件事，数据能直接合在一起吗？","tag":"跨机器人对齐","en":"Qwen-RobotManip","src":"https://arxiv.org/html/2606.17846v1","cite":"https://arxiv.org/html/2606.17846v1#:~:text=Table%201","url":"https://arxiv.org/abs/2606.17846","title":"千问机器人操作报告，数据怎样先对齐再扩充","credit":"阿里巴巴千问团队，2026.06，技术报告","res":[["官方说明","https://github.com/QwenLM/Qwen-RobotManip"]],"core":"混在一起的轨迹可能互相矛盾。先把机器人的观察、运动和行为含义对齐，规模才有机会变成可迁移的经验。","story":"你示范“往我这边推杯子”，换到桌对面的人照抄手的方向，杯子却被推远。同一个“向前”可能属于相机、操作者或机械臂的坐标系。","old":"文字资料可以共享词表。机器人数据连动作的维数、朝向、相机视角和时间间隔都可能不同。只把短向量补零到同一长度，并不会让第一个数字表示同一种运动。","new":"千问团队分别处理表征、运动与行为的兼容性，再利用人手视频构造多种机器人的操作轨迹。先想清楚哪些变化可以共享、哪些还得交给具体机器人处理。","terms":["本体","机器人的机械结构、关节与传感器组成的身体。相同末端位移可能需要完全不同的关节动作。","重定向","把原示范的意图与轨迹转成另一种身体可以实现的运动，通常还要检查是否够得着。"],"phase":["训练 · 统一多源示范","执行 · 还原到目标机器人"],"steps":[["查清动作含义","单臂、双臂、移动平台和人手记录","检查每条记录是哪只手、相机怎样看、哪段动作对应哪张图。即使维数相同，也先核对单位和参考系。","可解释的数据来源"],["转换人类经验","人手轨迹与目标机器人的结构","把人手操作映射给多种平台。人手能自然绕过杯把，机械夹爪却可能够不到，转换会带来新的筛选问题。","合成机器人示范"],["对齐后训练","机器人记录、转换所得示范、视觉语言数据","让模型同时学习可共享的任务含义和对应的运动表示。利用辅助视觉任务为动作生成补充空间线索。","通用操作策略"],["读新场景","相机、指令、当前机器人状态","识别场景中谁是目标、当前可用的手在哪里。把观测按训练时约定的接口整理。","机器人相关的上下文"],["产生可执行动作","任务上下文","策略生成动作，经过目标平台的动作接口落到具体控制量。共享高层规律不意味着所有机器人的关节命令完全相同。","一段控制命令"],["分开验证迁移","任务表现和环境记录","分别换指令、换场景、换身体。只有最后一种直接考察动作规律是否跨过了本体差异。","三种泛化表现"]],"key":["可共享的是动作的意义，仍需适配的是身体的限制","把“握住并抬高十厘米”看作任务目标。要用几根手指、腕关节转多少、能不能避开篮沿，仍需具体执行系统处理。对齐减少矛盾，也可能掩盖任务差异。"],"caption":"表 1 · 预训练数据按来源归类，三类机器人记录合计为 11420 小时","unit":"小时","bars":[["机器人记录","11420","包含仿真和现实"],["原始人手","1933","人类示范"],["人手转机器人","24808","映射至十五种双臂平台"]],"read":"单臂 3808、双臂 6744、移动与人形 868 小时，合计 11420 小时。人手转出的轨迹时长更大。表中逐项相加约 3.82 万小时，同一个人手示范可能衍生多个版本。规模要连同来源一起读。","limit":"数据构成不能证明对齐有效。还要在总量和目标平台相近时对比不同表示，并查表 8 的新指令与表 9 的新本体测试是否混为一谈。","what":["再添加一批同一场景的示范，先核对什么？","仍是同一台机械臂","先确认频率、相机与标签一致，再判断增加的是新姿态还是重复轨迹。","机械臂装到了桌子对面","先核对坐标系与末端方向。错误的对齐会让同一个数字指向相反方向。"],"quiz":["同一段人手视频转成十五台机器人的动作，首先增加的是什么？","身体和动作实现的覆盖","十五倍独立任务意图","来源相同的衍生数据会相关。若随机拆分到训练集与测试集，还可能泄露原始示范。"],"lab":["制作两份不同参考系的二维推杯轨迹，先直接叠画，再转换到统一桌面坐标。","固定任务和采样间隔，统计相同行为的方向冲突率。按源示范分组划分数据。","若对齐只改善见过的位置，应检查是否还缺新任务和新物体。"],"rel":["02","先看一台小机器人如何组织观测与动作段。","28","把人类、机器人和仿真经历放进统一世界模型，还能共享什么？"],"quick":["表中列出 1933 小时人手记录和 24808 小时人手转机器人轨迹。","同一示范的多个版本共享来源。","多种身体","坐标与运动对齐","统一策略"],"access":"公开说明未承诺模型权重。先复核数据口径和坐标变化。","loc":"看表征、运动、行为三层对齐和人手示范转换。区分原始采集与合成时长。官方说明未承诺提供模型权重。"},{"sample":["收好杯子并关柜门","让模型同时见到“关门”、手推门板和门缝逐渐消失。","门缝变化既能帮助理解“已关好”，也能帮助决定还要推多久。","换底座做对照时，两边都继续练同一批收纳任务。","柜门已开、杯子还在桌面，下一步应该先拿杯。","决定从杯把一侧靠近，给柜门边缘留出空间。","杯子入柜后仍有门缝，任务还不能结束，需再下发关门动作。"],"ref":["拓展物理自主能力的边界","π₁"],"n":4,"id":"04","name":"动作原生预训练","q":"如果机器人从第一天就学动作，会学到什么？","tag":"多模态联合预训练","en":"π1 pi1 Physical Intelligence","src":"https://www.pi.website/blog/pi1","cite":"https://www.pi.website/blog/pi1#:~:text=Successes%20per%20hour","url":"https://www.pi.website/download/pi1.pdf","title":"从预训练开始就让模型学习动作","credit":"物理智能公司的 π₁ 模型，2026.12.16，技术报告","res":[],"core":"让机器人动作从预训练开始就与图像、语言共同出现。要弄清收益，得把底层表示改善和执行时多了一层推理拆开。","story":"把餐桌收好，意味着先辨认哪些是垃圾、哪只杯子还能用，还得记住已经擦过哪块。动作会改变画面，也在告诉模型物体到底能怎样被移动。","old":"常见做法是先学图文理解，再让模型模仿机械臂。一个会描述抽屉的模型，未必知道握住拉手后画面应怎样变化。后接一个动作模块，已有表示能否支撑这种判断是个问题。","new":"团队把动作当成与图文并列的信息来源。长任务中再让模型推理当前子目标和具体运动，利用新观察纠错。预训练与现场推理是两处可以分别检验的改动。","terms":["预训练骨干","在多种数据上先学到的公共表示系统，后续任务在它上面继续训练。","吞吐量","单位时间完整做成几次任务。比单次是否成功多考虑了等待、重试与执行速度。"],"phase":["训练 · 让动作参与建立表示","执行 · 追踪长任务进度"],"steps":[["组织多模态经验","语言、图像、视频、操作记录","把动作前的状态、执行内容和周围变化联系起来。拿起杯子后露出的桌面，是静态描述不容易提供的线索。","跨模态训练样本"],["共同形成表征","整理后的多种样本","从预训练阶段让机器人数据影响公共表示。理解和控制需要分享物体、空间与任务关系。","有操作经验的模型底座"],["对齐机器人任务","通用底座和操作训练配方","继续学习长任务和灵巧运动。研究者也用参数规模相近的现成视觉语言底座走相同后续配方，检验起点的重要性。","可比较的两套策略"],["判断进度","任务指令和当前观察","先分清哪些东西已经收好、还剩哪些。把当前目标缩小到一个可以行动的步骤。","下一项子任务"],["安排运动","子任务、目标与周围障碍","在运动层面考虑抓法、放置位置和进入方向，让低层控制得到更明确的目标。","机器人动作"],["检查与恢复","执行后的画面","若杯子仍在桌上，就重新定位或调整动作。任务评价同时核算已经完成多少、最后能不能做完和耗时。","更新后的任务进度"]],"key":["任务进度看做了多少，每小时成功数看完整交付几次","假设助手每次都能收好四个杯子，却总是忘记关柜门。进度可以很高，整项成功仍是零。不同指标在追问不同的能力。"],"caption":"团队发布页 · 长任务对照，单位时间完整成功次数","unit":"次／小时","bars":[["现成图文底座","3.4","替换预训练底座"],["移除推理","6.5","保留动作原生底座"],["完整系统","9.8","两项都保留"]],"read":"两条对照分别与完整系统比。换底座影响预训练经历，去推理影响执行过程。后两行相差每小时 3.3 次完整成功。","limit":"两项差值不能相加。用现成底座替换也改变了数据与训练历史，难以把全部收益归给单一模态。结果为团队报告，未独立复测。","what":["把任务从拿杯子改成收拾整间厨房，会改变什么？","只拿一次杯子","低层动作延迟与抓取精度可能更关键，多一轮推理有时间成本。","收整间厨房","多件物体、多个阶段会放大漏步骤和失败恢复的影响。应同时记录完成进度与吞吐量。"],"quiz":["想检查执行时推理是否有用，应当看哪组？","完整系统与移除推理","移除推理与现成底座","以完整系统为锚点，一次改变一个设计。两种删减版之间差别不止一处。"],"lab":["用同一个清桌程序比较固定顺序执行与执行后重新检查清单。","保持技能、场景和总时间预算一致，分别记平均进度与整任务完成数。","若重新检查只使进度升高却明显变慢，继续考察在哪些关键节点检查更划算。"],"rel":["03","混合来源前先弄清机器人数据能不能相互解释。","05","把高层推理与下发动作拆成两个协作角色。"],"quick":["完整系统每小时成功 9.8 次，去掉推理为 6.5 次。","吞吐量同时受速度和成功率影响。","图文与操作","共同预训练","推理后行动"],"access":"","loc":"官方实验说明中“换成现成视觉语言模型”和“拿掉推理”的两组对照。分别看任务进度和单位时间完成量。"},{"sample":["收纳过程中杯子滑落","把“整理餐桌”标成找到杯子、拿稳、移到架子、松手几个目标。","让低层策略根据杯沿与夹爪的关系判断何时靠近。","从失手片段识别“手已移动，杯子没跟上”。","先检查杯子是否还在桌上，再决定继续放置还是重抓。","手回到杯子上方，低层重新计算抓姿。","若验收错误地判定杯子已上架，后续计划会跳过补救步骤。"],"ref":["通过具身推理、动作前思考和运动迁移提升通用机器人能力","Gemini Robotics 1.5"],"n":5,"id":"05","name":"会检查的任务管理器","q":"夹爪抓得很稳，为什么整个任务还是会失败？","tag":"高层调度与动作前推理","en":"Gemini Robotics 1.5 Google DeepMind","src":"https://arxiv.org/html/2510.03342v3","cite":"https://arxiv.org/html/2510.03342v3#:~:text=Table%201","url":"https://arxiv.org/abs/2510.03342","title":"机器人如何边推理、边调用工具、边操作","credit":"谷歌深度思维，机器人模型 1.5，2025.10，技术报告","res":[],"core":"长任务的失败可能来自计划错、验收错或动作错。作者把推理放进高层任务管理和动作生成两个位置，分开考察它们的作用。","story":"指令是“把能进洗碗机的杯子放进去”。机器人稳稳拿起一只手绘瓷杯，却没核实它能否机洗。再训练夹持精度也解决不了选错物体的问题。","old":"直接把大任务交给动作模型，它得同时管理常识、顺序、空间运动和成功判断。若它停在半途，我们只看最后一张图，很难定位哪一步出了错。","new":"让高层模型查看环境、使用工具并把任务细化为局部指令，低层模型也能在出动作前推理。执行后的结果回到高层，决定继续、重试或换计划。","terms":["任务编排","维护任务进度，决定当前该调用什么能力、把什么信息交给下一层。","成功检测","从新观测判断目标是否已经达到。检测可能误报，也可能没有识别已经完成的操作。"],"phase":["能力准备 · 两个层次分别负责什么","在线执行 · 一轮任务交接"],"steps":[["学习具身理解","空间、物体、任务与工具相关数据","高层模型学习结合物体关系与常识识别待解决的问题。它的输出可以是下一步指令或信息请求。","具身推理与编排能力"],["学会生成动作","机器人演示和任务条件","控制模型学习把短指令与具体身体动作联系起来。不同机器人之间还需要解决运动表示的迁移。","视觉语言动作策略"],["引入动作前思考","指令和当前画面","带思考的动作模型能先产生与局部场景相关的语言推理，再利用它输出动作。高层规划与低层推理可以分别开关或替换。","可调用的局部控制能力"],["确定子目标","完整任务与最新画面","核实目标杯子、打开机器门等前置条件。信息不足时可先调用工具。","下一条明确的短指令"],["交给身体执行","短指令与机器人的实时观察","动作策略结合局部几何和指令，决定夹爪如何接近。高层通常无需给出每个关节的角度。","一次操作及新观察"],["检查后交回","完成证据、原目标和进度","判断杯子是否真正放好。放错位置要补救，任务已完成要及时停止。","下一子目标或终止"]],"key":["发错命令、执行错命令、误判执行结果，是三种故障","例如杯子还在桌上，可能是计划遗漏，也可能是抓空，或抓空后被误判成功。保存指令、动作和验收结果才能区分。"],"caption":"表 1 · 长任务中的子任务失败率，越低越好","unit":"%","bars":[["通用编排器","44.5","规划 25.5，验收 6，动作 13"],["具身编排器","22","规划 9，验收 4，动作 9"]],"read":"总失败率下降 22.5 个百分点。按表中分类，规划错误就减少了 16.5 个百分点。这解释了为什么改进高层会让整套系统好很多。","limit":"这是该组长任务的子任务失败分类。不能把 22% 当作整条任务的失败率，也不能推断基础动作策略完全不用改。","what":["同样看到杯子没进篮子，你先检查什么？","上一步指令是“抓红杯”","若目标为蓝杯，先查高层绑定的目标和先前信息。","指令正确却提前发出“完成”","查验收记录与观察时点。夹爪抬高并不能证明杯子真的离开桌面。"],"quiz":["机械臂拿起了错误目标，但上级明确要求拿这个错误目标，先查哪里？","任务规划和指令生成","手指闭合速度","低层按指令成功也会造成任务失败。记录模块之间的交接才看得见。"],"lab":["给十条失败片段逐一标注发出的指令、动作结果与验收判断。","用同一套标注规则统计三类错误，另留无法判定项。","如果多数错误来自遮挡导致无法判定，先补观测证据再考虑改模型。"],"rel":["04","同一模型内部也可以同时处理推理与动作。","30","计划若变成代码，它会不会直接接管机械臂？"],"quick":["具身任务编排器将子任务失败率从 44.5% 降至 22%。","高层与低层的失误要分别记录。","长指令","子任务调度","执行与验收"],"access":"","loc":"具身推理部分。跟一次失败后的改计划过程，检查是否真正影响下一段控制。"},{"sample":["把丁字块推向右上角","记录第一次推中横杆时，块既平移又顺时针转。","网格左侧记下横杆，右下区域记下竖杆底端，方位信息留在不同位置。","预测横杆会往右偏，真实后帧还显示转动，误差告诉模型漏掉了旋转。","同时提出推横杆、推竖杆、先绕行三条路线。","假设三条末端距离依次是 8、3、5，下一轮更值得探索第二条附近。","实际推后物块少转了一点，下轮用新角度重新排路线。"],"ref":["用预训练视觉特征构建可零样本规划的世界模型","DINO-WM"],"n":6,"id":"06","name":"在特征里试动作","q":"不把未来画出来，也能找到正确的推法吗？","tag":"特征空间规划","en":"DINO-WM","src":"https://arxiv.org/html/2411.04983v1","cite":"https://arxiv.org/html/2411.04983v1#:~:text=Table%202","url":"https://proceedings.mlr.press/v267/zhou25t.html","title":"在视觉特征里预测未来并寻找动作","credit":"纽约大学等，2025 年国际机器学习大会。可动手","res":[["作者仓库","https://github.com/gaoyuezhou/dino_wm"],["规划入口","https://github.com/gaoyuezhou/dino_wm/blob/main/plan.py"]],"core":"把现在和目标都变成保留空间布局的特征。让模型在这些特征里试推很多次，挑出最接近目标的一条，只执行开头，再重新看。","story":"想把横着的杯把转向自己。两个画面都可以概括成“桌上有杯子”，但杯把在左和在右需要完全不同的接触点。机器人需要保留这种差别。","old":"直接模仿要求数据里有值得照抄的动作。改成预测又有选择题，若每帧只压成一个概括全图的向量，认出物体还行，细小位移可能就不显眼了。","new":"借用已经学好视觉规律的编码器，保留分块特征并固定它。拿已有的动作记录学习这些块随动作怎样变化。使用者只需给目标图，不用为每个新目标重新教动作。","terms":["分块特征","把图像切成小格，每格一串数，保留格子之间的相对位置。","滚动规划","想好一段，只走前面几步，重新观察，再决定后面怎么走。"],"phase":["训练 · 学会预测变化","规划 · 把预测变成选择"],"steps":[["读取轨迹","连续画面和同期动作","在一段已记录的交互中截出相邻时刻。哪怕推偏了也记录，偏向哪里本身就是有用的教材。","前后画面与动作配对"],["固定视觉尺子","每一帧图像","用预训练视觉模型把每帧转成有行列位置的特征。固定编码器，避免训练时预测目标跟着随意变化。","前后两张特征网格"],["学一步变化","历史网格、动作和后帧网格","预测器根据最近的变化与动作猜下一张网格。拿真实后帧编码当答案，按预测误差调整预测器。","动作条件预测器"],["摆出多条推法","当前图、目标图、动作范围","用同一把尺子编码两幅图，抽取一批候选动作序列。同一个起点试不同方向和力度。","起点特征、目标特征、候选集"],["向前试推","各候选和当前特征","用预测结果继续预测，直到计划末端。把末端网格和目标网格比较，挑出较接近的那批动作，围绕它们重新采样。","逐轮改进的动作分布"],["只走一小段","最优序列和新观测","实际推一下后，用看到的位置替换猜测的位置。如果物体打滑，下一轮可以从偏掉的地方重新出发。","经反馈修正的下一段动作"]],"key":["当前特征 ＋ 候选动作 → 未来特征 → 离目标多远","预测器回答“会怎样”，目标距离回答“好不好”，搜索器回答“接下来还试什么”。三者可以分别出错。即使预测准确，目标距离若把背景看得太重，仍可能选错。"],"caption":"表 2 · 推动丁字块到目标位置与朝向的规划成功率","unit":"%","bars":[["机器人视觉表征","42","全局向量 · R3M"],["残差视觉网络","20","全局向量 · ResNet"],["同一视觉模型整图","44","全局向量"],["同一视觉模型分块","90","本篇"]],"read":"后两行最有意思，使用同一家族的视觉模型，把空间细节留给预测和规划，差距达到 46 个百分点。在简单的点迷宫里两者只有 96% 和 98%。","limit":"分块也会改变计算量和预测器接收的数据形状。结果支持这套任务保留空间信息有用，不能据此宣布越细越好，也不能直接换算成真机精度。","what":["只把目标照片的桌布换掉，会怎样？","距离看整张网格","大量未变的任务关系可能被纹理差异盖住。先检查同一杯位的得分是否明显变差。","距离只看杯子附近","可能降低背景干扰，也可能忽略路上的障碍。需要同时记录碰撞和到位情况。"],"quiz":["目标照片变了，为什么通常不用重训？","目标作为规划时的评分参照","预测器预存了所有目标轨迹","模型学习动作如何改变状态，搜索时才用当前目标筛选候选。新目标仍要落在模型能可靠预测的范围内。"],"lab":["下载作者的推块权重，固定同一组起点、目标和候选，先列出五条序列的预测排名。","另用环境执行同五条，记录实际排名和第一名的实际误差。","若排名一致却都推不到目标，优先扩大候选覆盖范围。"],"rel":["08","固定视觉尺子很方便，能不能连尺子一起学？","09","筛选最后一名赢家与改进一整批候选各要多少信息？"],"quick":["同族视觉模型保留分块后，推块成功率从 44% 到 90%。","简单迷宫上只差两个百分点。","候选动作","预测特征","按目标选路"],"access":"官方数据与权重说明、规划入口。用相同起点和目标比较 06 与 08，只在输入与评测设置对齐后比较成绩。旧仿真依赖、视觉编码器和候选批量影响安装与显存。先查兼容性。","loc":"读规划流程，追踪一条候选动作如何被打分。看作者仓库的推物块和迷宫配置。"},{"sample":["从别人端杯到自己抓杯","遮住一只手伸向杯子的后半段画面。","根据前面的手势猜出被挡住位置可能发生了怎样的变化。","带记录的夹爪向右移动一小段，让模型学到这条命令对应什么变化。","先给一张“手里已经有杯子”的图，再给移到容器上方的图。","如果左移的预测更接近第一张目标图，就优先尝试往左。","执行偏了就再看现场，不能把自己刚才猜中的画面当成已完成。"],"ref":["自监督视频模型如何支持理解、预测与规划","V-JEPA 2"],"n":7,"id":"07","name":"从看视频到试动作","q":"看过无数次杯子移动，怎么才知道自己一推会怎样？","tag":"视频预训练与动作适配","en":"V-JEPA 2 AC","src":"https://arxiv.org/html/2506.09985v1","cite":"https://arxiv.org/html/2506.09985v1#:~:text=Table%202","url":"https://arxiv.org/abs/2506.09985","title":"先从海量视频学世界，再让模型理解自己的动作","credit":"元公司基础人工智能研究团队等，2025.06，研究论文","res":[["作者代码","https://github.com/facebookresearch/vjepa2"]],"core":"先让模型从普通视频补出被遮挡部分的特征，再用标有机器人动作的记录学会区分“我往左推”和“我往右推”两种未来。","story":"隔着画面看杯子滑走，你可能猜得出下一秒会停在哪里。但换你控制机械臂，得知道发出哪条命令才会发生这样的滑动。后一个问题多了可以由你改变的输入。","old":"普通视频数量大，却通常没有机械臂的指令记录。只靠它很难学出具体控制量。只看带指令的机器人视频又会错过大量物体运动和遮挡的例子。","new":"把两种数据分工。视频模型先学习跨时间理解物体，随后固定视觉编码，让新的动作条件预测器把机械臂的指令接到这套表示上，最后用目标图片规划。","terms":["掩码预测","把一段画面的部分时空区域盖住，让模型猜这些位置应当有什么特征。","零样本部署","这里指在测试设置上不另行适配。前面依然学过大量视频和机器人的动作。"],"phase":["训练 · 先看再学控制","执行 · 追着目标图片走"],"steps":[["藏起时空块","没有控制标签的视频","遮住若干连续区域，让编码器从看得见的部分寻找线索，比如被挡住之前杯口在哪里。","可见上下文"],["猜隐藏特征","可见上下文和完整视频","目标分支能看到完整片段，提供被遮住位置的特征。预测分支尽量猜中这些特征，无需逐像素画出高光。","通用视频编码器"],["补上控制量","机器人记录、状态、动作","用少于 62 小时的机器人视频进行动作条件后训练，让预测器在同一表示里学动作与后续变化的关系。","懂得区分控制输入的预测器"],["指定下一站","初始画面与目标图片","把目标画面也转成特征。抓取后放置的实验还提供两张中间目标图，帮助指定先抓起再移动的顺序。","当前要追的目标"],["比较可能后果","观测、机器人状态和候选动作","试算往不同方向移动后的特征，按与目标特征的距离挑选动作，围绕有希望的动作继续细搜。","下一条控制命令"],["实际走一步","命令和新图像","机械臂执行后再看真实画面，继续朝当前目标规划。多阶段实验按协议切换子目标，直到最后的放置。","每次试验的成功记录"]],"key":["看见别人做 → 能预测自己做 → 选择自己怎么做","第一步告诉模型哪些东西常一起变化。第二步补上可控制的变量。第三步还需要人规定想达到的结果。讨论数据效率时，要分别计算这三部分投入。"],"caption":"表 2 · 两个实验室的抓杯成功率，每处每种方法各 10 次","unit":"%","bars":[["通用策略甲室","20","直接策略 · Octo"],["本篇甲室","70","特征规划"],["通用策略乙室","10","直接策略 · Octo"],["本篇乙室","60","特征规划"]],"read":"两处抓杯的平均成功率从 15% 到 65%。同表单纯接近目标时两种方法平均都是 100%。涉及接触的任务更能区分这两套系统。","limit":"比较的是整套系统，样本也小。不能把全部差距归给普通视频。抓起再放置的成绩还包含中间目标的帮助，不能当作从一张终点图自动拆解长任务的证据。","what":["如果只给终点的杯子入篮图呢？","拿掉两张中间图","规划器要自己找到靠近、抓取、抬起的路径，途中短暂远离终点也可能是必要的。","保留中间图","可以逐段检查哪一段失效，但人已经提供了一部分任务分解。"],"quiz":["少于 62 小时描述的是哪部分投入？","动作条件后训练用的机器人记录","从随机初始化起的全部视频","通用表征的预训练投入没有包含在内。使用公开权重能省去重新训练的费用，不能抹掉这项先验。"],"lab":["从论文演示中逐帧标出每张目标图何时切换，再用相同场景设计一个去掉中间图的对照。","保持总控制步数和每步候选预算相等，分记接近、抓稳与放置。","若两种条件的主要错误都在夹爪闭合，分解任务可能不是眼下的瓶颈。"],"rel":["06","目标图片如何变成动作评分，回到分块规划。","29","人类视频还可以通过另一条途径教会机器人动作。"],"quick":["两处实验室抓杯成绩平均为 65%，对照为 15%。","两套系统还存在其他差异。","普通视频","补充动作","目标图规划"],"access":"","loc":"只看机器人规划实验。少于 62 小时指机器人后训练数据，不能当作整个模型的数据成本。作者代码。"},{"sample":["位置为 2、5、9 的三张照片","把三张照片分别变成短向量，想象它们是纸上的三个点。","模型预测推后的点落在哪里，再和实际照片对应的点比较。","三个点若全挤在原点，朝任何方向投影都没有散布，第二项就会惩罚它。","目标照片里的物块在位置 6，把这张照片也放进同一套表示。","若表示恰好保留真实位置，三条候选到 6 的距离分别是 4、1、3。","选择终点为 5 的候选，推完再查实际物块是否真的更接近 6。"],"ref":["从像素稳定地端到端训练联合表征预测模型","LeWorldModel"],"n":8,"id":"08","name":"小型世界模型","q":"如果所有画面都记成同一个数，预测岂不是永远正确？","tag":"防止表征坍塌","en":"LeWorldModel LeWM SIGReg JEPA","src":"https://arxiv.org/html/2603.19312v3","cite":"https://arxiv.org/html/2603.19312v3#:~:text=Table%201","url":"https://arxiv.org/abs/2603.19312","title":"从像素开始训练的小型世界模型","credit":"蒙特利尔、纽约大学、布朗大学等，2026.03。可动手","res":[["预训练权重和评测入口","https://github.com/lucas-maes/le-wm"],["双房间权重","https://huggingface.co/quentinll/lewm-tworooms"],["推物块权重","https://huggingface.co/quentinll/lewm-pusht"]],"core":"给模型两条同时满足的要求，同一条轨迹的下一步要猜得准，不同画面的表示合起来又要有足够的差异。这样就能从像素开始，连表示和预测一起学。","story":"把桌上的杯子拍成一百张照片。一个偷懒的学生给每张都写“零”，再预言下一张也是零。按他自己写的答案批卷，满分。问他杯子在哪，他却什么都不知道。","old":"第 06 篇先借来一个固定的视觉编码器，预测器无法随意改答案。若希望连视觉也从头训练，预测目标就会跟着变化。只追求预测误差低，最容易把所有差别都抹掉。","new":"作者保留下一步预测，再对整批表示加一项分布约束。一个要求前后可预测，一个要求不同样本别挤成一点。模型约 1500 万参数，作者报告单卡数小时可训练，具体耗时取决于任务。","terms":["表征坍塌","再不同的输入都得到几乎相同的一串数，预测变得简单，信息也随之丢失。","线性探针","固定模型，只允许用简单的加权相加去读出位置。读得准说明这个信息容易取出。"],"phase":["训练 · 同时约束准和分散","执行 · 在表示里挑动作"],"steps":[["把图片变成数","一小批连续画面和动作","同一个可训练的编码器处理前后帧，产生短向量。后帧的向量是预测目标，训练中也在变化。","每个时刻的内部表示"],["猜下一步","先前表示和已执行动作","预测器猜下一帧的表示。与实际下一帧编码的差距越小越好，迫使模型找出随动作变化的规律。","下一步预测误差"],["检查整批分布","批量表示和随机方向","沿许多随机方向看这些点的投影，鼓励分布像标准正态分布。全挤在一点会受罚，两项误差共同更新网络。","可分辨又可预测的特征"],["编码起终点","眼前图像和目标图像","此时固定学好的模型。把起点、目标放进同一个坐标空间。再也不用知道真实的下一张照片是什么。","当前向量与目标向量"],["尝试多条路线","起点向量和候选动作串","把前一步预测继续作为后一步输入，比较各序列最终离目标有多远。这里不要求为每个候选生成一段视频。","候选路线的目标距离"],["走后再观察","规划结果和环境","执行选中方案的前段，再从新观察开始。记录是否到达目标，另记每次规划用时，才能看出小模型值在哪里。","任务成绩和规划成本"]],"key":["一条轨迹上要连得起来，一批样本间要分得开","把分布撑开只解决“什么都不记”。模型也可能用背景、光照区别样本。要知道它记住了什么，可以把编码器冻住，试着用极简单的读出器找物块坐标。"],"caption":"表 1 · 推丁字块任务，从固定特征线性读出物块位置的相关系数","unit":"相关系数","bars":[["固定视觉模型","0.997","第 06 篇路线"],["另一端到端模型","0.938","多项约束 · PLDM"],["本篇小模型","0.986","两项约束"]],"read":"越接近 1，读出的位置变化与真实变化越一致。小模型明显保留了位置线索，结果接近固定大视觉模型。它在这一列并未超过后者。","limit":"相关性很高也可能存在固定偏移。能读出位置还不等于能预测碰撞，更不等于能规划成功。论文里的简单双房间任务上，本篇也落后于另两种方法。","what":["如果只能留下训练中的一项呢？","只要求猜得准","所有输入编码成零就能过关。训练曲线很好看，目标距离却可能全部相同。","只要求分布分散","模型能给图片分配不同编号，却未必保留动作和后果之间的关系。滚动预测仍可能失效。"],"quiz":["怎样检查模型是否真的学到了位置？","在未参与拟合的样本上读出坐标","只检查训练时预测损失是否下降","读出实验需要保留真实坐标用于检查。这个标签服务于分析，和原先的无坐标训练要分开。"],"lab":["先用推块现成权重固定一张图，分别输入左推、右推、原地三种动作，比较预测末端。","取相同起点的实际轨迹，记录特征误差、候选排名和规划耗时，再逐渐增加预测长度。","若一步能分清，五步后顺序颠倒，优先研究误差累积，别急着扩大视觉模型。"],"rel":["06","用固定特征作参照，隔离学习表示的收益。","09","得到一串丰富的数后，规划器究竟要读走多少？"],"quick":["约 1500 万参数的模型，线性读出物块位置的相关系数达 0.986。","读出位置与规划成功是两道题。","图像和动作","防止表示坍塌","预测下一步"],"access":"训练与评测代码、双房间权重、推物块权重。先用现成权重跑一个固定起点，再比较不同候选预算。若链条跑通，再尝试小场景单卡训练。作者报告约 1500 万参数、单卡数小时。硬件、数据和任务会影响实际用时。","loc":"先看两项训练目标，再看预训练权重和评测入口。跟踪“候选动作→未来表示→目标距离”。"},{"sample":["先找路线，再挑赢家","从同一起点试四种推法。为了便于手算，假设最终代价为 9、6、3、1。","细看时四者有别。若 3 以内都可接受，最后两条就可能被视为同样好。","假设短消息只能指出第 4 条最好，前 3 条之间的区别就消失了。","下一轮若需要保留两条路线，除了第 4 条还该留谁？详细代价会提示第 3 条。","若只问冠军，第 4 条已经足够。就算选对了，也没解决上一轮该保留谁。","把实际执行误差与模型预估对照。下方图表另列论文真实数据。"],"ref":["为了规划，世界模型必须区分哪些差别？","2609.33030"],"n":9,"id":"09","name":"规划需要多少信息","q":"能选出好方案，就能想出好方案吗？","tag":"搜索与最终选择","en":"What Must a World Model Distinguish for Planning Push-T CEM","src":"https://arxiv.org/html/2609.33030v1","cite":"https://arxiv.org/html/2609.33030v1#:~:text=Figure%204","url":"https://arxiv.org/html/2609.33030v1","title":"为了规划，世界模型必须区分哪些差别","credit":"佐治亚理工、伊利诺伊大学厄巴纳－香槟分校、清华大学合作，2026.09，预印本","res":[],"core":"最后拍板只需要一名赢家。下一轮还要去哪里找，却取决于前面一批方案各自有多好。把同样多的信息放在搜索早期，可能比留给最后一刻更有用。","story":"你要把一个丁字块推到虚线框里。最后桌上有三条路线，圈出最好的一条很容易。但从一堆歪得各不相同的路线出发，你怎样判断下一轮该从左侧推，还是从下方顶？","old":"一种常见检验是给世界模型一批固定候选，看它能否选出好动作。真实规划器还用预测结果改进候选。假如第一轮就丢掉所有绕到背后的路线，最后的裁判再聪明也救不回来。","new":"研究者固定视觉世界模型，把它传给规划器的信息压成不同长度，单独替换搜索阶段和最终选择阶段的信号。这样可以直接问，同一份预测在哪个时点最值钱？","terms":["代价","方案执行后偏离目标的程度，数值越小越好。粗标准允许一定误差，精细标准连小偏差也会计入。","一比特消息","只用两个符号之一概括一条候选。这里通过训练让它服务于选择，不能把它理解成提前知道成败。"],"phase":["实验准备 · 控制可见信息","规划实验 · 观察路线怎样改变"],"steps":[["固定预测器","推块起点与一批推法","同一个已经训练好的模型根据每条动作串预测物块未来的特征。接下来只改规划器能从中读到什么。","每条推法的预测后果"],["规定好坏标准","目标位置、朝向和容差","精细标准关心最后偏了多少，粗标准允许一定范围内都算好。换了问题，同一对结果可能就无需区分了。","每条候选的评价依据"],["压缩给规划器","预测结果和决策目标","训练一比特消息服务于选优，另用两比特或四比特消息尽量保留代价。完整预测作为参考。","几种不同精度的消息"],["用一批改下一批","当前候选及各自消息","保留表现较好的一批，根据它们的方向与分散程度更新采样范围。连续多轮后，最初没被保留的方向越来越难回来。","逐轮收窄的候选集"],["换一次裁判","终轮候选与可切换的消息","在同一批末轮方案上换评分方式，再反过来固定最终裁判、改变前面的搜索。两次干预回答不同问题。","被选中的动作序列"],["在环境中核验","获选序列和原始目标","实际执行并按任务标准计算代价。低代价才是想要的结果，传了几比特只是实验控制条件。","不同信息安排的执行代价"]],"key":["搜索要保住一群有前景的方案，拍板只需保住第一名","看图 4 乙的精细标准。最后 300 个候选里，只换最终选择器，两种平均代价是 0.180 和 0.179。若搜索时只给一比特，最后恢复完整预测，代价仍达 0.691。信息丢在了候选形成之前。"],"caption":"第 5 节图 4 丙 · 粗标准，30 轮搜索，每候选累计名义预算 60 比特，越低越好","unit":"代价","bars":[["前细后粗","0.189","先四比特后一比特"],["全程中等","0.275","始终两比特"],["前粗后细","0.490","先一比特后四比特"]],"read":"最干净的比较是首尾两行，使用相同的两种消息，只调换时机。细信息早到，后面可以沿更好的方向继续找。若全程四比特，代价是 0.173，但预算翻倍。","limit":"这是推块任务、特定搜索方法与消息训练方式下的结果。名义消息长度相同，计算时间未必相同。图 4 乙与丙使用不同精度的任务标准，数字不能混在一起排名。","what":["你有十轮详细反馈和二十轮简略反馈，放在哪里？","前十轮详细","先把资源用来辨认方向。即使最后只能粗选，也可能已经有很多不错的备选。对应代价 0.189。","后十轮详细","早期把差不多的动作混为一类，可能错过好方向。精挑细选也只能在剩下的路线里进行。对应代价 0.490。"],"quiz":["怎样单独测量最终裁判有没有损失？","给两位裁判同一批末轮候选","让两位裁判分别从头带队搜索","分别搜索会连候选集合一起改变。结论若只关乎选择器，必须让两边面对同一道选择题。"],"lab":["用表格列出十条推法，写下接触位置和最终误差。先取误差最小的三条，再把误差粗分两档，比较保留下来的位置范围。","同一份表、同一个并列处理规则。分别记赢家是否改变、前三条的位置均值和跨度是否改变。","若赢家相同但范围改变，你就找到了最终判断没变、下一轮却会变的例子。若都不变，换更分散的起点再检验。"],"rel":["08","回去看一条推法如何变成可比较的未来表示。","16","信息贵在什么时候，换成一次昂贵仿真还成立吗？"],"quick":["相同信息预算，先细后粗的代价为 0.189，反过来是 0.490。","代价越小越好。结果来自推块搜索。","一批推法","保留好方向","再选赢家"],"access":"","loc":"第 5 节图 4。直接看推物块，分开比较早期搜索与最终选择。碰撞方程后读。"},{"sample":["同一张图改一个方向词","让人手与机器人的片段共用“向左推蓝杯”这样的描述。","文字指定方向，视频表示保存蓝杯起点与周围物体。","先学杯子不能凭空消失，再学手碰到杯壁以后杯子怎样移动。","复制同一起点，只把“左”换成“右”，保持镜头相同。","检查两段视频里杯子的位移符号是否相反，盘子有没有无故跟着移动。","若用来挑推法，仍须把语言动作落实为命令，再看机器人是否推到同一侧。"],"ref":["千问机器人世界技术报告，用语言条件视频生成统一具身世界建模","Qwen-RobotWorld"],"n":10,"id":"10","name":"让语言描述动作","q":"一句“往左推”，能当所有机器人的控制指令吗？","tag":"语言条件视频预测","en":"Qwen-RobotWorld 千问","src":"https://arxiv.org/html/2606.17030v1","cite":"https://arxiv.org/html/2606.17030v1#:~:text=Table%202","url":"https://arxiv.org/abs/2606.17030","title":"千问机器人世界报告，用语言描述动作并生成后果","credit":"阿里巴巴千问团队，2026.06，技术报告","res":[],"core":"让语言成为描述动作的共同入口。模型接收眼前画面和一句动作描述，生成一段可能的未来。怎样让具体机器执行，仍是另外一层工作。","story":"人、双臂机器人和夹爪都能“把杯子推到盘子左边”。它们能共享动作的含义，关节转多少却完全不同。同一句话里，推多快、哪里接触杯壁也没有说全。","old":"第 06 篇给定具体控制序列再预测，对同一台机器精确好用。跨设备收集数据时，普通视频常常只知道做了什么，拿不到关节记录。直接丢掉这些视频损失很大。","new":"团队把多类机器、驾驶和导航等场景里的动作写进统一的语言描述。模型让语言含义和视频内容反复交换信息，从通用视觉规律逐步转到具体的操作变化。","terms":["动作接口","使用者怎样告诉预测器自己打算做什么，可以是一串数，也可以是一句话。","视频潜变量","把一小段画面压成较短的数字表示，先在里面生成变化，再还原成可以观看的视频。"],"phase":["训练 · 对齐语言与运动","使用 · 检查生成的后果"],"steps":[["统一动作说法","多种设备的片段与文字","整理约 860 万组视频文本数据，尽量把动作主体、对象和变化描述清楚，减少不同数据来源之间的叫法差异。","有动作含义的视频样本"],["连接两路表示","文字、当前观察、训练视频","冻结的视觉语言模型负责理解语义，视频编码器压缩片段。两路信息逐层交流，让画面变化对应动作词。","语义与视觉的联合条件"],["从通用到专门","一般视频和具身任务数据","先学物体外观与运动规律，再专门练习交互细节。训练中逐步去掉加在视频表示里的噪声，学习恢复合理的后续。","可接受文字动作的生成器"],["改一个动作词","同一张起始图和两句描述","分别给“向左推”和“向右推”。保持对象与拍摄角度相同，检查模型是否真的对方向敏感。","两个有可比性的条件"],["生成后续","起始图像与动作条件","从带噪表示逐步生成视频，查看目标是否移动、无关物体是否稳定，以及接触先后是否说得通。","一组可观看的未来"],["交给下游核实","预测片段和具体用途","用于扩充训练时查策略有没有进步，用于评测时查排名，用于规划时查按它选出的动作是否真的有效。","与用途对应的验证问题"]],"key":["同一句话能指向很多条真实轨迹","语言丢掉了一部分控制细节，换来跨设备共享的可能。若关心“盘子应该在杯子哪侧”，这很有用。若关心“夹爪再进两毫米会不会碰倒”，需要额外的动作与几何约束。"],"caption":"表 2 · 具身世界模型视频评测的综合得分，越高越好","unit":"分","bars":[["谷歌视频模型","3.49","Veo 3"],["通用视频模型","3.89","Sora 2"],["次高对照模型","4.05","LVP"],["千问机器人世界","4.60","本篇"]],"read":"本篇比同表次高项多 0.55 分。拆开看，动作保真与场景一致性都有贡献。先查分项，避免把画质、运动和逻辑当成同一种能力。","limit":"这是视频评测综合分。无法从 4.60 分读出抓取成功率，也不能证明它可以替代带碰撞反馈的物理仿真。报告中的三种应用要各自验证。","what":["如果视频里杯子真的向左移了，下一步该检查什么？","拿来做训练数据","检查视频中的动作标注能否转成目标机器可用的量，再看加入后真实任务成绩。","拿来评价策略","必须让几个已知强弱的策略都接受测试，检查视频模型给出的排序是否可靠。"],"quiz":["“往左推”和“关节转动一组角度”差别最大在哪里？","前者可跨设备，但没有唯一的控制实现","前者包含更精确的接触力","相同的语义目标可能由许多速度、姿态和接触点实现。语言预测回答的是一个更宽的问题。"],"lab":["选同一起始帧的方向相反指令，制作盲评表，让读者不看文字只凭后续猜原指令。","分别记猜对方向的比例、目标身份是否保持、无关物体是否漂移。","若左右都能猜对但换杯子就失败，优先检查对象绑定。"],"rel":["03","同一团队如何把设备差异处理到真实动作层？","25","若用来评价策略，怎样证明模拟排名可信？"],"quick":["视频综合得分 4.60，同表次高为 4.05。","画面合理仍需单独检查控制结果。","语言动作","生成后果","下游检验"],"access":"","loc":"把生成训练数据、模拟策略结果、辅助规划三项用途分开，逐项查验证。视频合理只覆盖其中一部分证据。"},{"sample":["同一段蓝杯入篮录像","从杯沿向上的像素移动，提炼“有物体被抬起”的运动线索。","理解模块确认蓝杯是目标，视频模块处理杯的位置变化，动作模块处理夹紧和抬升。","把夹爪命令遮得更彻底，保留前后画面，就构造了一道倒推动作的练习。","现在只给左移命令，模型要回答“这样做杯子会往哪里去”。","把左移命令也拿掉后，可以只猜画面，也可以同时猜画面和动作。","看到蓝杯入篮的视频仍不能让手臂移动，要找到和这台机器对应的动作输出。"],"ref":["统一的潜在动作世界模型","Motus"],"n":11,"id":"11","name":"五种预测放进一张图","q":"看图做动作、预测未来、倒推动作，究竟差在哪里？","tag":"统一潜在动作世界模型","en":"Motus VLA WM WAM IDM VGM","src":"https://arxiv.org/html/2512.13030v1","cite":"https://arxiv.org/html/2512.13030v1#:~:text=Table%203","url":"https://arxiv.org/abs/2512.13030","title":"统一潜在动作世界模型","credit":"清华大学、北京大学等。2025 年预印本，2026 年计算机视觉与模式识别会议版本","res":[["2026 年计算机视觉与模式识别会议版本","https://openaccess.thecvf.com/content/CVPR2026/papers/Bi_Motus_A_Unified_Latent_Action_World_Model_CVPR_2026_paper.pdf"],["项目图 1","https://motus-robotics.github.io/motus"]],"core":"先写下现在、动作、未来三个格子。把不同的格子遮起来，同一段示范就能变成直接做动作、预测后果、反推动作、生成视频和联合预测五道题。","story":"蓝杯在桌上，这是现在。夹住、抬起、移向篮子，这是动作。蓝杯在篮里，这是未来。老师给你其中哪几格，决定你是在模仿、想象，还是倒推过程。","old":"分别训练一个会看图的模型、一个会拍未来的模型和一个会控制的模型，数据很难复用。尤其是人类视频，看得见杯子怎么动，却没有机械臂控制标签。","new":"作者让理解、视频、动作三个专门模块相互读取信息，又分别控制视频和动作里的噪声大小。一个分支可以提供条件，也可以成为要预测的对象。用光流为无控制标签视频补充运动线索。","terms":["潜在动作","把相邻画面里像素怎样移动压缩成一串数，记录可见运动。它不直接等于电机命令。","逆动力学","给定前后状态，估计什么动作可能把前者变成后者。解可以有多个。"],"phase":["训练 · 让三类信息互相补课","使用 · 改变已知量就改变任务"],"steps":[["找出可见变化","连续帧与部分真实控制记录","通过光流估计每个区域移动的方向和距离，再压成潜在动作。手动、背景动和相机动都可能出现在里面。","可跨视频使用的运动线索"],["组合三位专家","图文条件、视频表示、动作","理解模块读当前观察和指令，视频与动作模块处理各自序列。通过联合注意力交换信息，保留各自的处理方式。","彼此可参考的表示"],["分别加噪","有不同标签的数据","已知的一侧保持清楚，需要预测的一侧受到扰动。训练模型复原不同组合，再用目标机器人的示范把动作含义落到具体设备。","支持多种问法的一套参数"],["先填已知格","当前图、语言、可选动作或未来","只想直接做就问动作。已有推法就问它会怎样。已知前后画面就反问中间可能做了什么。","直接动作、世界预测或逆推"],["决定要不要视频","当前图和任务要求","若只补未来画面而未给具体控制，做视频生成。若连动作也要一起补，就让视频与动作两个分支共同生成。","想象片段或视频动作对"],["检查控制出口","预测动作与可见后果","有真实控制定义的动作才可送给对应控制器。若只得到视频，还需规划或逆推。落地后用新画面判断实际进展。","新观察和任务进度"]],"key":["给动作猜未来，给未来猜动作，两者都缺就可以一起猜","直接出动作时，模型也可能在内部学过物理规律。联合生成时，视频和控制也可能同时猜错。判断两者如何相互帮助，要检查训练与执行时的信息通路。"],"caption":"表 3 · 第一种机械臂平台，把方块放入盘子的部分成功得分","unit":"%","bars":[["对照策略","46","零点五版"],["本篇去掉预训练","60","同任务对照"],["本篇完整模型","100","含预训练"]],"read":"前两种方法和完整模型在这项操作上拉开差距。后两行提示整套预训练有帮助。换成同表的叠毛巾任务，完整模型只得到 14.5%，难度差别很大。","limit":"这里按子目标累计得分，一般不能当作整段成功率。比较有无预训练也没拆开光流、数据规模和多任务学习各自的贡献。","what":["同一段蓝杯录像，给模型看哪几格？","给现在和一段动作","问预测到的未来画面。这时动作是输入，能比较左右两种推法的后果。","给现在和终点画面","问可能连接两者的动作。夹过去和推过去都可能到达终点，所以还要检查执行约束。"],"quiz":["没有指定动作，只生成一段合理的未来，等于检验了某条控制命令吗？","没有，必须让预测明确依赖那条命令","等于，画面合理就足够","生成的片段可能很合理，却对应完全不同的一条路径。检验控制要固定起点并替换具体动作。"],"lab":["拿一段有前后画面和动作标签的示范，在纸上遮住不同格子，列出五种输入输出组合。","逐行标出是否要动作真值、是否需要画出未来、谁能把输出送进控制器。","若某行只有视频却声称能执行，找出中间缺的转换器。"],"rel":["14","保留学视频这道题，执行能不能只交动作？","30","在视频和动作之外，再加一段可运行的代码。"],"quick":["方块入盘得分 100%，叠毛巾只有 14.5%。","计分包含部分完成的子目标。","已知条件","分别遮掉答案","五种预测"],"access":"","loc":"项目图 1。追踪五种已知量与预测量。"},{"sample":["沿桌面擦掉一块水渍","视频先验里可能已有布料贴着桌面移动的连续变化。","把手向前移动的指令，配上布前缘开始移动的同一小段。","模型若只预测手在动、布仍不动，画面监督就能暴露不一致。","真实布料折起一角，把这个变化带入下一轮计算。","生成接下来一小段压住布向前擦的命令，同时预测布会怎样移动。","如果队列还够走半秒，而下一批计算超过半秒，机械臂仍会停顿。"],"ref":["世界动作模型作为零样本策略","DreamZero"],"n":12,"id":"12","name":"改造预训练视频模型","q":"会生成视频的模型，怎样赶上机械臂的速度？","tag":"视频动作联合生成","en":"DreamZero NVIDIA Flash","src":"https://arxiv.org/html/2602.15922v1","cite":"https://arxiv.org/html/2602.15922v1#:~:text=Table%201","url":"https://arxiv.org/abs/2602.15922","title":"把预训练视频模型变成能迁移到新任务的策略","credit":"英伟达，2026.02，团队研究","res":[],"core":"把预训练视频模型改成边预测接下来会看到什么、边产生动作的策略。既要利用视频里学到的运动规律，也要让下一段命令在机械臂等不及之前算完。","story":"面对没见过的擦拭动作，知道“布”是什么只够认物。手应该沿桌面怎样移动、布怎样跟着走，也要有线索。若每想一步都等好几秒，杯子早已被碰走。","old":"直接从图文理解模型出发能借到物体和指令知识，运动连续性要靠机器人示范补上。视频模型已有时间规律，却通常擅长一次生成长片，速度与反馈时机不适合控制。","new":"作者复用大视频生成模型，接入机器人状态与动作，以短段为单位联合预测视频和控制。再从复用计算、编译到减少生成开销逐层提速，使这种思路能进入反馈循环。","terms":["自回归","后面一段依赖前面的观察和历史，沿时间逐段推进。每段内部仍可一起算多步。","动作块","一次算出的连续若干条命令。块越长，调用越少，途中响应变化也可能越慢。"],"phase":["训练 · 把视频经验接到动作","执行 · 分段计算并回看"],"steps":[["借入时间规律","预训练视频模型","保留从一般视频学到的变化规律。增加机器人自身状态和动作的处理通路，使画面中的运动能与命令对上。","可处理控制信号的骨架"],["对齐短片与手势","遥操作记录、语言、观察","将连续记录按时间组织，确保每段预测的动作与相应画面对应。双臂平台和单臂平台的主要预训练分别进行。","有前后次序的训练片段"],["联合练习","过去片段与当前任务","训练模型从历史和指令共同恢复下一段视频表示与动作。视频提供的变化比孤立的一条机械臂指令更丰富。","能分段续写的策略"],["读取现场","当前观察、机器人状态与历史","把真实现场重新送进模型，复用可以缓存的历史计算。曾经想象的下一帧不能永久替代真实观察。","当下可用的上下文"],["生成短段","上下文和带噪的待预测量","联合更新视频与动作。用实现优化和快速推理版本压缩耗时，整理好动作块供下游连续执行。","视频预期与一串命令"],["追上控制节奏","动作队列与新观测","控制器按节奏取动作，下一次推理结合新的实际观察。既要记录模型更新频率，也要查看命令队列里还剩多少旧决定。","持续反馈的动作流"]],"key":["模型每秒更新几次，与电机每秒收几条命令是两回事","假设一次给十条命令，控制器每秒使用二十条，这一段可以撑半秒。这是理解时序的例子。若整段都执行完再看，意外发生时可能继续走旧路线。"],"caption":"表 1 · 在 GB200 上逐步提速，相对 H100 初始实现的累计加速倍数","unit":"倍","bars":[["加入缓存后","5.4","含此前优化"],["加入编译与计算图","10.9","累计"],["加入低精度计算后","16.6","累计"],["再加快速版本","38","累计"]],"read":"表以 H100 初始实现为一倍，图中取 GB200 一列。每一行都包含之前的优化。最终延迟从约 5.7 秒降到 150 毫秒。最后一步单独带来的倍数约为 38 除以 16.6，也就是 2.29 倍。","limit":"这列测的是特定硬件上的推理。新任务、新房间、另一种机器人分别改变技能、场景和身体。论文另有用少量新机数据适配的实验，不能用速度表或少样本结果证明零样本换身体。","what":["如果桌上物体突然被人移动，怎样发现旧计划的代价？","继续执行整块","计算易于安排，却可能多走几步错误轨迹。测量物体移动到首个修正动作之间的间隔。","更早读新画面","有机会更早修正，同时增加调用次数。检查推理能否赶在动作队列用完前结束。"],"quiz":["最后一项单独把系统加速了 38 倍吗？","没有，38 倍以最初系统为基准","是，表尾就是该模块单独贡献","读累计实验要先找分母。若要确认快速版本会不会牺牲精度，还要另查任务表现。"],"lab":["用时间轴表格给一段录制轨迹加上模拟的推理等待，标出取图、开始计算、首条动作和下一次纠偏的时刻。","固定动作消费频率，改变块长，比较断供次数和最坏反馈延迟。","若计算已很快但旧动作仍持续很久，瓶颈可能在队列策略。"],"rel":["13","从第一天就为控制设计视频模型，哪些工作可以前移？","14","若未来视频最耗时，能否在执行时省掉？"],"quick":["累计优化将一次推理从约 5.7 秒缩短到 150 毫秒。","依赖特定硬件，需另测控制效果。","视频先验","联合预测","分段执行"],"access":"","loc":"分开读新任务、新场景、换机器人三种迁移，另查每次重新观察之前连续执行多久。"},{"sample":["夹爪擦着杯沿落下","让压缩前后的表示都能区分“夹爪在杯沿内”和“在杯沿外”。","闭合之前不能看见最终是否夹住，练习时也遵守这个时间限制。","同样一帧里，模型只调动一部分计算单元处理当前表示。","夹爪开始下降，相机在下降途中拍到杯子有轻微移动。","新命令生效时手还会继续下移，需要估计那一刻手和杯口的距离。","下一张实拍图若显示杯沿位置变化更大，原先的猜测就要被修正。"],"ref":["为可泛化的机器人控制原生预训练视频动作模型","LingBot-VA 2.0"],"n":13,"id":"13","name":"从头设计视频策略","q":"把杯子画得更清晰，为什么未必抓得更稳？","tag":"因果训练与异步控制","en":"LingBot-VA 2.0 灵波 MoE","src":"https://arxiv.org/html/2607.08639v1","cite":"https://arxiv.org/html/2607.08639v1#:~:text=Table%202","url":"https://arxiv.org/abs/2607.08639","title":"灵波第二代视频动作模型，为什么要从头训练","credit":"蚂蚁灵波，2026.07，团队研究","res":[["项目说明","https://technology.robbyant.com/lingbot-va-v2?robbyant_lang=en-US"]],"core":"视频压缩时先决定哪些细节不能丢。作者把语言和动作带进这一步，再按真实时间方向训练。执行时一边走，一边算下一段，并用新观察修正预期。","story":"两张图片的桌布花纹差很多，夹爪的位置却只差一点点。为了还原漂亮图片，模型可能更在意桌布。为了夹住薄杯沿，应该把那一点点位移保留下来。","old":"第 12 篇沿用成熟的视频生成主干。普通创作模型习惯利用整段线索、重建外观，而控制时看不见真正的未来，还要在很短时间内作出决定。","new":"团队从视觉压缩、时间顺序、网络计算量和执行时序四处一起改。特别值得单拿出来读的是视觉编码实验，它固定后续模型，问最初那一步压缩到底损失了什么。","terms":["因果顺序","预测某段时只能利用此前允许看见的信息，避免训练时偷看以后才有的答案。","稀疏专家","网络里有许多分工单元，每个输入只激活一部分，增加总容量时控制单次计算量。"],"phase":["训练 · 按控制需求压缩视频","执行 · 让计算与动作重叠"],"steps":[["保留关键细节","画面、语言语义、动作线索","压缩画面时还要求内部表示与语义和动作相关。即使一处细节只占几像素，只要影响抓取也值得保留。","面向操作的视觉表示"],["沿时间训练","按顺序排好的片段","从头训练面向控制的时间模型，限制每个位置能读取的历史范围，使训练时依赖的线索在真实执行时也能得到。","能沿时间向前推的模型"],["分派计算","视觉、动作等输入","路由模块只让一部分专家处理每份输入。再用具体机器人数据适配动作输出，分别检验动作效果和计算效率。","具备动作输出的策略"],["执行当前段","已算好的动作与当前观察","机械臂按计划开始走。记录新的相机观察，下一轮计算不必等到整段完全结束才开始。","正在执行的动作和新图"],["提前估计变化","新图与队列中将执行的动作","用学到的前向变化规律估计下一段生效时的状态。计算未来表示的过程与当前控制部分重叠。","考虑了等待时间的预测"],["回到实况","最新观测和预测进度","新一轮推演再以真实观察为依据，减少连续依赖旧预测的漂移。若杯子滑走，需要观察真正改变下一段命令。","可接续的控制序列"]],"key":["压缩决定看得见什么，时序决定来不来得及用","一个模型可以保留杯沿的位置，却直到手闭合后才算出修正。也可能每秒都很快，却早已把杯沿丢掉。两种错误要用不同实验定位。"],"caption":"表 2 · 同为 13 亿参数视频动作模型，双臂仿真 50 项任务平均成功率","unit":"%","bars":[["普通编码·常规","78.0","偏图像重建"],["本文编码·常规","86.6","语义与动作"],["普通编码·随机","76.0","偏图像重建"],["本文编码·随机","83.1","语义与动作"]],"read":"每两行在同一测试条件下比较。作者匹配了训练单元数量、下游架构和后训练流程。两组各提高 8.6 和 7.1 个百分点，支持更换视觉编码确有作用。","limit":"这项对照锁定的是一整套编码设计。语义和动作对齐各贡献多少还需继续拆。异步执行究竟省了多少时间要另看表 3。","what":["如果让模型预测的杯位和实际位置发生偏差呢？","沿用上轮预测","计算可以提前做完，但下一段可能继续追逐已经移走的杯子。","接入最近一次观察","有机会重新对准，需要核对相机取图时间和新命令生效时间之间的差距。"],"quiz":["最能单独支持编码器设计的是哪项证据？","同一规模、同一下游训练下换编码器","整套系统和另一款机器人总分对比","后者把硬件、数据、语言理解和时序优化都混在一起。回答局部问题需要局部干预。"],"lab":["准备一组只换桌布和一组只移夹爪的小扰动图片，给两种编码器做对照。","分别计算内部表示变化与真实位移的关系，同时核对下游选中动作是否变化。","若表示区分更强但动作仍不变，应检查动作模块是否利用了信息。"],"rel":["12","预训练视频模型的另一条工程路线。","01","都关心输入细节，一篇改压缩，一篇加局部重建。"],"quick":["随机条件下换视觉编码，成功率由 76% 到 83.1%。","这里检验编码设计，异步加速需另查。","视觉压缩","因果预测","异步更新"],"access":"","loc":"找出哪些设计改变学习目标，哪些主要降低延迟。不能用整套系统增益替代其中一项的贡献。"},{"sample":["学生练习接住滑动的杯子","当前画面是杯子开始滑动，答案包含杯往哪滑和手往哪伸。","即使手的示范不多，后续画面仍展示了完整运动方向。","动作通路只从当前可得的线索推断伸手方向，避免学会偷看答案。","考试时看到杯子正向右滑，没有未来帧可供参考。","练过的动作通路直接向右伸，不先生成杯子到达右边的视频。","如果伸得太晚，分别查推理延迟和对运动方向的判断。"],"ref":["世界动作模型在测试时还需要想象未来吗？","Fast-WAM"],"n":14,"id":"14","name":"执行时省掉视频","q":"训练时学过想象，动手时还要再想一遍吗？","tag":"训练保留未来监督","en":"Fast-WAM FastWAM","src":"https://arxiv.org/html/2603.16666v2","cite":"https://arxiv.org/html/2603.16666v2#:~:text=Table%201","url":"https://arxiv.org/html/2603.16666v2","title":"机器人动手前可以省去生成未来视频吗","credit":"清华与星海图，2026.03，研究论文。可做受限推理","res":[["官方推理与训练配置","https://github.com/yuantianyuan01/FastWAM"]],"core":"训练时照样要求模型练习预测未来视频，执行时让动作模块只用当前可得的信息。这样就能测一测，想象练习留下的能力能否直接用来控制。","story":"新手练倒水，教练每次都让他先说水流会落在哪里。熟练后还要每次都说给自己听吗？可以比较练过还说、练过不说、从来没练这三种情况。","old":"很多世界动作模型动手前反复生成未来画面，或者让动作与视频一起去噪。这样可能提供线索，却很耗时。直接拿掉整个视频模块又会连训练时得到的帮助一起删掉。","new":"作者把学习视频和执行时读取未来分开。训练中视频预测继续塑造表示，动作分支按部署时实际拿得到的信息学习。再与联合生成、先想象再反推、取消视频训练三种变体比较。","terms":["联合训练","同一套系统同时从动作误差和视频预测误差得到学习信号。","消融实验","有计划地拿走一个环节再测，尽可能让其他条件保持一致。"],"phase":["训练 · 两种目标一起学","执行 · 只走动作路径"],"steps":[["切分示范","当前画面、指令、后续视频和动作","把执行时真正能得到的当前情况放在输入侧，把未来视频与专家动作留给训练监督，分清答案和线索。","当前上下文及两类目标"],["练习预测视频","当前上下文与未来片段","视频模块学习从当前推断变化。未来画面出错会改变模型内部表示，让它对方向、接触与运动更敏感。","视频学习信号"],["练习直接出手","当前可见特征与专家动作","动作分支学习恢复正确动作，限制它对未来画面的依赖。两条训练信号同时存在，但部署不必先造出未来。","可独立出动作的通路"],["拿到新观测","最新相机画面与指令","沿用训练时的当前信息处理部分，提取动作需要的条件。真实的未来当然仍不可见。","动作条件特征"],["跳过视频生成","当前特征和动作初值","只运行产生动作所需的计算，省去反复生成后续视频的开销。动作生成本身仍要计算。","下一段动作"],["闭环重看","动作执行后的现场","让机器人执行，随后读取新图。分别记一次出动作的耗时、每秒可更新几次、任务最终是否成功。","可对照的速度与成绩"]],"key":["训练时让未来当老师，部署时看学生能否独立作答","最关键的对照有两组。固定训练视频目标，改变动作怎样读未来。再固定执行时不看未来，改变训练时是否还有视频目标。两组证据分别回答两个问题。"],"caption":"表 1 · 双臂仿真常规与随机条件的平均成功率，无额外具身预训练的同族变体","unit":"%","bars":[["只学动作","83.8","无视频共同训练"],["本篇快速版","91.8","训练有视频"],["视频动作联合生成","90.6","执行也生成"],["先想象再反推","91.3","执行也生成"]],"read":"前两行相差 8 个百分点。后三行最高与最低相差 1.2 个百分点。在这组条件下，保留训练监督值得做，执行时继续生成视频没有显示出同样大的收益。","limit":"相近的点估计无法证明三种方法严格等价。作者报告快速版延迟 190 毫秒，具体吞吐取决于设备和实现。换数据分布后，动作对未来的依赖可能变强。","what":["有两种节省算力的方法，会删掉同一件事吗？","只省执行阶段","保留训练代价和视频教给表示的规律，部署时省掉想象计算。","训练和执行都省","训练更轻，但模型少了一项密集的变化监督。本表第一行对应这种条件。"],"quiz":["能否直接把任何联合模型的视频分支拔掉就部署？","要先检查动作训练时是否依赖视频输入","可以，既然这篇已经证明没有影响","若训练时一直读取未来，临时切断会让输入条件改变。本篇专门设计了可独立使用的动作路径。"],"lab":["先读官方推理配置，画出测试时实际调用的模块，再拿同一条录制输入重复测试。","分开记录载入、预热和稳定推理耗时。若有匹配权重，再比较能否成功完成任务。","若动作生成已占绝大部分时间，继续简化视频分支不会明显加速。"],"rel":["11","把五种模式放回已知量与预测量的格子里。","15","换到更难的数据后，为什么会得到不同判断？"],"quick":["执行时都不生成视频，训练时学视频可从 83.8% 提高到 91.8%。","换任务难度后结果可能变化。","练习视频","保留动作通路","跳过视频"],"access":"仓库记录了消费级显卡推理。完整训练使用多卡，需另核对模型和显存。","loc":"图 1、表 1、表 2。先比执行方式，再比训练目标。另查官方推理与训练配置。"},{"sample":["分清预习、画图和临场看图","比较两名学生，一名以前练过看运动录像，另一名从头练。","两人都不许看预测草图，只有一人练习时需要交草图。","让两名都画图的学生中只有一名在做动作时可以参考草图。","这次只考同一名平时能看图的学生，排除两人练法不同。","把他临场要读的草图打乱，测同一个人少了可靠线索后下降多少。","换一个陌生镜头，若画错的草图反而误导他，读图优势就可能反转。"],"ref":["世界动作建模中，什么真正重要？","WAMology"],"n":15,"id":"15","name":"谁在利用未来","q":"动作变好了，究竟是练过预测，还是执行时真看了预测？","tag":"拆解世界动作模型","en":"WAMology DROID RoboLab-120","src":"https://arxiv.org/html/2612.29375v1","cite":"https://arxiv.org/html/2612.29375v1#:~:text=Replacing%20the%20full%20WAM","url":"https://arxiv.org/html/2612.29375v1","title":"世界动作建模，哪些成分真正起作用","credit":"英伟达西雅图机器人实验室等，2026.12.17，预印本","res":[],"core":"把视频预训练、训练时预测视频、动作分支读取预测拆开。再拿同一份训练完成的模型，只在考试时换掉它看到的未来，就能更接近因果问题。","story":"两个学生都练过预判杯子怎样滑。甲从第一天就能看自己的草图，乙从来只看眼前。甲胜过乙，可能因为画草图改变了学习习惯，也可能因为临场真的用上了图。","old":"第 14 篇发现某些基准上直接出动作已经很好。但若任务容易、训练和测试相近，多种方法都能接近满分，可能看不出预测在困难环境里的价值。","new":"作者把世界动作模型拆成几个开关，在不同任务和扰动下分别比较。尤其关键的是加入“训练方式不变，测试时把预测换成噪声”一行，减少重新训练带来的混淆。","terms":["视频预训练","接触当前机器人任务之前，模型已经从视频学到的规律。","未来条件","生成动作时允许读到的预测未来信息。它来自模型自己的猜测，和真实未来标签有区别。"],"phase":["训练对照 · 分开三个开关","测试干预 · 找到帮助发生的时点"],"steps":[["选起始权重","相同架构与不同初始化","一组继承视频模型，一组从随机权重开始。保持后续训练尽量一致，估计已有视频知识的作用。","不同的知识起点"],["改训练目标","机器人示范与动作标签","在都不读未来的两组里，只给一组保留预测视频的任务。这样就能检查训练这道附加题的价值。","只学动作与兼学视频"],["改信息通路","同样保留视频目标的模型","让一组动作模块能读未来，另一组不能。两者整个训练过程就有差异，所以这一步还不能只归因于现场信息。","完整模型与不读未来版"],["固定完整权重","同一份训练好的完整模型","正常运行作为参照。保持模型、任务和训练履历不变，只在测试时干预动作模块读取的内容。","一致的训练背景"],["换成噪声","本该送入的未来预测","保留输入位置，把有意义的预测替换成噪声。若表现明显下降，说明部署时这条信息通路确实有影响。","现场信息被打乱的成绩"],["换环境复查","普通任务、强扰动与新相机视角","分别比较各开关带来的变化。镜头位置陌生时，生成的未来可能不可靠，动作反而会被误导。","结论成立与反转的条件"]],"key":["从来没读过未来 ≠ 今天突然看不到未来","前者连训练路径也改了，后者只改考试输入。把两者混成“无未来”，就会把训练形成的表示差异也算到现场想象头上。"],"caption":"第 5.1 节图 3 及同节噪声实验 · 用真实机器人记录训练，在 120 项仿真任务中的成功率","unit":"%","bars":[["只学动作","2.6","不读未来"],["兼学视频","13.9","不读未来"],["测试换噪声","26.3","按完整版训练"],["完整模型","38.4","读预测未来"]],"read":"先比前两行，保留视频目标提高 11.3 个百分点。再比后两行，训练好的模型读到正常预测时高约 12 个百分点。首尾差值混合了多个变化。","limit":"噪声可能制造陌生输入。标准任务里读未来仅提升 1.3 个百分点，换相机视角时不读未来的模型在三组测试中反而更好。结论取决于预测可靠性和任务难度。","what":["想问“执行时这段未来有用吗”，选择哪种干预？","重训一个从不读取未来的模型","能评价另一种设计是否更好，却同时改变训练过程。","固定模型，只替换预测","更接近部署时的作用。还可以试错位视频、其他样本的预测，检查是否仅因噪声干扰。"],"quiz":["要隔离训练时视频损失的作用，应比较哪两行？","只学动作和兼学视频","只学动作和完整模型","前两行都不给动作模块读取预测，差异集中在有无视频训练目标。完整模型另外打开了读取通路。"],"lab":["画一个表格，行写正常画面和相机偏移，列写正常预测、噪声和来自另一段的预测。","固定权重与起点，按预测误差分组，看读取未来的收益何时转负。","若预测明显变差但控制始终不受影响，应先查动作模块是否根本没有利用该通路。"],"rel":["14","对齐实验开关后，理解两篇结论为什么能同时成立。","16","当预测可能害人，能否只让它提议，另设核验步骤？"],"quick":["相同权重，测试时把预测替成噪声，成功率从 38.4% 降到 26.3%。","某些新视角下读预测反而有害。","视频预训练","视频监督","读取预测"],"access":"","loc":"第 5.1 节图 3。优先看只动一个条件的对照，再看同一模型在测试时把预测替成噪声的实验。"},{"sample":["绕过盒子取货架里的蓝杯","可尝试向左推盒、向右推盒、从上方伸手三种起手。","快速预测认为向左推会腾出十厘米通道，置信度一般。","假设需要八厘米宽，先排出“左推一次、伸手、抓杯”的路线。","物理模拟显示盒子碰到隔板，只让出两厘米。","保留两厘米的新状态，再试把盒子转一下。之前有效的接近动作不用重算。","即使现在开口够宽，伸手与抓杯也要逐步验证，不能直接宣布成功。"],"ref":["用学习技能后果的世界模型加速技能级操作规划","Lazy-MOSAIC"],"n":16,"id":"16","name":"按需仿真与局部修复","q":"既然物理仿真更可靠，为什么还需要世界模型？","tag":"技能后果预测与验证","en":"Lazy-MOSAIC","src":"https://arxiv.org/html/2611.21517v1","cite":"https://arxiv.org/html/2611.21517v1#:~:text=TABLE%20I","url":"https://arxiv.org/html/2611.21517v1","title":"先预测技能后果，再决定哪些方案需要仿真","credit":"卡内基梅隆大学机器人研究所、以色列理工学院，2026.11，预印本","res":[],"core":"让便宜的模型猜一次技能做完后会怎样，先拼出有希望的整条路线。把昂贵的仿真留给这些路线。哪一步猜错，就从仿真实际算出的状态修起。","story":"蓝杯被挡在货架里面。你可以先推开盒子，再伸手进去。盒子若只挪了两厘米，后面的抓取角度就全变了。穷举每一种推法很慢，只凭想象又容易扑空。","old":"原来的技能规划器每考虑一组技能参数就跑仿真，许多尝试不在最终路径上。换成纯预测则会把“盒子已经让开”这个猜测当真，后续步骤可能建立在一个不存在的起点上。","new":"把推测和验证分开保存。学习模型估计技能能否执行、做完后的状态和不确定性，帮助决定先看哪条路。仿真有最终核验权，返回的计划中每个技能都必须通过。","terms":["技能后果","把一整段动作压成一次状态变化。例如调用一次推开后，盒子停在哪里，杯子是否露出来。","局部修复","错误落点会影响依赖它的下游步骤。保留已验证的前段与无关分支，只重算受波及的部分。"],"phase":["提议 · 低成本展开多条路","核验 · 把仿真用在关键路径"],"steps":[["列出可用技能","当前物体布局、目标、技能库","给推、抓、移动等技能尝试不同参数。这里规划的单位是一次有明确输入输出的行为，内部可以包含很多小动作。","候选技能及参数"],["估计做完怎样","当前状态和一个参数化技能","用学习到的模型快速猜可行性、结果和可信程度。暂时允许有误差，记住哪些落点还只是猜的。","带不确定性的假设状态"],["拼出候选路线","一批假设状态和可用技能","在可能到达的状态间继续搜索，把能够连到目标的有希望路径排到前面，避免给每个旁支支付仿真成本。","待检查的技能序列"],["从前向后核验","可信起点和候选路径","从真实起点或已核验状态开始，用物理仿真运行下一技能。核对实际产生的状态能否继续支持后面的步骤。","仿真所得状态"],["处理落点偏差","预测与仿真结果的差异","若盒子只移开一半，留下这个新落点。修改依赖旧落点的后续选择，保留其他有效假设，必要时再搜。","修正过的规划图"],["放行整条计划","所有技能的检查记录","核实到达目标且路径每一步都有仿真依据，才返回计划。规定时间里做不到就算失败，不能把猜完的路线当解。","经仿真核实的序列"]],"key":["猜得准可以省时间，检查过才能算找到解","仿真给的不只是通过或失败，它还给出行动后的新状态。这让一次没达到预期的推动也可能有用。若真实机器的摩擦与模拟不同，仿真通过仍需实机检验。"],"caption":"表一 · 杂乱货架取物任务一困难档，三种方法用同样 20 个布局，每次限时 600 秒","unit":"次","bars":[["逐个仿真","7","成功时均 418 秒"],["只靠学习预测","2","成功时均 8.1 秒"],["按需仿真","13","成功时均 175.1 秒"]],"read":"只看时间会挑到仅成功两次的方法。表二再按困难档汇总，逐个仿真和按需仿真平均每次试验分别调用 134.5 和 41.3 次仿真。该汇总与上面单一任务的口径不同。","limit":"时间只对成功样本求平均，且不含实际执行。各行成功的布局未必相同。核验保证只针对采用的高保真模拟器，无法自动消除现实差异。","what":["盒子预测移动十厘米，仿真只移动两厘米，怎么办？","只把这个推法记为失败","简单却浪费信息。两厘米可能正好让另一个角度能伸进去，真实落点被丢掉了。","保存两厘米的新落点","从这个状态继续找。旧抓取参数必须复查，之前已经核验过的接近步骤可保留。"],"quiz":["如果预测器偶尔很不准，最直接受到影响的是什么？","有限时间内找到可验证计划的效率","未经验证的步骤会自动获准执行","坏预测会引导搜索走弯路。只要核验规则不变，未通过的路径仍不会作为正式结果返回。"],"lab":["画一棵三层技能树，给每个节点填一个便宜猜测和一个封住的真实落点，只在要核验时揭开。","同一组落点下比较全部揭开、只猜和按路径揭开。记核验次数、成功数与废弃的后续节点数。","若好路线极少且便宜模型总排错，在相同预算内按需方案也会输。"],"rel":["09","两篇都问稀缺的信息应该用在哪里。","18","若已经有一张执行图，哪些失效节点值得重写？"],"quick":["同样 20 次，纯预测成功 2 次，按需仿真成功 13 次。","规划时间只在成功样本上求均值。","技能预测","仿真核验","局部修复"],"access":"","loc":"图 6、表一和表二。一起看成功次数、仿真调用数和规划时间。时间只统计成功试验，不能只挑最快的一行。"},{"sample":["给同一个编程助手两套工具","第一轮直接给蓝杯坐标，第二轮让相机估计，其他工具不变。","再把“抓杯”拆成找杯、算姿态、规划移动和合拢夹爪。","给两组同样多的尝试次数，分别记下有没有调用示例。","把模型真正决定的量用颜色标出，例如接触点是谁选的。","导航抵达桌边可以算第一关成功，手没拿到杯子仍算整项失败。","若提供调用示例后才会拼接低层函数，收益包含接口使用知识。"],"ref":["评测和改进机器人操作编程智能体的框架","CaP-X"],"n":17,"id":"17","name":"谁写好了机器人接口","q":"让模型写一行“抓起杯子”，它解决了多少问题？","tag":"编程智能体受控评测","en":"CaP-X CaP-Bench Code as Policies","src":"https://arxiv.org/html/2603.22435v2","cite":"https://arxiv.org/html/2603.22435v2#:~:text=Table%203","url":"https://arxiv.org/abs/2603.22435","title":"机器人编程智能体有多少能力来自人预先写好的接口","credit":"伯克利、斯坦福、英伟达等，2026.03，团队研究","res":[],"core":"把人事先封装好的能力、机器能看见的信息、失败后还能不能再试分开控制。这样才知道一次成功有多少依赖模型自己编排动作。","story":"同样让两个人做饭，一人有“自动煮饭”键，另一人只能调功率和时间。两个人都写了一行程序，背后承担的决策却差很多。","old":"很多机器人编程演示已有很强的抓取函数。函数替作者做完识别、选姿态甚至重试。不同论文的同名工具可能隐藏完全不同的工作，结果很难直接比较。","new":"作者用四个单轮和四个多轮设置改变可见状态、工具层级、代码示例与反馈形式。另让人类专家使用相同环境和基础工具，帮助判断任务本身和工具的上限。","terms":["高层接口","调用者说抓哪个物体，内部处理怎样抓。低层接口可能要求调用者自己组合分割、求姿态和移动。","特权信息","模拟器能直接给出的正确位置或轮廓，真实相机通常只能估计。"],"phase":["设题 · 控制人提供了多少","评测 · 分开算计划与执行"],"steps":[["选观察权限","同一场景和任务","第一种单轮设置直接给正确物体状态，第二种改用有误差的真实感知模块。两者仍提供高层操作。","不同感知难度"],["拆开工具箱","高层抓取与底层能力","低层设置要求程序自己把目标识别、姿态求解和控制接起来。第三种给调用示例，第四种只留接口说明。","有明确边界的工具集"],["设定重试规则","单轮或多轮预算","单轮先交出程序，多轮允许读执行结果后再调整。还要记清反馈是原始图像、结构化记录还是转述。","统一的交互协议"],["生成控制程序","任务要求和获准接口","模型组织具体调用顺序。检查它是否自己算出接近方向，还是把困难部分交给一个已经很强的函数。","可检查的程序"],["运行并分段记分","机器人与生成代码","移动机器人先要到达目标附近，之后还要抓起物品。把导航成绩与最终任务成绩拆开，避免只看到最后一个零。","分阶段成功记录"],["按条件对照","相同任务的多组结果","先比较仅改示例的第三和第四种单轮设置。若再比较单轮与完整多轮系统，要把多出来的工具和预算一起记上。","对能力来源的判断"]],"key":["读代码之前，先展开最厉害的那个函数","问它替模型知道了什么、算了什么、遇到错误是否自己重试。再把剩下的选择列出来。能组织一条长程序和能控制一次精准接触都重要，需要不同证据。"],"caption":"表 3 · 移动操作任务，取桌上的收音机，25 次试验的整项成功率","unit":"%","bars":[["人类编程参考","36","人写程序"],["低层单轮第三档","24","给调用示例"],["作者完整智能体","56","可迭代"]],"read":"三者的导航成功率分别为 88%、72%、80%。人写程序最常走到附近，整项却低于完整智能体。到达目标一米内与真正抓起来有很大距离。","limit":"三行比较不同方案。若只想研究示例有没有用，应回到单轮第三档和第四档。25 次里多成功一次就相差 4 个百分点，不能把小差距读得过满。","what":["想知道机器人抓错是因为看错还是计划错，该先改什么？","提供真实物体位姿","保留工具和预算，若明显改善，值得追查感知误差。","提供更强抓取函数","可能同时修好感知、抓姿与重试，能提升系统，却难以定位原因。"],"quiz":["哪组最适合查低层接口示例的作用？","单轮第三档和第四档","高层第一档和低层第三档","前两者主要区别是有没有调用示范。后一对还改变了观察权限和工具抽象层级。"],"lab":["找一个公开的抓取函数，把内部替调用者做的每个选择列成表。再给同一任务写两版伪代码。","保持同一输入和最多尝试次数，比较模型需要自己决定的坐标、顺序、退出条件。","若换掉工具后差距消失，就需要把原先归给模型的优势重新分配给工具。"],"rel":["18","把隐含的调用顺序与条件画成一张图。","26","当工具固定后，什么样的反馈最能帮助改程序？"],"quick":["拿收音机的整项成功率为 56%，低层单轮为 24%。","工具、反馈和尝试预算也影响分数。","工具权限","生成程序","执行反馈"],"access":"","loc":"看不同抽象层级和多轮反馈的对照。先固定工具和交互预算，再讨论模型能力。"},{"sample":["从锅柄到炉面","先找到锅柄，再抓住、抬起、放在灶台中心。","把定位节点输出的锅柄坐标，送给抓姿节点，再送到运动规划节点。","定位输出若只有一张图片，抓姿节点却要求三维坐标，检查器应当先报错。","运行记录显示手已经闭合，接触检测仍为零。","将定位目标从整口锅改成锅柄，确认新的接触点与手的相对关系。","手抓住把手后，不能再让手腕对准炉心就松开，要按偏移重新计算锅底中心。"],"ref":["用图表示策略，支持变化任务的多智能体自学习系统","GaP"],"n":18,"id":"18","name":"可执行的技能图","q":"把一段机器人程序画成图，为什么会更容易修？","tag":"感知、动作与分支检查","en":"GaP Graph as Policy","src":"https://arxiv.org/html/2607.05369v1","cite":"https://arxiv.org/html/2607.05369v1#:~:text=Table%202","url":"https://arxiv.org/abs/2607.05369","title":"把一句指令编译成一张能检查、能执行的技能图","credit":"伯克利、博世、英伟达，2026 年机器人学习会议，作者标注聚光报告。有条件可动手","res":[["项目页","https://graph-robots.github.io/gap/"],["官方快速启动说明","https://github.com/graph-robots/graph-as-policy"]],"core":"把“找到目标、选抓法、检查接触、放到指定处”变成有明确输入和连线的节点。执行前查连线，执行中查结果，失败后可以定位到具体技能或参数。","story":"机器人把杯子装袋。识别给出了杯口轮廓，抓取却需要三维姿态。把两者直接连起来，图上看着顺畅，实际少了从图像到空间的转换。","old":"一次写成长脚本时，少传一个字段可能直到最后才报错。更棘手的是脚本完全合法，手却抓空了。前者靠结构检查，后者需要环境反馈。","new":"作者让不同智能体分工拆任务、选技能、连图，执行前检查数据类型和路径，再利用模拟运行中的失败修改图。能看见哪一条边传错、哪一个节点的物理假设不成立。","terms":["节点与边","节点是一段感知、计算或执行功能。边规定谁把结果交给谁，以及什么条件下继续。","静态检查","不动机械臂就先核对端口、数据类型、连接是否齐全。能排除接线错误，无法证明一定抓稳。"],"phase":["编写 · 把指令接成图","执行 · 沿失败证据改图"],"steps":[["拆解目标","任务描述和可用技能文档","先理清哪些子任务必须先完成，哪些感知结果会被后面的技能使用。例如必须先定位锅柄才能算抓姿。","带依赖关系的子任务"],["选节点连边","技能清单和输入输出定义","把定位结果连到抓姿规划，再连接移动和夹爪控制。明确后续节点如何知道上一步是否成功。","候选计算图"],["运行前检查","候选图与技能接口","检查必要输入有没有来源，输出类型能否匹配，路径是否连通。把具体错误退回编写环节改正。","能交给执行器的图"],["按图执行","观察和已检查的图","执行器调用所需节点，保存中间结果。图结构没错，仍可能因为遮挡、姿态偏差或接触失败而抓空。","节点级运行记录"],["根据事实修复","接触日志与失败画面","论文的爆米花任务发现夹爪没碰到锅，先换抓取方法，再把定位对象收窄到锅柄。抓点变了，放锅偏移也要跟着调。","改过的局部节点与参数"],["重新验收","不同锅的位置和朝向","在变化的仿真布局里复测，再拿实体设备看残余错误。区分程序通过检查、模拟可行、真实接触成功三个层次。","图的实际完成表现"]],"key":["图的价值在于能指出下一个该检查的接口","抓错锅柄时，可能是感知节点输出锅身中心，也可能是规划节点忽略了正确的锅柄坐标。把两者之间那份中间数据拿出来，通常比重写整段更有诊断价值。"],"caption":"表 2 · 真机完成杂货订单，五种设置各 5 次，共 25 次","unit":"次","bars":[["对照系统","8","共 25 次 · TipTop"],["技能图系统","25","共 25 次"]],"read":"高篮筐这一小组是 0 次对 5 次。继续看爆米花案例，图修复后仿真成功率为 94%，实体试验为 18 次成功、2 次失败。两个任务的分母不同。","limit":"整套系统同时改变了编写者、结构检查与工具组合。25 次全成不等于永远不会失败。爆米花的两次真机失败仍涉及运动求解和位置误差。","what":["哪个错误可以在按下执行键之前查出来？","抓取节点收到了字符串而非位姿","接口声明完整时，类型检查就能发现，没必要跑一次仿真。","夹爪闭合却没夹住","数值和类型都可能合法。要看接触、图像或后续物体位移，再决定补什么检查。"],"quiz":["换了锅的抓点，为什么要复查放置节点？","手与锅的相对位置已经变化","只要手到原坐标，锅一定也在原处","节点之间还传递物理状态。代码接口相同也可能隐藏几何关系变化。"],"lab":["先画找杯、抓取、验证、装袋四个节点，每条边写出实际传递的量，再人为删去一条。","分别记录静态能发现的断线与运行后才知道的抓空。硬件允许再跑仓库预制图。","若抓空时图仍判成功，先补验收条件，再考虑更换规划器。"],"rel":["17","图里有多少技能由人预先提供？","19","修改一张图之后，怎样让下一次任务也受益？"],"quick":["真实杂货订单试验，技能图完成 25 次，对照完成 8 次。","每种布局只有 5 次，仍需扩大验证。","指令","连接技能","检查与改图"],"access":"官方快速启动说明给出示例图、技能库和硬件要求。有合适硬件时先执行预制图，跟踪一次节点失败。随后才评估自动写图。默认示例要求一张至少 24 吉字节显存的英伟达 4090 级显卡、指定系统环境、外部模型接口及受限视觉权重。可能付费，列为有条件入口。","loc":"项目页的装袋执行图和爆米花失败修复。先追一条失败路径，之后再看整套多智能体系统。"},{"sample":["从桌上的收音机到地面的罐子","第一版按“靠近桌边、定位、伸手、抓取”顺序运行。","机器人到桌边，却在伸手阶段找不到可行路径，先核对底座朝向。","比较斜向靠近和正面靠近，把不同桌边位置都试一遍。","保存一条经验，伸手前先检查目标相对肩部的位置是否可达。","换成地面罐子后，继续检查可达范围，但要按新高度计算站位。","清空旧对话，只给技能记录，和空库比较首次成功率。"],"ref":["机器人智能体如何发现可复用技能","ASPIRE"],"n":19,"id":"19","name":"把失败存成技能","q":"今天修好了一次抓取，明天的机器人能学到什么？","tag":"程序修复与技能积累","en":"ASPIRE agentic skills","src":"https://arxiv.org/html/2607.00272v2","cite":"https://arxiv.org/html/2607.00272v2#:~:text=The%20robot%20execution%20engine%20provides","url":"https://arxiv.org/html/2607.00272v2","title":"机器人怎样把一次修复变成下一次能用的经验","credit":"伯克利、英伟达、卡内基梅隆等，2026.06，团队研究","res":[],"core":"让智能体看执行细节、提出程序修改、在环境中验证，再把经过验证的经验交给下一次任务。这里最重要的是区分一次重试、一份新程序和一条可迁移经验。","story":"机器人要拿桌上的收音机。走到附近，手却够不着。再试一次相同动作、改写接近角度、把“抓前检查手臂可达范围”存进库，是三种不同层次的学习。","old":"只给最终失败，模型不知道是没看见目标、站位不对，还是夹爪滑开。只沿一个程序反复微调，又可能一直困在错误的接近方向里。","new":"系统提供详细执行记录来诊断和验证修改，用多条候选程序探索不同修法，再把有用的条件与过程提炼成以后可调取的技能。经验通过程序和上下文保留。","terms":["执行轨迹","除动作外还包括当时的观察、调用参数、返回结果、出错位置等，能重建发生了什么。","演化搜索","同时保留和改写多个候选，按实测结果选择下一轮值得继续试的版本。"],"phase":["积累 · 从错误到可靠修复","复用 · 在新任务重新验证"],"steps":[["写出第一版","任务、工具与已有经验","生成能在环境里运行的程序。程序内部可以按条件重试，先把这一类重试与之后的代码修改分开记。","可执行的初始解"],["找最早的偏差","画面、状态、调用与错误","以收音机为例，若到达桌边后出现运动规划错误，先检查接近角度与可达性，别只在最后改夹爪开合。","有证据的修复假设"],["检验多个修法","初始程序和失败记录","尝试不同站位、先后顺序或参数。把候选交给执行引擎重新跑，保留能在多个变化下起作用的修复。","经运行验证的改动"],["写入技能库","有效程序和适用条件","提炼可重复使用的操作方法。记录何时选用、需要哪些观察、如何判断失败，避免只背某张桌子的绝对坐标。","可查询的技能经验"],["带到另一个任务","新任务、当前工具和技能库","智能体参考已积累的经验重新写程序。比如换成拾取罐子，需要重新定位和判断高度，仍可沿用抓前检查。","为新任务组合的程序"],["查迁移收益","未见任务的运行结果","固定模型和尝试预算，比较读过技能库和空库时第一次能做对多少。允许继续修改后的成绩另外报告。","区分首试迁移与现场修复"]],"key":["同一次调用内重试 → 改写下次执行的程序 → 改变下一项任务的起点","第一种可以完全没有学习，第二种留下针对当前问题的解，第三种才要求信息跨任务流动。判别时追踪任务结束之后，究竟哪份记录还存在。"],"caption":"图 7 甲、乙 · 操作扰动基准各项成功率的宏平均","unit":"%","bars":[["基础版本","14","无两项增强"],["加入执行引擎","62","能读记录并验证"],["再加演化搜索","72","多候选修复"]],"read":"先加入执行引擎提高 48 个百分点，已有引擎后再搜索提高 10 个百分点。宏平均让各项先单独算成功率再平均。最值得先查的是反馈和验证怎样改变下一版程序。","limit":"这张图没有单独证明技能库能迁移。引擎既增加可见信息又支持验证，不能把 48 点全部归给某一种日志格式。另换推理模型也会改变结果。","what":["只允许给下一个任务保留一条记录，你会留什么？","本次向左移动十二厘米","相同布置下可能很快，桌高和接近方向一换就缺少判断依据。","抓取前检查目标相对手臂的可达范围","可根据新位置重新决策，但要有能测量相对位置的工具。需要拿新任务验证。"],"quiz":["程序在一次执行里重试成功，证明技能库变强了吗？","还要检查是否保存、调用并帮助了后续任务","成功就说明经验已经迁移","先定位经验保存在哪里，再清空上下文，给一个新任务查它能否从这份经验获益。"],"lab":["从五条失败日志各提炼一条含触发条件、操作和验收方法的技能，再用另外五条做盲测。","固定程序员或模型与提示长度，比较原始日志、结构化技能和空白三组首轮修复命中率。","若只有原场景受益，经验可能记住了布局，还未抽象出稳定条件。"],"rel":["18","先看一次明确的节点级修复。","26","给智能体哪些执行信息最有助于下一轮修改？"],"quick":["加入执行引擎后平均从 14% 到 62%，再搜索达到 72%。","还需用新任务单独检验技能迁移。","失败现场","修复验证","积累技能"],"access":"","loc":"图 2 看接近收音机时如何定位故障，图 7 看执行引擎与搜索的作用。跨任务复用需另查未见任务。"},{"sample":["叠两只不同高度的碗","相机返回碗的位置，夹爪接口接受开合指令，分别列明单位。","先等到反馈显示夹紧再抬起，避免在慢设备上还没夹住就移动。","将“定位碗沿、对齐中心、确认落稳”提炼成可复用操作。","固定流水线上，脚本按现有传感器结果完成整段，运行中无需再问模型。","换成把碗放进抽屉，模型沿用定位和对齐函数，另加拉开抽屉一步。","统计生产一百次总成本时，记得把最初探索脚本的花费也摊进去。"],"ref":["为不同机器人设计能够自我改进的智能体","Kinex"],"n":20,"id":"20","name":"程序还是技能库","q":"复用经验时，下一次还需要大模型在场吗？","tag":"运行环境与经验存储","en":"Kinex Code-as-Policy Code-as-Skill","src":"https://arxiv.org/html/2612.12448v1","cite":"https://arxiv.org/html/2612.12448v1#:~:text=Table%201","url":"https://arxiv.org/abs/2612.12448","title":"把经验存成独立程序，还是存成技能库","credit":"佐治亚理工与哈佛大学，2026.12，技术报告","res":[],"core":"同一次成功可以留下两种成果。固定任务可以打磨成独立运行的程序，变化多的任务可以积累成工具和步骤说明，让模型按现场情况组合。","story":"每天同一张桌上叠碗，和每天换厨房、换目标、换摆法，需要的灵活性不同。前者愿意把流程预先写死一些，后者希望保留重新安排顺序的能力。","old":"把每个任务都封成一个大按钮，模型很难重新组合内部步骤。每次又从裸关节命令开始写，重复工作很多。仿真时钟和真实设备时钟不匹配，还可能让正确顺序在现场失效。","new":"系统把设备通信、持续执行环境和技能指导分层。上层既可以生成独立程序，也能演化出工具函数和操作说明。两者都能保留经验，对运行时模型的依赖不同。","terms":["持续运行环境","前一次调用结束后，设备连接、状态和已定义的函数仍可保留，后续程序能够接着工作。","世界时钟","以环境中的时间协调观察与动作，避免仿真跑快时程序仍按电脑上的秒数等待。"],"phase":["构建 · 为程序建立公共底座","部署 · 选择经验怎样运行"],"steps":[["接通设备","相机、手臂、夹爪","采用模块化的机器人通信接口，把观察和控制能力暴露出来。换机器人先核对关节、坐标与传感器含义。","可编程设备接口"],["管理动作时间","持续会话和环境时钟","通过异步运行环境组织观察、等待和命令。把一小段连续控制放在一次程序执行里，避免每一步都等模型响应。","可连续执行的程序环境"],["积累可用经验","多轮试验和反馈","反复测试成功路径，抽取可独立运行的整套任务流程，或整理成可重用的几何计算、运动函数和操作指导。","两种可保存的成果"],["独立程序路线","固定任务与已验证脚本","直接运行程序。程序仍可读取传感器、根据条件分支。部署时可以做到不再调用语言模型。","低调用成本的固定流程"],["技能库路线","新任务、技能文档和函数","语言模型查阅所需说明，选择合适工具并组合成新程序。这里仍付出推理成本，换来临场编排能力。","依情形变化的执行计划"],["分别记账","试验成败、用时和调用费用","把制作程序时的探索开销与部署时的单次成本分开。迁移到新模型时还要确保工具定义和设备权限相同。","成功率、耗时与费用"]],"key":["把决策写在程序里，还是留给运行时的模型","同一函数可以在两条路线里使用。区分它们要看“谁在今天决定下一步调用哪个函数”。独立程序允许反馈控制，零模型调用并不等于盲走。"],"caption":"表 1 · 42 项任务各两种布局，84 回合，基础环境与技能库的交互成功率","unit":"%","bars":[["中等推理·基础","47.62","每回合 0.96 美元"],["中等推理·技能库","70.24","每回合 1.24 美元"],["高推理·基础","77.38","每回合 1.11 美元"],["高推理·技能库","79.76","每回合 1.55 美元"]],"read":"相同推理预算内比较，中等档加库提高 22.62 个百分点，最高档提高 2.38 个百分点。两档都有调用费，较强推理设置下还需考虑新增收益是否划算。","limit":"表里两种配置都让模型在线交互。它没有直接把独立程序和技能库对打。单回合接口成本也未覆盖训练、探索、机器人占用或人力成本。","what":["如果明天完全不能联网调用模型，哪条路线更合适？","部署已经验收的独立程序","可以保留局部反馈和重试。遇到程序没覆盖的新指令，需要另外更新。","只留下供模型阅读的技能说明","说明本身不会执行，仍要有负责选技能和组织调用的执行者。"],"quiz":["表中技能库成绩能证明独立程序零成本吗？","不能，两组都在进行在线推理","能，技能库一旦写完便免费运行","要测独立程序，必须单列运行时调用次数、时间和任务结果。离线制作成本另算。"],"lab":["把同一条整理流程写成固定步骤，再拆成带参数的三个函数和一页使用说明。","换容器和顺序各一次，统计复用的代码、需要修改的行数、模型调用与总耗时。","若初始任务和变化任务都能由一个短程序稳定解决，就没有必要为现场编排额外付费。"],"rel":["19","可复用经验从何而来？","30","当生成的代码与神经策略同时存在，由谁真正下命令？"],"quick":["中等推理档加入技能库，成功率从 47.62% 到 70.24%。","两组都在线调用模型。","操作经验","保存为程序或库","下次调用"],"access":"","loc":"分别核对换任务、换机器人、换推理模型时复用了什么。并列成功率、运行时间与外部模型调用成本。"},{"sample":["开柜、取杯、关柜","先准备两间厨房，一间柜门向左打开，一间向右打开。","开柜和取杯可以分开考，把开柜、取杯、关柜连起来又形成一项长任务。","训练时留下关柜前必须先取走杯子这一特定组合，不让它直接见到答案。","在熟悉的厨房单考开柜，观察能否拉对把手。","仍在原厨房，检查取出杯子以后会不会漏掉关柜。","保留同一串指令，只换柜门朝向，观察抓取方向如何改变。"],"ref":["面向通用机器人训练与评测的大规模仿真框架","RoboCasa365"],"n":21,"id":"21","name":"三百六十五项家务","q":"会开柜门、会拿杯子，加起来就会整理厨房吗？","tag":"任务与环境泛化","en":"RoboCasa365","src":"https://arxiv.org/html/2603.04356v1","cite":"https://arxiv.org/html/2603.04356v1#:~:text=Table%201","url":"https://arxiv.org/abs/2603.04356","title":"三百六十五项家务怎样用来检验泛化","credit":"得克萨斯大学奥斯汀分校，2026 年学习表征大会","res":[["作者仓库","https://github.com/robocasa/robocasa"]],"core":"把家务拆成单项动作、学过的组合、没学过的组合，再单独考虑厨房有没有见过。这样才能区分学会步骤、会串联步骤和能换环境做事。","story":"在家能把杯子放进柜子，去朋友家找不到柜门。另一种失败是在自家厨房，第一次被要求先倒掉水再收杯子。两次都是没完成，缺的能力不一样。","old":"只在一间厨房重复任务，模型可能记住固定位置。若测试时一次换掉厨房、物体和任务顺序，成绩变差又无法知道哪种变化最关键。","new":"平台提供 365 项家务、2500 个厨房环境和人类、合成两类示范。真正有研究价值的操作是选定其中一部分训练，再对特意留下的差异分组评测。","terms":["原子任务","按基准定义可以单独考的一项技能，例如拉开柜门。内部仍可能有许多控制步。","组合泛化","见过部分组成步骤，面对新的目标与排列时，能否把它们连成完整流程。"],"phase":["构建 · 分清数据的三个维度","评测 · 逐项引入陌生因素"],"steps":[["建立厨房变化","房间布局、家具与用品","将操作目标放到多种可交互的厨房中。房间数量衡量环境覆盖，与任务种类和同一任务示范次数分别记账。","可变化的场景集合"],["编排任务","单项技能和多步家务","指定初始条件和完成要求。区分一个技能、多步但见过的任务、训练数据里没有的多步任务。","带划分的任务列表"],["选择训练材料","人类示范和合成轨迹","按研究目的选数据。表 1 只用 300 项任务的人类训练集，每项 100 条，共三万条。不要把全库时长都算进这一组。","有可追踪来源的策略"],["先考单项","训练厨房中的目标任务","在相对熟悉的环境里检查基础操作。若连抽屉都打不开，后面取物失败未必是不会安排顺序。","基础操作成功率"],["再考长流程","已见与未见的组合任务","仍在预训练厨房场景里区分学过和没学过的组合。沿任务逐步追踪是第一个动作错了，还是几个正确动作没接起来。","组合任务分组结果"],["单独换环境","固定任务和不同的厨房","进一步检验环境变化时，尽量保留相同任务和评分方式。把新厨房旧任务与旧厨房新任务分开汇报。","可解释的泛化差异"]],"key":["数据规模有三把尺子，任务数、环境数和每项示范数","同样多的示范，可以都练一间厨房的一项任务，也可以分散到许多场景。前者增加熟练度，后者增加覆盖面。不能同时加完再说其中某一个因素最重要。"],"caption":"表 1 · 50 项评测任务中，英伟达通用策略第一代半在训练厨房的分组成功率","unit":"%","bars":[["原子任务","43.0","单项技能"],["已见组合","9.6","见过这类流程"],["未见组合","4.4","零样本测试"]],"read":"从单项到学过的组合已有明显落差。复杂流程可能只需一个步骤失败就整段归零。新组合更低，但这些组并非相同任务的配对版本。","limit":"任务长度、物体和难度都可能不同。表 1 没有换到全新厨房，也没有使用所有合成数据。这些数字无法单独证明换厨房的损失。","what":["如果只能再加一百条示范，先往哪里放？","同一厨房反复开柜门","当基础技能不稳定时容易定位具体接触问题，难以判断能否适应新布局。","把已有任务放进不同厨房","更适合检验位置与外观依赖。需另留真正没见过的厨房做验证。"],"quiz":["怎样专门考查换环境的能力？","固定收杯任务，只改变厨房布局","同时换厨房和收杯步骤","只改一个维度更容易归因。两者都新也重要，可以作为另一格单独报告。"],"lab":["做一张两行两列表，行是旧厨房与新厨房，列是旧任务与新组合。先用自己熟悉的三步家务填满四格。","每格记第一处失败、整段成功和各步条件成功率，留出同一批初始条件。","若长任务落差可以由各步失误累积解释，就先解决最弱的一步。"],"rel":["22","这些可用的环境和演示怎样自动生成？","24","分数很高时，如何查模型有没有走捷径？"],"quick":["某通用策略的单项成绩 43%，未见组合仅 4.4%。","组合任务同时改变了难度和长度。","厨房与任务","控制数据划分","分组检验"],"access":"","loc":"先查训练与评测划分。区分新厨房做旧任务、旧厨房做新任务和两者都新。"},{"sample":["生成一张能用的早餐桌","先检查杯子是否能站稳、抽屉把手是否连在会移动的部分上。","想让机器人打开抽屉，必须预留把抽屉拉出的空间。","把“取出勺子”绑定到当前抽屉里的那一把，安排先开再取。","实际执行发现抽屉撞上椅背，勺子还没露出来。","若任务要求椅子必须保留，就给机器人补一步挪椅。摆放本身错误时再修布局。","把通过检验的场景和示范一起保存，另留未见布局考训练后的策略。"],"ref":["通过仿真中的递归自我改进扩大具身数据规模","EmbodiedSmith"],"n":22,"id":"22","name":"让任务反过来改场景","q":"仿真房间看起来很真，机器人为什么练不了？","tag":"场景与任务共同修正","en":"EmbodiedSmith 宋文轩","src":"https://arxiv.org/html/2610.07969v1","cite":"https://arxiv.org/html/2610.07969v1#:~:text=Table%203","url":"https://arxiv.org/abs/2610.07969","title":"让场景和任务互相修改，自动生成可执行的仿真经验","credit":"香港科技大学（广州）、小米、清华等，宋文轩共同一作、项目负责人之一，2026.10，预印本","res":[],"core":"先按任务和机器人生成场景，再让机器人尝试。失败后可以改计划、换站位，必要时回头修改场景。用实际能生成多少条可执行示范来检验这条链路。","story":"柜子有门、杯子有把手、桌面也很漂亮。但固定机械臂永远够不到最里面的杯子。视觉上没问题，作为收杯练习却连第一条成功轨迹都产不出。","old":"单向生成先建房间再交给规划器。失败时规划器只能在原布局里试，无法要求把桌子调到可达高度。另一个极端是把所有难处都删掉，得到大量没有挑战的样本。","new":"作者把物体资产、场景布置、机器人站位、任务规划与运行反馈接在一起。场景预留操作空间，后续任务也能提出局部修改。关键是区分不合理和有难度。","terms":["可操作资产","有形状、碰撞边界和必要活动部件的物体。抽屉除了像抽屉，还要能沿正确方向拉开。","可达性","从当前安装位置和姿态出发，机器人能不能在不碰障碍的前提下到达目标附近。"],"phase":["生成 · 按任务准备世界","反馈 · 从一次失败倒查原因"],"steps":[["准备物体","任务描述和需要的家具用品","为交互物体准备几何、接触和活动关系。杯子要能稳定立住，柜门转动轴必须支持正确的打开方式。","可用于模拟的物体"],["安排布局","目标、机器人类型和场景要求","检查物体摆放、支撑关系、间隙与机器人作业空间。为固定机械臂和移动机器人选择合适的初始位置。","候选房间与机器人站位"],["编译任务图","场景中的实体和原子技能","将“取杯再放好”绑定到实际对象和可调用技能，标出先后依赖。检查语法、参数和连接，再交给模拟器。","可执行的候选计划"],["执行找断点","初始状态和任务图","让机器人真正尝试。区分对象引用错误、路径不可行、初始站位过远和接触失败，避免见到失败就重建整间房。","带原因的执行反馈"],["选择修正层","错误记录和场景约束","改技能次序、重选机器人位置或局部编辑场景。固定臂无法自己走近目标，因此初始放置检查尤其关键。","更新的场景和计划"],["保存可用演示","再次运行的结果","检查任务是否完成并收集轨迹。要证明这些数据有训练价值，还需要训练策略并在独立测试中比较。","示范数据及生成成本"]],"key":["房间能站稳 → 任务能做完 → 练出来的策略能迁移","这三关各自需要证据。没有碰撞穿模只过第一关。规划器完成演示过第二关。把演示用于训练后，换到未见任务成绩提高才涉及第三关。"],"caption":"表 3 · 相同初始场景，固定底座长流程的候选示范平均成功率","unit":"%","bars":[["关闭执行反馈","0.0","保留初始方案"],["不验证站位","13.2","仍能反馈"],["完整系统","71.6","两者都有"]],"read":"分别把每种删减版与完整系统比较。没有反馈的平均输出单元约 6529 个，完整系统约 78183 个。成功率提高也花了更多生成预算。移动机器人的站位影响较小。","limit":"没有可执行方案的轮次也计零。这是示范生成指标，训练出来的机器人不能直接继承该成功率。修改后任务是否仍同样难，是评估合成数据要额外检查的事。","what":["够不到杯子，允许生成器改什么？","只改机器人初始站位","适合查摆放造成的不可达性，保留原目标和障碍物。","把所有障碍都移走","成功率可能变高，但原来想练的绕障能力消失。需另外统计保留原始约束的比例。"],"quiz":["哪项证据能直接回答合成数据是否有助于策略？","控制训练预算，比较加数据前后的独立测试","场景图片被人评得更真实","高画质不保证可操作，能生成演示也不保证学到可迁移行为。"],"lab":["从一张厨房图标注机器人底座、目标物、障碍、放置区和必要活动范围，为同一失败列三种修法。","每次只准改站位、计划或场景中的一项。记录可达性、任务约束保留情况和重试成本。","若成功全靠把障碍拿走，应重新设计场景约束与验收标准。"],"rel":["18","编译任务图以后，还要查哪些错误？","23","有了能做的任务，怎样系统地增加扰动？"],"quick":["固定底座长流程，关掉反馈为 0%，完整系统为 71.6%。","测的是示范生成，学习策略还要再考。","场景布局","执行任务","修场景或计划"],"access":"","loc":"先看生成流程，再看有无任务反馈时生成成功率的对照。区分环境稳定、任务可完成、数据能改善策略三层证据。"},{"sample":["一只手扶篮，另一只手收杯","规定右手松开杯子之前，左手要一直扶稳篮子。","检查画面才发现左手提前放开，程序虽未报错，篮子却被碰走了。","用同一套程序生成暗光、花桌布或更高桌面的版本。","抽取等量常规与随机示范分别训练，防止一组练习次数更多。","按相同起点换灯光，接着单独抬高桌面，分开观察抓取方向和高度。","记录生成程序能完成几次，再单列由示范训练出的模型能完成几次。"],"ref":["为稳健双臂操作设计的强随机化数据生成器与评测基准","RoboTwin 2.0"],"n":23,"id":"23","name":"双臂任务的随机化","q":"把桌布换掉、桌子抬高，考的是同一种能力吗？","tag":"双臂数据生成与鲁棒性","en":"RoboTwin 2.0","src":"https://arxiv.org/html/2506.18088v1","cite":"https://arxiv.org/html/2506.18088v1#:~:text=Table%201","url":"https://proceedings.mlr.press/v306/chen26j.html","title":"用强随机化生成双臂数据并评测鲁棒性","credit":"上海人工智能实验室、深圳大学等，2026 年国际机器学习大会","res":[["官方代码","https://github.com/RoboTwin-Platform/RoboTwin"]],"core":"用同一任务生成大量变化版本。先让自动写出的示范程序能通过执行检查，再变化环境与指令。读成绩时同时标记训练见过什么和考试改变了什么。","story":"左手扶篮子、右手放杯子。换桌布，手通常应该保持原来的路线。抬高桌面，手必须跟着抬高。交换红蓝目标，手应该主动改去另一边。","old":"只在干净桌面示范，机器人容易把背景和物体绑定。把随机环境混在一起测，虽然能看出总体退步，却不知道它怕强光、听不懂改写，还是无法调整接触高度。","new":"平台结合双臂任务程序生成、运行反馈和视觉检查，支持杂物、光照、背景、桌面高度与语言五类变化。先确定正确动作是否应随变化改变，再理解鲁棒性。","terms":["域随机化","主动抽取不同外观、布局或任务表达，让训练或测试不只覆盖一种固定设置。","示范程序","能在模拟器里生成成功轨迹的控制程序。学习策略是之后拿轨迹再训练的模型。"],"phase":["生成 · 先有可执行示范","评测 · 有目的地改变条件"],"steps":[["描述双臂配合","物体资产与任务要求","指定左右手各自角色、操作关键位置和成功条件。不同机器人需要对应的可达范围和控制定义。","可生成程序的任务条件"],["从失败改程序","候选程序、运行错误和画面","先运行看哪里失败，再让模型利用文本或多种观察修改。检查左手有没有扶稳、右手有没有把目标放进篮子。","更可靠的示范生成器"],["扩展训练样本","可用程序和随机配置","论文给每个任务与设备组合提供 100 条常规、400 条随机化轨迹，覆盖 50 项任务与五种双臂设备。","可分组的示范数据"],["写清训练条件","选定的常规或随机化数据","训练策略前列出用过哪些变化、多少条。直接拿 100 条常规与 400 条随机训练比较，也同时改变了示范数量。","明确数据来源的两组策略"],["固定测试配对","同一起点和目标","先跑常规场景，再逐项打开干扰。光照改变时查是否仍找准物体，桌面升高时查夹爪高度是否随之调整。","逐类失败记录"],["区分两种成功","生成程序和学得策略的表现","程序能生成数据解决了供给问题。模型能在随机环境里完成任务才涉及鲁棒性。两张表即使都写成功率，分母也不同。","数据生成与控制两套指标"]],"key":["该忽略的变化别受影响，该跟随的变化必须跟上","同一目标换一种说法，行为应基本保持。把目标从蓝杯换成红杯，行为应当改变。随机化有用的前提是清楚什么算正确反应。"],"caption":"表 1 · 两代平台共同支持的任务上，第二代示范程序候选的平均成功率","unit":"%","bars":[["一次生成","62.1","不修复"],["加入执行反馈","66.7","根据运行修改"],["再用视觉反馈","71.3","多种线索"]],"read":"前后两步各增加 4.6 个百分点。表中的最佳五个程序另算一列，最后一个配置可到 78.6%。选最好的五个与平均候选质量回答不同问题。","limit":"这是生成阶段的表现。后面第 30 篇使用该环境考学习策略，常规和随机的两列不能直接与本图相减。随机化训练量与随机化测试难度也应分开。","what":["哪种变化要求机器人主动改动作？","桌面整体抬高","抓取高度应该跟着变。坚持原轨迹可能碰撞，不能以输出不变作为唯一目标。","只换背景花纹","若目标几何与可见性相同，理想轨迹应大致不变。明显偏移提示视觉依赖。"],"quiz":["两种方法一组用常规数据，一组多用了四倍随机示范，能只归功于随机化吗？","还需匹配示范数量和训练步数","只要随机组好就可以","把示范规模固定，再改变样本覆盖面，才能更接近要检验的因素。"],"lab":["给同一双臂任务写一张五行扰动表，每行先写理想动作该变还是不变，再填写真实轨迹变化。","固定起点和策略，记录抓错物体、碰撞、交接与最终成功。另设多项同时变化作为压力测试。","若单项都稳而组合大幅下降，下一步应查因素间的相互影响。"],"rel":["22","场景不合理要先修复，不能当作普通扰动。","30","用常规和随机两列，检查代码接管究竟帮了谁。"],"quick":["执行加视觉反馈使候选程序平均成功率从 62.1% 升至 71.3%。","这与策略的抗干扰能力是两项指标。","双臂任务","生成与扰动","鲁棒性评测"],"access":"","loc":"看任务种类、训练示范和测试变化。为理解 30 的常规与随机两列打基础。"},{"sample":["只会记菜单编号的机器人","写下“能按要求拿对杯子，说明理解了颜色词”这一猜想。","把“拿蓝杯”换成任务三，“拿红杯”换成任务七。","学习编号三时选蓝色区域，编号七时选红色区域，不需要解析“拿”字。","测试仍从相同的编号集合中出题，机器人照常看桌面。","即使每次拿对，也可能仅靠编号区分两项熟悉的任务。","不给编号，把颜色和位置重新组合。例如“拿离盘子最近的蓝杯”，与另一条指令成对测试。"],"ref":["机器人操作基准究竟在评测什么？","2606.04233"],"n":24,"id":"24","name":"给高分找一个反例","q":"机器人得了满分，能证明它听懂了指令吗？","tag":"基准捷径与证据审查","en":"Manipulation Benchmark Audit LIBERO DINO MLP","src":"https://arxiv.org/html/2606.04233v1","cite":"https://arxiv.org/html/2606.04233v1#:~:text=Table%201","url":"https://arxiv.org/html/2606.04233v1","title":"机器人操作基准到底测到了什么","credit":"丰田工业大学芝加哥分校、芝加哥大学等，2026 年机器人学习会议。可动手","res":[["作者发布页","https://github.com/ripl/ManipulationBenchmarkAudit"],["复核说明","https://github.com/ripl/ManipulationBenchmarkAudit/blob/main/REPRODUCIBILITY.md"]],"core":"找一个明确缺少目标能力的简单方法，让它按原来的规则参加考试。只要它也拿到高分，这张成绩单就无法单独证明那项能力。","story":"餐厅只有十道固定菜。服务员不懂菜单上的语言，却记得第三个编号对应蓝杯，第五个对应红杯。每次都送对，能说明他理解“把靠窗那只蓝杯拿来”吗？","old":"一种检验是换到更难的新场景，看模型是否掉分。但掉分可能来自陌生画面、指令或任务难度。这里反过来保留原考试，问能否绕开声称要测的能力。","new":"作者用约九千万参数的视觉模型加小动作网络，把固定指令通过索引查成每项任务学到的向量。它知道要做第几项，却没有语言编码器。再看原协议允许它拿多少分。","terms":["捷径","能满足评分要求，却不需要某项被宣称能力的解法。它也可能真的掌握了其他有用技能。","任务向量","为每个已知任务学一个可查表的数字标签。能区分固定编号，不必理解句子的组成。"],"phase":["训练 · 构造缺少某项能力的模型","核查 · 在原考试里找反例"],"steps":[["写出待证主张","一张高分成绩单","把笼统的“机器人很聪明”改成具体主张，例如高分必须依赖语言理解。只有明确主张才能设计反例。","能被推翻的解释"],["删掉语言理解","公开且固定的任务列表","为每条已知指令分配一个索引。测试时通过索引查向量，保留任务身份，去掉从自然语言里组合语义的必要性。","带编号的视觉输入"],["训练简单策略","视觉表征、任务向量和示范","让预训练视觉编码器与小型动作网络学习控制。缺的是语言处理，大量视觉能力和示范训练仍然存在。","不读句子也能选动作的策略"],["遵守原协议","原有任务和评测起点","保持考试的指令集合和计分方式，执行简化策略。这样避开“因为换了一道更难的题才失败”的解释。","各子集成绩"],["审查必要性","简化策略与已发表成绩","只要缺少这项能力的模型也能得高分，原成绩就不足以证明必须理解语言。无需先证明所有大模型都走捷径。","对成绩含义的限制"],["补关键测试","同一画面、不同目标的新指令","进一步构造没法直接查表的新组合。让几条指令对应不同的正确动作，检查策略是否跟随语言选择目标。","更有区分力的评测设计"]],"key":["存在一个反例，就能推翻“高分必须靠它”","不能倒推出其他模型都不懂语言，也不能说原基准没有价值。它仍然能考操作熟练度。真正需要收窄的是从分数到能力的那一步推理。"],"caption":"表 1 · 不设语言编码器、使用已知任务索引的策略在四个子集上的成功率","unit":"%","bars":[["空间关系","99.0","查表指定任务"],["物体变化","100.0","查表指定任务"],["不同目标","98.8","查表指定任务"],["长任务","92.4","查表指定任务"]],"read":"最值得注意的是物体子集达到 100%。读者很容易把高分理解为听懂了物体名称，实际通过任务索引也可以指定该执行哪项操作。","limit":"这里保留了任务身份。说成“完全不给任务信息也能做”会误读实验。四个子集难度不同，行间差值也不能当作某一模块带来的提升。","what":["想专门考组合式语言理解，怎样改题？","每条新说法仍提供原来的任务编号","查表策略不看词语也能沿用旧答案，语言仍不是必须使用的线索。","同图给新组合指令且不泄露编号","让目标由颜色、相对位置和动作共同决定，再检查更换一句话后目标是否跟着改变。"],"quiz":["看到这个反例，哪一句最准确？","该基准的高分本身不足以证明读懂语言","所有在这个基准上得高分的模型都只会背编号","反例否定的是必要性。要知道某个具体模型在用什么信息，还要单独干预它的输入。"],"lab":["从公开复核说明挑一组已保存试验，先手算成功次数除以总次数，再对照作者统计脚本。","记录缺失试验如何处理、每项权重、先按任务平均还是直接汇总。普通电脑可先做文件级复核。","若重算不一致，先找分母和筛选条件。若一致，也只复核了统计结果。"],"rel":["21","怎样重新切分任务，让要测的能力变得必要？","25","即使不证明懂语言，仿真是否仍能帮忙挑策略？"],"quick":["不读指令文本，仍能在物体子集达到 100%。","模型仍可按编号知道任务身份。","固定题库","去掉语言编码","寻找高分反例"],"access":"官方复核文档列出轻量统计核查脚本和已保存的试验记录。普通电脑先重算一组结果，确认试验次数、分母和表格一致。这能复核统计结论，不能代替策略重训。部分大文件另行托管。","loc":"表 1 和复核说明。先重算一组已有结果，再决定是否重新训练。"},{"sample":["要从三份策略里选一份","假设甲、乙、丙的真机成功率分别为 80%、60%、30%，权重固定。","照真机的摆放位置搭一个场景，尽量让杯子在图中大小相近。","另做亮光、暗光、有干扰杯的多个变体，规定每组权重。","若甲打滑后能自行重抓，闭环得分会保留这次补救。","假定模拟分别为 60%、40%、10%，各低二十个百分点，顺序完全没变。","选甲仍合理。若要预测甲在一百次实机中能成几次，模拟原分就不够。"],"ref":["在仿真中评测现实世界的机器人操作策略","SIMPLER"],"n":25,"id":"25","name":"用仿真挑真机策略","q":"模拟器每次都猜对，才有资格帮你选模型吗？","tag":"仿真与现实的评测相关性","en":"SIMPLER SimplerEnv","src":"https://arxiv.org/html/2405.05941v1","cite":"https://arxiv.org/html/2405.05941v1#:~:text=TABLE%20I","url":"https://proceedings.mlr.press/v270/li25c.html","title":"仿真能替真机挑选更好的策略吗","credit":"加州大学圣迭戈分校、斯坦福、伯克利与谷歌深度思维，机器人学习会议论文集 2025 年版","res":[["官方环境","https://github.com/simpler-env/SimplerEnv"]],"core":"如果目标是少做昂贵的真机试验，可以先问模拟器能不能把更强的策略排在前面。排序有用、成功率数值准确、单次成败一致是三个独立要求。","story":"甲乙策略真机成功率为八成、六成，模拟得到六成、四成。数字都有偏差，但你仍会选甲。反过来，两者的总体平均分完全正确，也可能把赢家排反。","old":"离线验证常比较预测动作与示范动作相差多远。一个物体可以从两侧抓，没照着示范走也许一样好。单步很像示范，连续走却可能逐渐偏离。","new":"作者重建真实机器人测试条件，分别尝试尽量贴近现场外观，以及在多种场景变化中汇总表现。让同一批策略分别在模拟与现实里做任务，再检查二者的关系。","terms":["线性相关","一组策略在模拟里越强，在现实中是否也倾向于越强。相关系数接近 1 表示两列数有强正线性关系。","排序错误","真机上甲明显优于乙，模拟却让乙领先。除了数逆序，还要看错过的性能差有多大。"],"phase":["准备 · 让模拟和现实可比较","验证 · 问能不能挑中好策略"],"steps":[["锁定比较对象","相同设备、任务和策略版本","固定要比较的六份策略权重和动作含义，避免把不同训练版本或不同控制频率混在两边。","一一对应的参赛策略"],["让画面接近实景","真实背景、相机与模拟物体","尽量对齐机械臂外观、视角和物体，利用真实背景匹配画面，让视觉模型看到熟悉的输入分布。","视觉匹配环境"],["建立另一组变化","灯光、背景、干扰物等","另一条路线允许多种场景变化，再对各变体结果求汇总。用它检验覆盖更多外观能否代替精确还原。","多变体评测环境"],["让策略连续行动","策略、观测和模拟环境","每个动作都会改变下一个输入。让策略自己走完整段，既能暴露误差累积，也允许它主动修正偏差。","每种策略的仿真成功率"],["对齐真机记录","各策略在同任务的真机成绩","同一行放同一份策略的两边成绩。逐任务计算线性相关，再检查哪两份策略的高低顺序被判断错了。","关联程度和错排代价"],["限定使用方式","策略排名和实际误差","如果大方向可信，可先筛掉明显落后的版本。接近的候选仍需真机复核，具体一次抓取的风险另做配对实验。","节约实机测试的依据"]],"key":["预测谁更强，预测能成功几次，预测这次能不能成功","两列数相差固定的二十个百分点，相关仍可达到 1。即使两列成功率逐项相等，也可能在完全不同的回合里成功。先确定自己要用它做哪种决定。"],"caption":"表一 · 同一机器人六份策略，抓罐、移近、抽屉三类任务与真机的平均线性相关","unit":"相关系数","bars":[["离线动作误差法","0.308","验证集"],["多变体汇总","0.778","多种外观"],["视觉匹配","0.924","接近实景"]],"read":"视觉匹配这一路在三类任务上的相关分别为 0.976、0.855、0.942。另看同表衡量错排严重程度的指标，平均从离线方法的 0.375 降到 0.056，越低越好。","limit":"每类只有六份策略，强弱跨度会影响相关。0.924 不是 92.4% 的试验与真机一致。换一种手、相机、任务或很接近的策略组，都要重新核查。","what":["模拟成绩全比真机低二十个百分点，会破坏什么？","只挑三者中最强的","只要各自都减相同数、没有截断，先后顺序保留，仍可能选对赢家。","预测明天一百次能成几次","会系统性低估。需要校准绝对数值，并检查不同任务是不是都有同样偏差。"],"quiz":["一个模拟器平均分与真机完全相同，能否保证选对冠军？","不能，交换任意两项成绩平均值都不变","可以，平均值没有偏差即可","把甲乙成绩互换，平均数不变，排名可能反转。决策需要逐策略配对。"],"lab":["在表格里写四个假想策略的真机成绩。第一列模拟全部减十，第二列交换前两名，第三列添加一个离群点。","分别计算平均偏差、线性相关和冠军是否选对。比较三种指标会推荐哪套模拟。","若相关很高却总选错最强者，改看候选前几名的错排代价。"],"rel":["23","随机化很适合压力测试，为什么未必最适合还原某个现场？","16","用模拟器核验一条计划，又需要怎样的可信度？"],"quick":["视觉匹配模拟与真机的平均相关系数为 0.924。","无法据此推断某一次抓取能否成功。","同一组策略","仿真和真机","比较排名"],"access":"","loc":"表一看策略排名。即使总体排名正确，也要另测某次具体抓取的成败是否一致。"},{"sample":["最后撞篮沿，最初就抓偏","先保存未经改动的“抓、提、移、放”程序。","日志记录抓住时杯心已经偏离手中心三厘米，移动后偏差仍为三厘米。","逐时刻给绝对坐标，或在各技能结束时直接写出杯心相对手的位置。","偏差抓起时就有，后面没有继续增加，先排查初始抓点。","只修改接近杯子的方向，暂时不改篮子坐标，观察误差是否消失。","换成杯柄朝向相反的杯子，检查修复是否还成立。"],"ref":["机器人智能体的模型、技能、反馈和课程安排受控研究","2611.09030"],"n":26,"id":"26","name":"失败反馈该写多细","q":"告诉智能体每一毫秒发生了什么，它就更会修错吗？","tag":"反馈时机与空间关系","en":"Controlled Study Agentic Robotics VABAR Feedback","src":"https://arxiv.org/html/2611.09030v1","cite":"https://arxiv.org/html/2611.09030v1#:~:text=Table%202","url":"https://arxiv.org/html/2611.09030v1","title":"编程智能体需要多少反馈才能学会修错","credit":"博世、英伟达、伯克利，2026.11，受控研究","res":[],"core":"按一次有意义的技能决策组织反馈，标出物体之间的相对关系。很多故障在最后才显现，真正需要改的决定发生得更早。","story":"最后放杯时撞上篮沿。密密麻麻的位置日志能告诉你碰撞发生在第几秒，却未必提醒你，抓杯时就夹得太靠边，导致杯底一直偏离机械手中心。","old":"只看最后成败很难追溯。给每一个小动作加日志又要求模型自己找出哪些动作属于同一决策，自己从世界坐标算出杯底相对篮口的位置。","new":"研究把模型、已有技能、反馈组织与练习安排作为不同变量，在九项操作、631 种配置、约 2.8 万次智能体运行中检查谁能从失败中改进。值得读的是时间和空间两组对照。","terms":["归因","从最后看得见的症状往前找，确定该改哪一个决定。","物体坐标","以物体自身作为参照，直接说夹爪在杯柄右边多远。换桌子后这种关系可能仍成立。"],"phase":["实验 · 重新组织同一次失败","修订 · 看下一版到底改了哪里"],"steps":[["保留第一版","任务、初始工具库和模型","先记录没有运行反馈时能写出怎样的程序。把第一次做得好和经过反馈进步大分开统计。","起始策略与成绩"],["记录失败现场","模拟运行和中间状态","记下每段技能调用、物体位置、返回值与最终停止处。留住早期错误，别等撞到篮沿才开始录像。","可重新整理的执行记录"],["改变报告形式","同一类运行记录","时间上可按整回合、每个运动或完整技能汇报。空间上可给世界坐标、物体相对位置，或再标出把手等部件。","几套可供比较的反馈"],["追溯最早误差","失败报告和原程序","要求智能体指出哪次选择使状态偏离预期。技能前后物体与手的相对位置，可能比最后一刻的绝对坐标更直接。","需要修改的决策点"],["改一版再试","程序与修复假设","重新组合工具或重写任务逻辑。检查它究竟修改了抓点、目标参照还是最终位置，避免只靠不断重复运行。","候选新程序"],["换留出对象","没有参与调试的物体","在留出的样本上比较成功率，同时保留各任务成绩。判断修复是记住单次故障，还是学到了更普遍的处理方式。","反馈结构的实际收益"]],"key":["症状出现的时刻，可能晚于原因发生的时刻","表 3 再换空间表达。世界坐标加关系为 30%，用物体坐标为 40%，再加部件标注达 52%。前两者重组已有信息，最后一步还提供了额外结构，解读时要分开。"],"caption":"表 2 · 五项操作的留出测试，按时间组织反馈后的总体成功率","unit":"%","bars":[["初始程序","3","反馈前"],["整回合反馈","25","每次汇总"],["逐运动反馈","36","底层动作"],["逐技能反馈","52","有意义的决策"]],"read":"挂工具时，整回合反馈只到 7%，逐技能为 90%。但装注射器时最终摆放已经暴露问题，整回合为 90%，逐技能只有 50%。先看故障性质再选报告格式。","limit":"这里的总体来自表 2 的任务子集。改变报告结构可能也改变长度和计算负担，不能声称所有任务都该输出更长日志。相关的代码改动数量也不等于因果贡献。","what":["杯子放偏了，哪一份消息能把原因推回抓取时刻？","最后一帧给篮子和杯子坐标","足够判断放偏多少，难以分清是起初抓偏还是途中滑动。","每个技能前后记录杯子相对手的位置","如果偏差从抓起就有，优先改抓点。若移动中才出现，检查夹持与运动。"],"quiz":["为什么仅给最终结果在某些任务上也很强？","终态有时已经直接暴露需要修改的几何关系","说明早期的每个决定都正确","能从终态定位问题时，额外的运动记录可能只带来阅读负担。"],"lab":["同一条失败记录写成按时间和按技能两版，再各做一份物体相对坐标版。","匹配总字数、模型和修改轮数，统计首轮改对位置的比例和换物体后的成功率。","若统一字数后差异消失，应优先研究信息筛选和上下文成本。"],"rel":["09","搜索也有同样的问题，信息对哪个决定有用？","19","修好的程序如何变成下次还能用的技能？"],"quick":["按运动反馈平均为 36%，按技能反馈为 52%。","有些任务仅看终态也足够。","运行记录","重新组织反馈","修改决策"],"access":"","loc":"图 2、发现三和四。看反馈时机、物体相对位置和策略更新。分清写第一版程序与改好它的能力。"},{"sample":["试着让两块积木对齐","模型看到两块积木和目标方向，提交夹爪下一处目标位姿。","一种尝试从正面推，另一种绕到侧面，两者得到不同的后续画面与奖励。","反复训练后，能带来更好结果的决策在相似状态下更可能出现。","换到真实双臂，确认坐标范围、姿态格式和哪只手接受动作。","第一下把积木推歪，重新读图后再给下一目标，不能假设物块已经到位。","分别记录训练任务内表现、未见手臂上的抓物，以及真机两块积木是否对齐。"],"ref":["在仿真中训练推理模型直接使用真实机器人","PEAR"],"n":27,"id":"27","name":"仿真奖励改写模型","q":"不看专家示范，机器人能从试错里学到什么？","tag":"仿真强化学习与迁移","en":"PEAR MIT RURL","src":"https://arxiv.org/html/2611.18562v1","cite":"https://arxiv.org/html/2611.18562v1#:~:text=General%20pickup","url":"https://arxiv.org/abs/2611.18562","title":"完全在仿真里训练推理模型，让它直接使用真机器人","credit":"麻省理工、伯克利、加州大学圣迭戈分校、英伟达等，2026.11，团队研究","res":[["开源实现","https://github.com/mit-han-lab/pear"]],"core":"让已有推理模型直接看相机画面，提出机械臂末端下一处目标。仿真负责大量尝试与打分，训练系统根据结果调整模型参数。最后把学过的决策方式带到真机。","story":"学拿杯子可以跟着老师每一步走，也可以自己试，最后看有没有拿起。后者还得解决一道题，没抓住到底是接近太高、角度错了，还是提前闭合？","old":"第 19 篇用反馈改程序，换任务时靠读程序与经验。这里把要修改的对象换成模型的权重。训练用机器人的任务奖励，不需要给出每一步应该怎么做的示范。","new":"研究者搭建能并行运行长交互的后训练系统，让一个 270 亿参数的开放权重推理模型在模拟器里练习。输出是下一目标位姿，由既有控制机制落实到关节。","terms":["末端位姿","夹爪需要到达的空间位置和朝向。它比每个关节如何转动更接近任务意图。","强化学习","从尝试得到的回报更新策略，使将来更容易产生高回报的选择。无需每一步都有人给标准答案。"],"phase":["训练 · 在仿真中改参数","迁移 · 用新身体重新观察"],"steps":[["统一交互方式","相机、任务指令与动作定义","让模型观察场景并输出下一步末端目标。仿真把目标变成机械臂运动，再返回新画面，形成一轮交互。","可重复的观察动作循环"],["并行尝试","许多起点和候选行为","让模型多轮尝试完成模拟操作，记录哪些行为序列获得任务回报。失败轨迹也参与判断哪些策略值得减少。","带结果的交互记录"],["更新并扩展","回报与模型生成记录","先在第一套仿真操作任务上优化，再加入第二套环境的两项任务。比较基础、第一阶段与继续训练的权重。","三份可比较的模型"],["换到真实双臂","未用于训练的设备与相机","把现场画面和约定的动作格式交给同一模型，不在测试机器人上先收专家示范。设备侧仍需支持对应位姿指令。","新环境的动作建议"],["执行后再看","预计末端目标与真实结果","底层控制推动机械臂朝目标移动。模型依据下一次实际观察继续决策。位置接口降低设备差异，无法保证每个目标都可达。","跨多轮的真实操作"],["分开考迁移","抓物、方块对齐与其他新要求","分别标明训练里是否见过任务、机器人和视觉环境。总成功率之外再拆每类任务的试验数量和常见错误。","可界定范围的迁移证据"]],"key":["仿真是能给分的练习场，经验留在模型参数里","没有机器人专家示范，仍有基础模型原有的能力、动作接口、模拟器、奖励与大量计算。读者可以先问，若奖励只看最终位置，有没有不符合要求却能得分的行为？"],"caption":"真机迁移实验 · 10 种物体各抓两次，另有 10 次方块对齐，共 30 次","unit":"%","bars":[["基础模型","0","无此后训练"],["第一套仿真后","23","仅第一阶段"],["两套仿真后","60","继续训练"]],"read":"这组真机试验里完整训练版完成约 18 次。附录表 2 又显示，第一阶段模型在相同仿真基准上用高推理预算为 74.4%，低预算为 21.9%。推理预算也会影响结果。","limit":"真实试验规模有限。第二阶段同时多了训练步数和任务类型，无法只归因于任务多样性。这里的零示范特指机器人技能的后训练，模型此前已具备通用知识。","what":["如果有一次失败，想让下一次做得更好，改哪里？","更新模型的参数","需要把回报和生成记录带回训练系统。后续任务可能受益，也可能遗忘原来的能力。","只改当前程序","便于定位和撤销。若程序没有被保存或传入下一任务，模型本身不会因此改变。"],"quiz":["只输出末端目标，是否意味着无需任何控制器？","还需要把目标转换为可执行运动","模型已经给出所有电机电流","目标位置与真实关节命令属于不同层次。能够迁移还取决于两端的接口和控制能力。"],"lab":["挑一段公开演示，逐步写下观察、预期末端位置、动作后变化与任务回报，再设计一个能骗过简单奖励的例子。","固定同一目标，分别用只看到位与同时检查抓稳、松手后的状态来评分。","若两种评分在失败案例上总能区分正误，应再检查训练覆盖与控制延迟。"],"rel":["19","两条路线都靠失败改进，保存经验的位置不同。","25","仿真训练有用，也要另验仿真评分能否预示真机表现。"],"quick":["30 次真实双臂操作中，完整训练后成功率为 60%。","基础模型已有知识，后训练计算量大。","模拟试错","更新权重","真机迁移"],"access":"公开实现涉及分布式训练和大量仿真。建议先核对真机试验和动作格式。","loc":"先看未见任务、未见机器人和真机测试如何分组，再看开源实现的分布式训练要求。"},{"sample":["人拿杯和机器人拿杯","人手视频有腕部路径却无夹爪开度，机器人示范同时记录开度和位置。","视觉侧识别蓝杯，视频侧练习杯子随手离开桌面的变化。","手和夹爪的抬升方向可以一起学，人类样本中缺失的机械开度不评分。","当前指令改成“把杯子移到盘边”，先确定物体和终点。","双指手只需开合，五指手需要更多关节信息，可能要另做设备适配。","检查测试使用的权重是否已在目标设备练过，再决定能否称为直接迁移。"],"ref":["地平线技术报告，通过统一世界建模扩大机器人学习规模","HWM-0"],"n":28,"id":"28","name":"人手、机器与模拟经验","q":"人的手和夹爪长得不同，什么经验还能共享？","tag":"统一任务空间与多源监督","en":"HWM-0 Horizon World Model 地平线","src":"https://arxiv.org/html/2612.24933v1","cite":"https://arxiv.org/html/2612.24933v1#:~:text=Table%201","url":"https://arxiv.org/abs/2612.24933","title":"地平线统一世界模型，怎样合并人类、机器人和仿真经验","credit":"地平线世界模型团队，2026.12.15，技术报告","res":[["项目说明","https://horizonrobotics.github.io/HWM/"]],"core":"把可以共享的操作描述到手或夹爪在工作空间里的运动。再让人类、真机、仿真数据各自提供可靠的训练答案，缺失的控制量跳过，避免把未知当成静止。","story":"你用五指拿杯，机器人用平行夹爪拿杯。人手的关节角无法直接照抄，但接近杯子、接触、抬升的顺序，以及手相对杯子的路径仍有共同之处。","old":"把所有数据硬转成同一台机器的关节命令，很容易编造原视频没有记录的量。完全分开学又浪费了人类第一视角视频中大量不同任务的接触和运动经验。","new":"报告把具身理解、视频预测和动作预测接在一起。在有人手轨迹且质量可靠时，将它映射到与机器人末端共享的任务空间。缺失或无效维度不参与相应误差计算。","terms":["任务空间","用工作区域里手到哪里、朝哪里来描述运动。不同机器可以用不同关节组合到达相近的位置。","监督掩码","给答案表打勾。知道正确值的地方才评分，没记录的维度不会被误当成零。"],"phase":["训练 · 让不同来源各教一部分","使用 · 从共享动作到具体设备"],"steps":[["检查可用标签","第一视角视频、真机与仿真记录","将片段、语言描述和动作时间对齐。区分可靠的手部轨迹、机器人精确记录和只有图像的样本。","按可用信息标注的训练窗口"],["分别练看与预测","场景问答、子任务标签和视频","理解分支练物体、状态与当前任务，视频分支练从上下文预测后续。为后面一起学习提供两个起点。","语义条件和视频预测能力"],["共同学习动作","语义条件、视频和运动目标","由理解结果为视频与动作分支提供条件。共同优化时屏蔽缺失目标、不启用的控制维度及补齐序列的空白段。","共享任务空间中的策略"],["给当前任务","新场景和指令","能直接指定当前动作时输入具体要求。长任务若只给模糊终点，还需要把该阶段要做的事情明确下来。","当前交互的语义条件"],["决定设备接口","预测的运动和目标机器人","常规夹爪可使用末端位姿与开合。灵巧手或移动底盘可能需要额外的本体控制维度，并用目标设备示范再适配。","机器可接收的动作"],["核对迁移口径","权重版本与测试协议","把同一份权重跨基准的结果与目标设备再训练分开记录。评估人类视频是否有用，还需看改变其用量后的闭环任务表现。","可追溯的迁移结论"]],"key":["人类示范能教“往哪动”，未必能教“每个电机怎么转”","手的位置轨迹可以帮助识别接近与抬起，手指施力和夹爪摩擦却未必可见。最重要的设计决定之一，是在哪些地方承认没有答案。"],"caption":"表 1 · 三类独立交互记录的规模，合计 108155.40 小时","unit":"小时","bars":[["人类第一视角","98904.64","部分可提取手轨迹"],["真实机器人","7029.42","状态与动作"],["仿真交互","2221.34","状态与动作"]],"read":"人类视频时长约占 91%。这解释了为何值得为异构标签设计训练方式。作者另报告同一份权重跨五项机器人基准，无需逐基准后训练。特定设备的适配属于另一组设置。","limit":"库里时长不等于训练时抽样权重，也不是对性能贡献的比例。若想归因于人类视频，需要控制机器人数据、训练预算和测试集，比较增加人类数据前后的执行结果。","what":["人手视频里看不清某根手指，怎样处理该维度？","把缺失值写零并参与打分","模型会收到“手指应当保持该数值”的错误信号，缺失越多问题可能越大。","不在该维度评分","保留仍然可靠的画面和运动监督，不会强迫模型拟合一个捏造的动作答案。"],"quiz":["第一视角视频约占总时长九成，能推出训练更新也有九成来自它吗？","要再看采样权重、重复次数和有效标签","时长占比就等于学习贡献","不同来源可按不同概率取样，每个样本接受的监督也不同。贡献还需用受控实验判断。"],"lab":["取人手拿杯、双指夹爪拿杯和仿真拿杯各一段，画出位置、朝向、开合、力、语言、画面六列。","逐格写明直接观测、估计或缺失，列出可共享与仅本体可用的目标。","若手的轨迹大部分不可靠，先用其训练视觉变化，再评估动作映射。"],"rel":["03","另一条跨设备路线如何转换人手数据？","29","共享表示之后，目标机器人还需要几条自己的示范？"],"quick":["人类视频约占总交互时长的 91%。","时长与训练贡献不能画等号。","三类经验","共享任务空间","设备适配"],"access":"","loc":"项目说明和图 1。检查跨基准是否复用同一份权重，增加人类视频对闭环表现的影响如何测量。"},{"sample":["把玩具车轮装上车身","人类视频展示装配顺序，手持夹具记录接近方式，遥操作记录机器人的实际控制。","画面中轮孔和车轴要对齐，动作则要让轮子沿轴线推进。","另一种手的开度和运动范围不同，通用的对齐意图仍要转成本机控制。","一组只说“装好玩具车”，另一组指出当前轮子和对应车轴。","轮子卡住时重新观察，检查高层有没有给出新的纠错步骤。","若额外给五条目标机器示范，应与原先无该类示范的设置分栏记录。"],"ref":["英伟达第二代通用机器人模型技术白皮书","GR00T 2"],"n":29,"id":"29","name":"人类示范迁移到机器人","q":"目标机器人一次没练过，为什么也可能会做？","tag":"跨身体迁移与高层指导","en":"NVIDIA GR00T 2 GROOT2 NVIDIA","src":"https://research.nvidia.com/labs/gear/gr00t-2/","cite":"https://research.nvidia.com/labs/gear/gr00t-2/#:~:text=On%2050%20tasks","url":"https://research.nvidia.com/labs/gear/gr00t-2/","title":"通用机器人模型第二代，怎样从人类视频迁移到机器人","credit":"英伟达，2026.11，技术白皮书","res":[["技术白皮书","https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf"]],"core":"人类、手持夹具和机器人一起提供经验。底层联合预测画面与动作，高层还可指定当前步骤和抓放位置。评价“没练过”时，先说清哪一种身体没有练过。","story":"你看别人组装玩具车，知道轮子最后应装在什么位置。轮到一只新的机械手，它还需要知道从什么角度抓、夹爪怎么闭合。示范的共享部分和设备特有部分同时存在。","old":"要求每台新机器人都重新采集所有任务很昂贵。只依赖人类视频又缺少准确机器人命令。即使底层动作很熟练，长流程也可能因为抓错零件而失败。","new":"团队把三类经验放进统一预训练，使用共享的视频动作主干与适配不同机器的输出模块。另提供高层推理接口，允许分步指令与图像位置提示参与控制。","terms":["目标身体零示范","测试机器没有练过这项任务，但人类或其他设备的数据中可能见过。","位置提示","在相机画面上指明抓哪里、放哪里，让底层策略少承担一部分目标选择。"],"phase":["训练 · 拆分共享与专用经验","执行 · 追踪谁在决定下一步"],"steps":[["汇入三类记录","人类第一视角、手持夹具与遥操作","公开说明列出人类约 40.3 万小时、手持夹具约 1 万小时、机器人约 2.35 万小时。各自能提供的动作信息不同。","多来源操作经验"],["共学画面与运动","近期画面、指令与机器人状态","在共享网络中一起恢复未来视频与成段动作，让物体应该怎样变化和手应该怎样动相互提供线索。","共享的动作与结果表示"],["接到不同身体","通用表示与设备特征","较小的专用输出模块将共享能力落到具体机器的命令。若允许目标任务少量示范，再单独记录微调时间与数据量。","不同身体可用的控制策略"],["明确上层权限","整项任务或分步指导","一种设置只给任务，另一种让推理模型给下一步指令，还可在画面标出位置。两者给底层的难题不同。","具体步骤和可选位置线索"],["执行动作块","最新观察与指导","底层策略共同预测未来画面和动作，执行一段再观察。长任务中，上层可以根据进展继续给新要求。","实际动作与新的场景"],["拆开三种增益","不同训练和指导设置","先比较目标设备零示范和加五条示范，再单独比有无高层指导。一次实验里不能把两类帮助加到同一条因果解释上。","迁移、适配、纠错三类证据"]],"key":["“谁没见过”比“有没有见过”更精确","人见过、另一台机器练过、目标机器看过别的任务、目标机器练过本任务，分别提供不同经验。逐格检查这四件事，再判断结果离真正的新任务还有多远。"],"caption":"团队项目页 · 50 项目标机器人未练过、其他来源出现过的任务","unit":"%","bars":[["目标机零示范","40","不加本任务示范"],["每项五条示范后","95","额外微调"]],"read":"增加少量目标任务示范并微调后高出 55 个百分点。另一个位置指令实验从 40% 到 92%，其中高层还给步骤和抓放位置。两处恰好都出现 40%，所测问题不同。","limit":"这些是团队公布的结果。少量适配的硬件成本不能替代底层大规模预训练成本。目标机器没练过不代表全体训练数据从未包含任务，额外指导也不能算底层完全自主。","what":["让高层先圈出抓取位置，成功率提高意味着什么？","研究整个系统","额外指导可能确实减少选错目标，是可用的系统改进。","研究底层是否独立理解","任务已被简化，需要去掉位置提示或加入错误提示，检查底层如何反应。"],"quiz":["五条示范后的 95% 可以写成零示范成功率吗？","不能，五条目标任务记录已经用于适配","可以，因为预训练时目标机没见过","零示范针对评测前的完整训练历史。新增适配记录改变了条件。"],"lab":["给一项任务建立四列证据表，人类见过、别的机器做过、目标机器有示范、高层给位置。","按这四列把公开演示分组，无法核实的标未知，只在相同条件下比较。","若去掉位置标记后只剩选错目标，优先研究高层定位，别先加动作示范。"],"rel":["28","把三类数据对齐到共同的表示。","05","高层给错计划时，谁应该先发现并修改？"],"quick":["目标机器零示范成功率 40%，每项补五条并微调后为 95%。","其他身体的数据中出现过这些任务。","不同身体","共享运动规律","本机动作"],"access":"","loc":"对照“目标机器人没见过”和“所有数据都没见过”。把零示范、少量示范、加入高层纠错三种条件分开。"},{"sample":["蓝杯收纳时谁控制手臂","先确定“定位、抓、放”三类调用的参数含义，写进技能词汇表。","当录像里的手抓稳杯子，给同期画面与动作配上抓取片段。","练习同时恢复“抓蓝杯”的程序、手怎样闭合、杯子怎样被提起。","模型给出抓杯程序和一段伸手动作。默认模式里，下发的是后者。","混合模式若发现程序只会反复定位却不推进，就退回这轮的伸手动作。","日志分别写下本轮用谁、杯子是否真的抬起、下一轮有无改变控制来源。"],"ref":["具备智能体能力的世界动作模型","AW-0"],"n":30,"id":"30","name":"代码何时真正接管","q":"机器人写出了代码，它真的运行了吗？","tag":"代码、视频与动作联合预测","en":"AW-0 AW0 Agentic World Model","src":"https://arxiv.org/html/2610.30136v1","cite":"https://arxiv.org/html/2610.30136v1#:~:text=Hybrid%20Evaluation","url":"https://arxiv.org/html/2610.30136v1","title":"代码、未来画面与动作能否一起生成","credit":"伯克利、英伟达、宾夕法尼亚大学，2026.10，团队研究","res":[["作者公开仓库","https://github.com/BerkeleyAutomation/Berkeley-Agentic-Robotics-Toolkit"]],"core":"默认模式里，代码是影响动作生成的子任务计划，机械臂听动作分支的。混合模式给程序一个接管机会，只有在有效性与进度检查通过时才让它执行当前阶段。","story":"屏幕写出“定位蓝杯、夹紧、放入篮中”，旁边还有一段预测视频。手真的移动了。只看这三样同时出现，你无法判断程序在控制手，还是模型一边做一边写计划。","old":"第 11 篇能一起猜视频和动作，却未必把长任务写成结构化步骤。第 18 篇程序能调技能，成败又依赖工具和连接。把两条路线放在一个模型里，还需要明确发生冲突时听谁的。","new":"系统自动给示范补上技能程序，联合学习代码片段、未来画面与连续控制。默认让代码参加内部决策，另设能调用实际工具的混合模式，在每次重新规划时决定哪条通路有控制权。","terms":["代码片段","描述当前子任务的一小段技能调用。可以只是模型内部的计划，也可以交给具有真实实现的执行器。","控制权切换","同一轮有程序和动作块两条候选，按规则选择当前真正送给机器人执行的来源。"],"phase":["训练 · 给轨迹补上程序","执行 · 每轮判断谁来控制"],"steps":[["建立技能词汇","抽样的任务记录与接口声明","从各任务抽取示范写子任务程序，提炼重复技能，确定词汇后固定技能库。训练标注用的接口声明本身未必能驱动机械臂。","稳定的技能调用词汇"],["给其余片段标注","剩余示范与已写好的映射","接触与运动模式相符时复用已有程序，遇到新模式再生成标注。把当前程序片段与同期动作、视频对齐。","代码、动作、视频三路目标"],["共同预测三路","任务、观察与历史片段","遮住部分代码单元，同时给视频与动作表示加噪。共同恢复三种目标，让计划内容在生成过程中影响连续动作。","可同时给出三种结果的模型"],["产生两种候选","最新观察和压缩的计划历史","重新规划时，同时得到一段技能程序、一段动作和未来画面。默认路径直接发动作块，不调用生成的程序。","计划文本、动作块和预期画面"],["检查程序接管","混合模式与已实现的工具","检查程序片段是否符合执行要求、是否有进展。通过才用具体工具执行当前阶段，否则使用同一次预测的动作块。","本轮实际控制来源"],["观察并再判断","执行后的现场和片段历史","把实际进度和此前计划纳入下一次决策，再次判断能否接管。审计时分别记录生成、通过检查、实际调用和任务完成。","可逐轮追踪的控制记录"]],"key":["写出程序 ≠ 通过检查 ≠ 调用工具 ≠ 完成任务","最直接的证据是最终控制命令来自哪条通路。默认模式的程序虽然没有运行，仍通过联合生成影响动作。要检查它的贡献，需要另外干预代码内容。"],"caption":"第 3.1 节表 1 · 双臂仿真 50 项任务，每项 50 次，按测试环境分组的成功率","unit":"%","bars":[["常规·默认","80.8","动作分支控制"],["常规·混合","63.1","允许程序接管"],["随机·默认","20.6","动作分支控制"],["随机·混合","29.2","允许程序接管"]],"read":"常规环境混合版低 17.7 个百分点，随机环境高 8.6 个百分点。两种条件等权平均后默认 50.7%，混合 46.2%。哪项更重要取决于部署中会遇到什么。","limit":"关键限制在表前的协议说明。混合仿真版另用通过程序收集的示范，训练来源也变了。不能据此把随机环境的 8.6 点全部归因于现场接管。检查通过也不保证现实操作安全。","what":["这一轮生成的程序合法，却不能推动任务向前，混合模式怎么走？","进度检查未通过","由同一次预测得到的动作块驱动到下个规划点，程序可以留下计划信息。","假设两项检查都通过","才有资格调用工具接管当前阶段。下个规划点重新判断，并非整项任务永久切换。"],"quiz":["怎样更干净地测出程序接管的贡献？","同一份权重、同一批起点，只切换是否允许执行程序","直接比较表里两种训练来源不同的配置","固定权重可隔离运行规则。再分别记录通过率、实际接管率与接管后的成败，才能解释差异。"],"lab":["先用表格模拟十轮决策，列出生成片段、是否合法、是否推进、实际控制来源、后续进展。","规划一次配对试验，固定权重、工具和起点，对照始终用动作块与允许接管。分别按常规和扰动统计。","若同权重后优势消失，优先检查程序示范改变了哪些训练样本，暂不把获益归给接管规则。"],"rel":["11","先理解视频与动作怎样共同生成，再加程序一格。","19","程序标注、失败反馈和可复用技能之间如何衔接？"],"quick":["随机环境中混合版高 8.6 个百分点，常规环境却低 17.7 点。","两种设置连训练示范的来源也不同。","生成程序","检查能否接管","选控制来源"],"access":"公开工具库将相关工作列为进行中。先做控制来源的纸面推演。","loc":"第 2.3 节、第 3.1 节表 1、附录中的执行规则。两种仿真配置使用了不同来源的示范，不能把差值全归因于代码接管。"}]</script>
+<script>"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const D=JSON.parse($('#content').textContent), paper=n=>D[+n-1], pad=n=>String(n).padStart(2,'0'), group=n=>Math.floor((n-1)/5),
+groups=['从观察到动作','世界模型与规划','世界模型如何行动','程序与可复用技能','仿真与评测','智能体与控制'],
+asks=['为什么认得出蓝杯，手却伸错方向？','哪种未来信息对选动作有用？','学视频与使用预测分别贡献什么？','技能存在哪里，失败以后改什么？','仿真替我们检验了哪一个判断？','谁决定下一步，最终谁控制手臂？'],
+weeks=[[9,8,15,16,19],[30,18,17,20,26],[1,6,7,10,11],[14,12,13,4,3],[24,22,21,23,25],[27,29,28,5,2]],route=[9,8,15,16,19,30],
+weekGoal=['画出预测、搜索、核验和修复之间的信息流。','比较代码作为计划、控制器与技能库的区别。','找出局部、特征、视频和动作分别由什么监督。','标出每篇在训练与执行时分别依靠什么。','为一个仿真任务设计只改变一个条件的测试。','把大系统缩成一个能用小模型或已有记录验证的问题。'];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icons={book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',map:'M3 4h7v7H3zM14 14h7v7h-7zM15 4h6v5h-6zM6.5 11v6.5H14M10 7h5',comp:'M3 5h7v14H3zM14 5h7v14h-7z',menu:'M3 5h18M3 12h18M3 19h18',star:'M6 3h12v18l-6-4-6 4z',down:'m5 9 7 7 7-7',arrow:'M4 12h16m-6-6 6 6-6 6',note:'M15 4H4v17h16V10M10 13l1-4 8-8 3 3-8 8z',out:'M9 5H4v15h15v-5M13 4h7v7M9 15 20 4',check:'m4 12 5 5L20 6',back:'M20 12H4m6-6-6 6 6 6'};
+const ic=k=>k?`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`:'',btn=(act,label,cl='btn',icon='')=>`<button class="${cl}" data-act="${act}">${ic(icon)}${label}</button>`,link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+const choices={},quests=[["把失败定位到正确的一层", "两只杯子交换位置后，控制器能按指令抓对杯子，却总在杯子还没放好时结束任务。换成另一台机械臂也一样。要先查哪一层？", "增加目标区域重建", "重建帮助保留目标细节。现在已经知道能抓对物体，这一步的解释力较弱。", "查验收判断与终止时机", "保留动作控制器，回放“已经放好”和“仍在夹爪里”的画面。若任务管理器两次都喊停，故障定位就更明确了。", "重采更多不同机械臂的数据", "换一台手仍在同一环节失败。先把任务管理器与底层动作分开验证，代价更低。", "2", "1,3,5"], ["区分表示、预测与搜索", "你能从表示里读出杯子的位置，也能给一批好路线挑出正确赢家，机器人从随机路线开始却总搜索失败。最有针对性的下一步是什么？", "换成更大的视觉编码器", "读出位置不能证明所有视觉信息够用，但目前缺的证据在候选形成的过程。", "只增加最终裁判的计算量", "好候选根本没出现时，再强的末轮评分也无从补救。", "记录每轮保留的路线及其分布", "比较相同初始候选在完整与压缩反馈下走向哪里。若早期就分叉，再查动作后果预测和评分为什么错。", "3", "6,8,9"], ["判断未来有没有参与决策", "联合训练的策略胜过只学动作的策略。你想查明执行时它是否使用了预测的未来，要先做哪项比较？", "固定联合模型，把预测替成不相关的同形状内容", "这样保留了训练经历。还要加入不同替换方式，避免把输入被破坏的副作用误判成有用信息的贡献。", "重新从头训练只学动作的模型", "把视频监督和信息通路一起改了，无法锁定临场读取的效果。", "比较两台不同显卡上的出动作速度", "延迟能回答部署成本，无法告诉你预测内容是否参与了选择。", "1", "11,14,15"], ["判断修复是否跨任务留下", "一份抓杯程序练了十轮后终于成功。你声称系统学会了可迁移技能。最有说服力的补充实验是哪组？", "把同一杯子再抓一次", "能检查重复性，没有换任务。", "清空对话，在新任务上比较有库与空库的首试成绩", "固定模型、工具和起点。只改变可读的技能记录，才能观察修复经验有没有跨过任务边界。", "展示修改后程序的行数", "行数增加不一定增加有效能力，可能只是写死了坐标。", "2", "17,19,20"], ["让模拟器接受正确的考试", "你只想从六个版本里选两个送去真机测试。模拟平均成绩偏低，但强弱排序基本一致。还要优先核对什么？", "所有物体像素是否完全一致", "画面对齐可能有帮助，但最终关心的是别漏掉值得实测的候选。", "每一次抓取能否在两边精准同步", "这适合研究单次成败的对应关系。挑模型对逐次同步没有这么强的要求。", "前两名附近有没有错排", "即使总体相关很好，最接近的几份策略也可能调换顺序。先评估漏掉强策略的代价，再定送测数量。", "3", "21,24,25"], ["查清是谁接管了机器人", "允许程序执行的版本在随机桌面上更稳，但它也用另一批示范训练过。如何判断是接管规则发挥了作用？", "保持权重、示范来源、工具和起点一致，只开放或关闭接管", "记录通过检查的次数、实际调用次数与结果。若根本没有调用，差距需要寻找其他原因。", "看生成的代码是否像人写的", "好读的代码可能从未运行。控制来源要从执行记录里找。", "用两组不同的数据分别重新训练再比", "继续保留了原来的混淆，训练数据和控制规则的作用无法拆开。", "1", "26,29,30"]];
+const key='phybook:2026:cn:1';let P={last:9,won:[],seen:[],done:[],marks:[],note:{},pos:{},step:{},pass:[],big:false},persist=true;
+try{Object.assign(P,JSON.parse(localStorage.getItem(key)||'{}'))}catch{persist=false}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(P))}catch{persist=false}};
+let cur=paper(P.last)||D[8],view='read',mode='all',filter='all',step=0,allSteps=false,compare=[9,16],qa={},scenario={},pair=[0,1],demo={},toastTimer,restore=0;
+const toggle=(a,n)=>{a.includes(n)?a.splice(a.indexOf(n),1):a.push(n)};
+const flash=s=>{clearTimeout(toastTimer);$('#toast').textContent=s;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)};
+function size(){document.documentElement.style.setProperty('--fs',P.big?'18px':'16px')}
+size();
+const lists=D.map(d=>[...Object.values(d).filter(v=>typeof v==='string'&&!v.startsWith('http')),d.steps,d.phase,d.ref,d.rel,d.sample,d.terms,d.bars,d.lab,d.quiz,d.what,d.quick,d.key].flat(3).join(' ').toLowerCase().replace(/\s/g,'')+' '+['vla 感知','wm jepa 世界模型','wam 世界动作模型','agentic skills 智能体 技能 代码','仿真 simulation 基准','agentic 机器人 智能体'][group(d.n)]);
+function sidebar(center=false){
+ let q=$('#search').value.toLowerCase().trim().replace(/\s/g,''),g=group(cur.n),opened=$$('#list details[open]').map(s=>+s.dataset.g);
+ $('#atlasLink').classList.toggle('on',view==='atlas');$('#cupLink').classList.toggle('on',view==='cup');$('#filters').innerHTML=[['all','全部'],['marks','收藏'],['unread','未读'],['seen','最近']].map(([id,t])=>btn('filter:'+id,t,filter===id?'on':'')).join('');
+ let valid=d=>(filter==='all'||filter==='seen'&&P.seen.includes(d.n)||filter==='marks'&&P.marks.includes(d.n)||filter==='unread'&&!P.done.includes(d.n))&&(!q||(/^\d{1,2}$/.test(q)?+q===d.n:lists[d.n-1].includes(q)||(P.note[d.n]||'').toLowerCase().includes(q)));
+ const entry=d=>`<button data-act="go:${d.n}" class="entry ${d.n===cur.n&&view==='read'?'active':''}"><b>${d.id}</b>${d.name}<em>${P.marks.includes(d.n)?'◆ ':''}${P.done.includes(d.n)?'✓':''}</em></button>`;
+ let html=filter==='seen'?P.seen.map(paper).filter(valid).map(entry).join(''):groups.map((label,i)=>{
+ let items=D.slice(i*5,i*5+5).filter(valid);
+ return !items.length?'':`<details data-g="${i}" ${q||filter!=='all'||(center?i===g:opened.includes(i)||i===g)?'open':''}><summary><span class="roman">${['一','二','三','四','五','六'][i]}</span>${label}${ic('down')}</summary>${items.map(entry).join('')}</details>`}).join('');
+ $('#list').innerHTML=html||'<p style="padding:24px 10px;color:#cedeeb;font-size:14px">这里暂时没有论文。试试清空搜索或切回全部。</p>';
+ $('#progress').innerHTML=`<div class="between"><span>已读 ${P.done.length} / 30</span><span>自测通过 ${P.pass.length}</span></div><div class="track"><span style="width:${100*P.done.length/30}%"></span></div>`;
+ if(center&&$('.entry.active'))$('.entry.active').scrollIntoView({block:'nearest'});
+}
+function topbar(){
+ $('#top').innerHTML=`<div>${btn('menu', '', 'navbtn','menu').replace('class=','id="menu" aria-label="论文目录" class=')}${['研读','知识地图','对照阅读','闯关'].map((t,i)=>btn(['read','map','compare','challenges'][i],t,'navbtn '+(view===['read','map','compare','challenges'][i]?'on':''),['book','map','comp','check'][i])).join('')}</div><div>${btn('size',P.big?'标准字':'大字','navbtn')}${btn('notes','<span class="minor">笔记与进度</span>','navbtn iconOnly','note').replace('class=', 'aria-label="笔记与进度" class=')}</div>`;
+}
+const section=(id,title,body,more='')=>`<section id="${id}"><div class="sectionHead"><h2>${title}</h2>${more?'<div class="tiny">'+more+'</div>':''}</div>${body}</section>`;
+const pills=ns=>`<div class="pills">${ns.map(n=>btn('go:'+n,pad(n)+' '+paper(n).name+(P.done.includes(n)?' ✓':''),'')).join('')}</div>`;
+function art(n){
+ const cup=`<g stroke="#14495a" stroke-width="2.2"><path d="M127 111c39-11 34 31-5 29" fill="none" stroke-width="7"/><path d="M65 102l7 42c1 17 52 17 54 0l7-42Z" fill="#467fae"/><ellipse cx="99" cy="102" rx="34" ry="12" fill="#d5eaf9"/><ellipse cx="99" cy="104" rx="26" ry="7" fill="#325d87" stroke-width="0"/></g>`;
+ const hand=`<path d="M93 12v24h22V12M104 36v15M104 51H71L56 78l5 18m43-45h34l13 28-6 17" stroke="#164354" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M83 35h42" stroke="#cf7643" stroke-width="7"/>`;
+ const T=`<path d="M-31-25h62V-5H10v41h-20V-5h-21Z"/>`;
+ const cube=(x,y,color)=>`<g transform="translate(${x} ${y})" stroke="#17535d" stroke-width="1.8"><path d="M0 0 24-12 48 0 24 12Z" fill="#ecf5ef"/><path d="M0 0v28l24 13V12Z" fill="${color}"/><path d="m24 12 24-12v28L24 41Z" fill="#367e7e"/></g>`;
+ const layer=`<path d="M42 54 110 19 178 54 110 89Z" stroke="#19655d" stroke-width="2"/>`;
+ let part=[hand+cup,`<g transform="translate(58 126) rotate(-31)" fill="#197f79" stroke="#195453" stroke-width="2">${T}</g><g transform="translate(161 52) rotate(13)" fill="#e7f1ed" stroke="#157a70" stroke-width="2" stroke-dasharray="5 4">${T}</g><g fill="none" stroke="#ca672e" stroke-width="2.3"><path d="M44 73Q37 14 114 38M81 83Q84 63 114 56M104 131Q168 158 164 97"/><path d="m104 30 10 8-13 3m3 8 10 7-6 9m49 43 7-11 7 11"/></g><circle cx="17" cy="135" r="11" fill="#d98651" stroke="#a1542b" stroke-width="2"/>`,`<g fill="#6ba9a4" transform="translate(0 65)">${layer}</g><g fill="#f9e1c2" transform="translate(0 36)">${layer}</g><g fill="#e7f1ed">${layer}</g><g transform="translate(74 -4) scale(.36)">${cup}</g><path d="M42 54v65m136-65v65m-68-30v66" stroke="#235662" stroke-width="2" stroke-dasharray="4 5"/>`,`<g stroke="#235662" stroke-width="2.5" fill="none"><path d="M108 41v30H43v38m65-38h56v38M63 125h73"/><path d="M175 106c51-33 34-91-40-81" stroke-dasharray="4 4" stroke="#c16329"/></g>${cube(84,16,'#68b7ad')}${cube(19,105,'#99d8c9')}${cube(140,105,'#e99555')}`,`<path d="M10 106l97-51 97 51-97 50Z" fill="#d4e7e1" stroke="#19655d" stroke-width="2"/>${cube(42,106,'#e39a6c')}${cube(123,87,'#85c8b3')}<path d="M10 106V49l97-43 97 43v57M107 6v49M10 49l97 51 97-51m-97 51v56" fill="none" stroke="#317875" stroke-dasharray="5 4" stroke-width="1.6"/>`,`<ellipse cx="110" cy="96" rx="88" ry="65" fill="none" stroke="#167166" stroke-width="2" stroke-dasharray="7 4"/>${cup}${hand}<path d="m168 32 18 2-3 17M38 146l-1-14-15 5" stroke="#c56d38" stroke-width="4" fill="none"/>`][group(n)];
+ return `<svg class="art" viewBox="0 0 220 180" aria-hidden="true"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1" fill="#afc6c3"/></pattern></defs><rect x="0" width="220" height="180" fill="url(#dots)" opacity=".72"/>${part}</svg>`;
+}
+function hero(d){
+ return `<div class="hero"><div><div class="flag">${d.id} / 30 <i></i> ${groups[group(d.n)]} <span class="tag">${d.tag}</span></div><h1>${d.q}</h1><button class="identity" data-act="jump:source">《${d.ref[0]}》 <span>${d.ref[1]} ↘</span></button><p class="lead">${d.core}</p></div>${art(d.n)}</div>
+ <div class="proof"><a href="#evidence" data-act="jump:evidence">${ic('arrow')}${d.quick[0]}</a><span class="muted">${d.quick[1]}</span></div>
+ <div class="tools">${btn('mode',mode==='all'?'只看改动':'返回全文','btn sm '+(mode==='all'?'':'on'))}${btn('compare:'+d.n+':'+d.rel[0],'与 '+d.rel[0]+' 对照','btn sm','comp')}${btn('mark',P.marks.includes(d.n)?'已收藏':'收藏','btn sm '+(P.marks.includes(d.n)?'on':''),'star')}${btn('jump:source','原文与资源 ↓','textbtn sp')}</div>`;
+}
+function pipeline(d){
+ return `<div class="lanes">${d.phase.map((s,j)=>`<div class="lane ${j?'second':''}"><h4>${s}</h4><div class="nodes">${d.steps.slice(j*3,j*3+3).map(([t],k)=>{let i=j*3+k;return `<button data-act="step:${i}" aria-pressed="${i===step}" class="node ${step===i?'on':''}"><b>${pad(i+1)}</b>${t}</button>`}).join('')}</div></div>`).join('')}</div>
+ <div id="stepContent" aria-live="polite">${d.steps.map(([title,input,op,output],i)=>allSteps||i===step?`<div class="stepBox" id="s${i}"><div class="between"><div class="row"><span class="tag ${i>2?'warm':''}">${pad(i+1)} / 06</span><h3>${title}</h3></div>${allSteps?'':`<div class="row">${btn('step:'+Math.max(step-1,0),'上一步','btn sm').replace('<button',step===0?'<button disabled':'<button')}${btn(step===5?'jump:explain':'step:'+(step+1),step===5?'看改动 ↓':'下一步 →','btn sm')}</div>`}</div><div class="io"><div><label>输入</label>${input}</div><div><label>怎么做</label>${op}</div><div><label>输出</label>${output}</div></div><div class="sample"><b>教学样例 · ${d.sample[0]}</b>${d.sample[i+1]}</div></div>`:'').join('')}</div>
+ <div class="between nextline">${btn('allsteps',allSteps?'收起步骤 ↑':'展开全部六步 ↓','textbtn')}<span>${d.quick.slice(2).join(' → ')}</span></div>`;
+}
+function explain(d){
+ const [t1,a,t2,b]=d.terms;
+ return `<p class="story"><span class="tag warm">直觉例子</span>${d.story}</p><div class="grid two"><div class="box explain"><b>原来的做法与难点</b>${d.old}</div><div class="box explain"><b>这篇改了什么</b>${d.new}</div></div>
+ <div class="key"><b>${d.key[0]}</b>${d.key[1]}</div><div class="grid two terms"><div><strong>${t1}</strong>${a}</div><div><strong>${t2}</strong>${b}</div></div>`;
+}
+function graph(d){
+ const unit=d.unit==='相关系数'||d.unit==='代价'?'':d.unit,max=d.unit==='%'?100:d.unit==='相关系数'?1:Math.max(...d.bars.map(b=>+b[1]));
+ const sel=j=>`<select id="pick${j}" aria-label="${j?'比较项':'参照项'}">${d.bars.map(([l],i)=>`<option value="${i}" ${pair[j]===i?'selected':''}>${l}</option>`).join('')}</select>`;
+ let diff=+(+d.bars[pair[1]][1]-d.bars[pair[0]][1]).toFixed(4);
+ return `<div class="bars">${d.bars.map(([label,v,h],i)=>`<div class="bar ${pair[0]===i?'a':pair[1]===i?'b':''}"><div>${label}<small>${h}</small></div><div class="bg"><span class="fill" style="width:${100*v/max}%"></span></div><div class="number">${v}${unit}</div></div>`).join('')}</div>
+ <div class="delta">从 ${sel(0)} 到 ${sel(1)}<b>${diff>0?'+':''}${diff} ${unit==='%'?'个百分点':unit}</b></div>`;
+}
+function evidence(d){
+ return `<div class="box"><h3>${d.caption}</h3><div id="chart">${graph(d)}</div><p class="tiny" style="margin-top:7px">选择两行查看数值差。只有实验条件对齐，差值才有助于判断原因。</p><p class="interpret"><b>怎样读　</b>${d.read}</p><div class="edge"><b>结论边界　</b>${d.limit}</div><div class="between" style="margin-top:14px"><small>原作数据 · 中文节选与重排</small>${link(d.cite,'核对原图表')}</div></div>`;
+}
+function answer(d,quiz=false){
+ const item=quiz?d.quiz:d.what,choice=(quiz?qa:scenario)[d.n],order=quiz&&[1,2,5,8,10,13,14,17,18,20,23,24,25,28,30].includes(d.n)?[2,1]:quiz?[1,2]:[1,3],type=quiz?'quiz':'what';
+ return `<div class="box"><h3>${item[0]}</h3><div class="grid two answers">${order.map(i=>btn(type+':'+i,item[i],'choice '+(choice===i?(quiz&&i===2?'wrong':'active'):''))).join('')}</div><div class="answer" aria-live="polite">${choice?quiz?(choice===1?'判断正确。':'再想一步。')+item[3]:item[choice+1]:''}</div></div>`;
+}
+function experiment(d){
+ let n=d.n,k=demo[n]||0,title='',info='',result='',control='';
+ const opts=labels=>`<div class="tools">${labels.map((t,i)=>btn('demo:'+i,t,'btn sm '+(i===k?'on':''))).join('')}</div>`;
+ if(n===9){
+ title='详细反馈放在哪十轮？';info='原文图 4 丙重排。每格代表一轮。青色为四比特，橙色为一比特，蓝色为两比特。';
+ const vals=[[.189,'早期就能分清许多候选，后面只需在较好的方向里细选。'],[.275,'每轮信息一样多，预算相同，但最初十轮可用的细节更少。'],[.490,'最后才看清细节。早期漏掉的方向可能已经没有候选。'],[.173,'代价最低，同时花了两倍预算。不能把它和前三组当等预算比较。']];
+ control=opts(['先细后粗','全程中等','先粗后细','全程详细'])+`<div class="scale" aria-label="三十轮信息分配">${Array.from({length:30},(_,i)=>`<i style="background:${k===1?'#95c9f6':k===3||k===0&&i<10||k===2&&i>=20?'#95e4d4':'#ffb886'}"></i>`).join('')}</div>`;
+ result=`<strong>每候选 ${k===3?120:60} 比特　·　执行代价 ${vals[k][0].toFixed(3)}</strong>${vals[k][1]}`;
+ }else if(n===8){
+ title='一个“全猜对”的表示能选路吗？';info='教学算例，假设目标位置为 6，三个候选的真实终点分别为 2、5、9，下一步预测完全准确。';
+ control=opts(['所有画面都记为零','只记左右半区','保留实际位置']);
+ result=['<strong>预测误差为零，三条路线的目标距离都是 0。</strong>预测器猜中自己定义的答案，却分不出哪条路更近。','<strong>以 5 为分界，目标距离是 1、0、0。</strong>能排除第一条，仍然无法分辨第二与第三条。','<strong>目标距离为 4、1、3，选择第二条。</strong>同样是完美的下一步预测，这次保留了完成任务所需的差别。'][k];
+ }else if(n===15){
+ title='一次只关一个通路';info='从论文可核验的四种配置中切换。底层均保留视频预训练，没有为缺失组合填分数。';
+ control=opts(['只学动作','兼学视频','测试换噪声','完整模型']);
+ result=`<strong>${['2.6','13.9','26.3','38.4'][k]}%　·　训练视频目标${k?'开':'关'}，动作读取${['关闭','关闭','噪声','正常预测'][k]}</strong>${['和第二组比，动作都没有读未来。','加了视频训练任务，动作仍不读取预测。前两组适合查视频监督。','用完整模型的权重，专门在使用时破坏视频信号。','与第三组用同一模型，预测内容是两组之间的关键变化。'][k]}`;
+ }else if(n===16){
+ title='若规划失败也占用时间，哪种路线更划算？';info='教学估算。保留表一的成功次数和成功平均时间，为三组每次失败统一假设一个用时。原文未给出这里的全部失败耗时。';
+ const seconds=demo.seconds??300;
+ control=`<label>每次失败占用 <b id="sec">${seconds}</b> 秒　<input id="wait" type="range" aria-label="假设失败用时" min="0" max="600" value="${seconds}" step="10"></label>`;
+ result=costs(seconds);
+ }else if(n===19){
+ title='任务一结束，什么会传给任务二？';info='教学推演。假设机器人先从桌上取收音机，再去另一个房间抓罐子。';
+ control=opts(['程序内重试','保存修好的一版','提炼一条技能']);
+ result=['<strong>下个任务看不到新记录</strong>本回合可能已经成功，但若没有持久化，另一个房间的任务没有得到额外经验。','<strong>保留了具体站位与抓法</strong>同一桌子可以直接复用。换桌子后，固定坐标可能有害，需要找出哪些参数可变。','<strong>保存抓前检查可达范围的条件</strong>新任务按物体相对位置重算。要验证迁移，仍需与同模型、同预算且没有这条技能的情况比较。'][k];
+ }else if(n===30){
+ title='追踪这一轮的控制权';info='教学决策树，按第 2.3 节简化。两条输出均已产生，请切换模式与检查结果。';
+ control=opts(['默认模式','程序无效','没有进展','两项通过']);
+ result=`<strong>${k===3?'程序调用具体工具':'动作分支发出控制'}</strong>${['代码成为联合预测的一部分，没有被调用。','混合模式下，片段未通过有效性检查，使用同一次预测的动作。','语法正确仍不够，任务没有推进就走动作分支。','程序可以接管当前阶段。到下一个规划点重新判断。'][k]}`;
+ }else if(n===11){
+ title='把蓝杯示范改成五道题';info='现在的画面和任务指令已经给定。切换问法，留意动作究竟在输入侧还是输出侧。';
+ control=opts(['直接动作','世界预测','逆推动作','视频生成','联合预测']);
+ result=['<strong>现在 → 动作</strong>看着杯子直接给出抓取轨迹。','<strong>现在 ＋ 候选动作 → 未来</strong>给定向右推的动作，猜杯子会到哪里。','<strong>现在 ＋ 未来 → 动作</strong>已知杯子入篮前后两幅画面，反推中间怎样移动。','<strong>现在 → 未来</strong>生成一种可能的入篮过程，没指定控制量。','<strong>现在 → 动作 ＋ 未来</strong>同时生成手的轨迹和杯子如何移动。'][k];
+ }else return '';
+ return `<div class="demo"><small>${info}</small><h3>${title}</h3>${control}<div class="out" aria-live="polite">${result}</div></div>`;
+}
+function costs(t){return '<strong>估计每得到一个成功解的总秒数</strong>'+[[7,418],[2,8.1],[13,175.1]].map(([x,v],i)=>['逐个仿真','纯预测','按需仿真'][i]+' '+(v+(20-x)*t/x).toFixed(1)).join('　')+'<br>先把成功和失败用时都相加，再除以成功次数。改变失败耗时假设，比较排序是否稳定。'}
+const resources=d=>`<div class="box"><h3>《${d.ref[0]}》</h3><p class="tiny">原作检索名　${d.ref[1]}</p><p class="tiny" style="margin:7px 0 12px">${d.credit}</p>${d.loc}${d.access?'<p><b>动手条件　</b>'+d.access+'</p>':''}<div class="resource">${link(d.url,'论文入口')}${link(d.cite,'实验出处')}${d.res.map(([l,u])=>link(u,l)).join('')}</div></div>`;
+function related(d){
+ return `<div class="grid two">${[0,2].map(i=>{let r=paper(d.rel[i]);return `<div class="box relbtn"><button style="width:100%;text-align:left" data-act="go:${r.n}"><span class="num">${r.id} →</span><h3>${r.name}</h3><p>${d.rel[i+1]}</p></button>${btn('compare:'+d.n+':'+r.n,'并排读','link','comp')}</div>`}).join('')}</div>`;
+}
+function progress(d){
+ const k=route.indexOf(d.n),next=k>=0&&k<5?route[k+1]:d.n===30?null:d.n+1;
+ return `<div class="between bottom">${btn('done',P.done.includes(d.n)?'已读完 · 撤销':'标记读完','btn '+(P.done.includes(d.n)?'on':''),'check')}${next?btn('go:'+next,(k>=0?'主线下一篇 ':'下一篇 ')+pad(next)+'　'+paper(next).name+' →','btn solid'):btn('map','打开知识地图 →','btn solid')}</div>`;
+}
+const foot='中文研读版 · 选文截至 2026 年 12 月 20 日。按原作重述核心方法与实验。蓝杯例子、条件推演和研究练习用于教学，原作实验按各篇所引版本阅读。';
+function article(d){
+ const short=mode==='short',exp=[8,11,15,19,30].includes(d.n)?'':experiment(d);
+ return hero(d)+`<div class="jump">${(short?[]:[...(Plates.media(d.n)?[['visual',Plates.animated(d.n)?'看动画':'看图解']]:[]),['flow','分步流程'],['explain','方法对照'],...(exp?[['experiment','动手推演']]:[]),['evidence','证据'],['lab','研究入口'],['personal','笔记']]).map(([k,l])=>btn('jump:'+k,l,'')).join('')}</div>`+
+ (short?'':Plates.markup(d.n)+section('flow','分步流程','<div id="pipe">'+pipeline(d)+'</div>','点选步骤，查看输入和输出'))+
+ section('explain','把改动放回问题里',explain(d))+
+ (!short&&exp?section('experiment','动手推演','<div id="demo">'+exp+'</div>'):'')+
+ evidenceSection(d)+
+ (short?'':section('what','换个条件会怎样','<div id="whatbox">'+answer(d)+'</div>','两种情况都能点开')+
+ section('quiz','试着自己判断','<div id="quizbox">'+answer(d,true)+'</div>',P.pass.includes(d.n)?'本篇已通过':'可跳过 · 不影响阅读')+
+ section('lab','从阅读到研究','<div class="box">'+d.lab.map((v,i)=>`<div class="labrow"><b>${['先做一个小实验','控制与记录','什么会推翻判断'][i]}</b><div>${v}</div></div>`).join('')+'</div>','待验证的研究练习'))+
+ section('source','原文定位与资源',resources(d),'外部链接需要联网')+
+ section('rel','沿着问题再读两篇',related(d),'教学对照关系')+
+ section('personal','留下一句自己的判断',`<textarea id="note" rows="3" maxlength="20000" placeholder="原先我以为……现在我想先查……" aria-label="本篇笔记">${esc(P.note[d.n]||'')}</textarea><div class="between"><small id="saved">${persist?'自动保存在当前浏览器，可在笔记里导出。':'当前无法持久保存，请在离开前导出笔记。'}</small>${btn('notes','查看全部笔记','textbtn')}</div>`)+
+ '<div class="between" style="margin-top:15px">'+btn('groupquest:'+group(d.n),'用本组的三篇论文闯一关 →','textbtn')+btn('read','回到篇首 ↑','textbtn')+'</div><div id="complete">'+progress(d)+'</div><footer>'+foot+'</footer>';
+}
+function evidenceSection(d){return section('evidence','用实验核对判断',evidence(d),'可切换两行比较')}
+function mapPage(){
+ const paths=[['预测需要精确到什么程度？',[8,9,16],'固定总预算和候选，比较详细反馈放在搜索早期还是最后。如果困难起点也没有差别，就要重新判断是否需要更精细的预测。'],['失败经验怎样留给下一次？',[18,19,26],'在模型、工具和反馈字数相同的情况下，对照按时间与按技能组织的日志。换物体后才知道修复能否迁移。'],['什么时候应该让代码接管？',[17,20,30],'固定技能库、权重和示范来源，比较只用计划、直接运行和按条件切换。记录实际调用与进度，隔离接口的帮助。']];
+ return `<div class="flag">全局导览 <i></i> 六个问题 · 三十篇</div><h1>从看见世界，到改变世界</h1><p class="lead">现在看到了什么？假如这样动，会发生什么？谁来选、谁来试、失败后谁会改？沿着这条线，把三十篇放进一次完整的机器人任务。</p><div class="tools">${btn('read','继续读 '+cur.id+'　'+cur.name,'btn solid') }${btn('go:24','先做一次低算力复核')+btn('challenges','挑战六道串读题')+btn('cup','蓝杯实验 · 动手改条件')+Plates.indexButton()}</div>`+
+ section('route','先走通这六篇',`<div class="grid three">${route.map((n,i)=>btn('go:'+n,`<span class="num">第 ${i+1} 站　/　${pad(n)} ${P.done.includes(n)?'✓':''}</span><h3>${paper(n).name}</h3><p>${paper(n).q}</p>`,'box relbtn')).join('')}</div>`,'可直接跳读')+
+ section('index','按研究问题选读','<div class="grid">'+groups.map((s,i)=>`<div class="chapter"><h3>${i+1}　${s}</h3><div><p>${asks[i]}</p>${pills(D.slice(i*5,i*5+5).map(d=>d.n))}</div></div>`).join('')+'</div>')+
+ section('paths','把三篇连成一个研究问题','<div class="grid">'+paths.map(([s,ns,t])=>`<div class="chapter"><h3>${s}</h3><div><p>${t}</p>${pills(ns)}<div class="tools">${btn('compare:'+ns[0]+':'+ns[2],'对照首尾两篇','textbtn','comp')}</div></div></div>`).join('')+'</div>')+
+ section('weeks','六周深读顺序','<div class="grid">'+weeks.map((w,i)=>`<div class="chapter"><h3>第 ${i+1} 周　<small>${w.filter(n=>P.done.includes(n)).length} / 5 已读</small></h3><div><p>${weekGoal[i]}</p>${pills(w)}</div></div>`).join('')+'</div>')+
+ section('entry','小算力入口','<div class="grid">'+[24,2,8,6,18].map(n=>`<div class="chapter"><h3>${btn('go:'+n,pad(n)+'　'+paper(n).name,'textbtn')}</h3><div><p>${paper(n).access}</p></div></div>`).join('')+'</div>')+'<footer>'+foot+'</footer>';
+}
+function comparePage(){
+ const list=compare.map(paper);
+ const fields=[['先回答什么',d=>d.q],['一句贡献',d=>d.core],['原有难点',d=>d.old],['关键改动',d=>d.new],...Array.from({length:2},(_,i)=>['第'+(i+1)+'阶段',d=>`<b>${d.phase[i]}</b>`+d.steps.slice(i*3,i*3+3).map(([s,input,op,out],k)=>`<p>${i*3+k+1}　<b>${s}</b><br>${input} → ${out}</p>`).join('')]),['重点结论',d=>d.key.join('。').replace('。。','。')],['证据与口径',d=>link(d.cite,d.caption)+'<p>'+d.read+'</p>'],['解释边界',d=>d.limit],['动手第一步',d=>d.lab[0]],['自己的笔记',d=>esc(P.note[d.n]||'尚未填写')]];
+ return `<div class="flag">跨论文比较 <i></i> 自由选择两篇</div><h1>同一个问题，两种做法</h1><p class="lead">对齐输入、学习信号和执行出口，再看两篇能否回答同一个问题。不同任务的数字不能直接排高低。</p><div class="tools">${[[11,14],[6,8],[14,15],[9,16],[18,19],[19,26],[23,30],[11,30]].map(([a,b])=>btn('compare:'+a+':'+b,pad(a)+' ↔ '+pad(b),'btn sm '+(a===compare[0]&&b===compare[1]?'on':''))).join('')}</div><div class="crow compareSticky">${list.map((d,i)=>`<div><select aria-label="选择第${i+1}篇" id="compare${i}">${D.map(p=>`<option value="${p.n}" ${d.n===p.n?'selected':''}>${p.id}　${p.name}</option>`).join('')}</select><div class="tools">${btn('go:'+d.n,'打开 '+d.id+' 全文 →','textbtn')}</div></div>`).join('')}</div>${Plates.compareBox()}${fields.map(([label,f])=>`<div class="clabel">${label}</div><div class="crow">${list.map(d=>`<div class="compareLine">${f(d)}</div>`).join('')}</div>`).join('')}<footer>${foot}</footer>`;
+}
+function notes(){
+ const ids=D.filter(d=>P.note[d.n]?.trim());$('#notes').innerHTML=`<div class="between"><h2>我的研读记录</h2>${btn('closeNotes','关闭 ×','btn sm')}</div><p style="margin-top:15px">读完 ${P.done.length} 篇　·　自测通过 ${P.pass.length} 篇　·　闯关 ${P.won.length} / 6　·　收藏 ${P.marks.length} 篇</p>
+ <p class="tiny">${persist?'记录保存在当前浏览器。换设备、移动文件或清理浏览器之前，建议导出一份。':'本次浏览器未开启本地存储，关闭前请导出。'}</p><div class="tools">${btn('export','导出中文笔记','btn solid')}${btn('backup','备份进度')}${btn('import','恢复备份')}<input hidden type="file" id="importer" accept=".json"></div><div class="tools">${btn('read','回到 '+cur.id+'　'+cur.name,'textbtn')}</div>
+ ${ids.length?ids.map(d=>`<div class="box">${btn('go:'+d.n,d.id+'　'+d.name+' ↗','textbtn')}<p>${esc(P.note[d.n])}</p></div>`).join(''):'<div class="box">每篇末尾都能写笔记。这里会把它们汇在一起。</div>'}`;
+ if(!$('#notes').open)$('#notes').showModal();
+}
+function download(name,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function output(){
+ let text='# 物理智能研读笔记\n\n当前读到 '+cur.id+'　'+cur.name+'\n\n';
+ for(let [k,t] of [['done','已读'],['pass','自测通过'],['marks','收藏']])text+=t+'　'+(P[k].map(pad).join('、')||'暂无')+'\n\n';
+ for(let d of D)if(P.note[d.n]?.trim()||P.marks.includes(d.n))text+='## '+d.id+'　'+d.q+'\n\n'+d.core+'\n\n我的判断　'+(P.note[d.n]||'未填写')+'\n\n[核对原作]('+d.cite+')\n\n';
+ download('物理智能研读笔记.md',text);
+}
+async function loadBackup(f){
+ try{if(!f||f.size>4000000)throw 0;let a=JSON.parse(await f.text());if(a.book!=='物理智能研读室' ||!Number.isInteger(a.last)||!paper(a.last))throw 0;
+ const A={last:a.last,big:!!a.big,step:{},note:{},pos:{}};
+ for(let k of ['seen','marks','pass','done']){if(!Array.isArray(a[k]))throw 0;A[k]=Array.from(new Set(a[k].filter(n=>Number.isInteger(n)&&paper(n))))}
+ for(let {n} of D){if(typeof a.note?.[n]==='string')A.note[n]=a.note[n].slice(0,20000);if(Number.isInteger(a.step?.[n])&&a.step[n]>=0&&a.step[n]<6)A.step[n]=a.step[n];if(Number.isFinite(a.pos?.[n]))A.pos[n]=Math.min(99999,Math.max(0,a.pos[n]))}
+ A.won=Array.isArray(a.won)?Array.from(new Set(a.won.filter(n=>Number.isInteger(n)&&n>=0&&n<6))):[];
+ if(!confirm('恢复这份记录将替换当前的笔记与进度，确定继续吗？'))return;
+ P=A;save();size();$('#notes').close();go('read',P.last,true);flash('已恢复备份');
+ }catch{alert('无法读取这份备份。请使用本阅读册导出的进度文件。')}
+}
+function closeMenu(){document.body.classList.remove('open')}
+function remember(){if(view==='read'&&mode==='all'&&!restore){P.pos[cur.n]=Math.round(scrollY);save()}}
+function jump(id){let el=$('#'+id);if(el)el.scrollIntoView({block:'start'})}
+function redraw(){
+ document.title=(view==='read'?cur.id+' '+cur.name:view==='map'?'知识地图':view==='atlas'?'图解索引':view==='cup'?'蓝杯实验':view==='challenges'?'串读闯关':'对照阅读')+' · 物理智能研读室';
+ topbar();$('#main').innerHTML=view==='read'?article(cur):view==='map'?mapPage():view==='atlas'?Plates.gallery():view==='cup'?blue():view==='challenges'?challengesPage():comparePage();Plates.mount();sidebar(true);
+}
+function go(v,n=cur.n,force=false,back=false){
+ if(!force)remember();const last=cur.n;cur=paper(n)||cur;view=v;
+ if(view==='read'){
+  mode='all';allSteps=false;step=P.step[cur.n]||0;pair=({1:[1,2],2:[1,2],4:[1,2],6:[2,3],9:[0,2],11:[1,2],16:[1,2],17:[1,2],21:[1,2],22:[1,2],26:[2,3],30:[2,3]})[cur.n]||[0,1];
+  P.last=cur.n;P.seen=[cur.n,...P.seen.filter(n=>n!==cur.n)];save()
+ }
+ closeMenu();if($('#notes').open)$('#notes').close();
+ if(view==='read'&&last!==cur.n){$('#search').value='';filter='all'}
+ const hash=view==='read'?'#paper-'+cur.id:view==='compare'?'#compare-'+compare.join('-'):view==='challenges'?'#challenges':view==='atlas'?'#atlas':view==='cup'?'#cup':'#map';
+ if(!back&&location.hash!==hash){try{history[force?'replaceState':'pushState']({},'',hash)}catch{}}
+ restore++;redraw();
+ let y=view==='read'?P.pos[cur.n]||0:0;window.scrollTo(0,y);
+ requestAnimationFrame(()=>{restore=Math.max(0,restore-1)});
+ if(y>100&&view==='read')flash('已回到上次阅读的位置');
+}
+function routeHash(init=false){
+ const s=location.hash.slice(1).split('-');
+ if(s[0]==='compare'&&paper(s[1])&&paper(s[2])){compare=[+s[1],+s[2]];go('compare',cur.n,init,true)}
+ else if(s[0]==='atlas')go('atlas',cur.n,init,true);
+ else if(s[0]==='cup')go('cup',cur.n,init,true);
+ else if(s[0]==='challenges')go('challenges',cur.n,init,true);
+ else if(s[0]==='map')go('map',cur.n,init,true);
+ else go('read',s[0]==='paper'&&paper(s[1])?+s[1]:cur.n,init,!init)
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('popstate',()=>routeHash());window.addEventListener('pagehide',remember);
+let scrollTimer;
+window.addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(remember,150)},{passive:true});
+$('#search').addEventListener('input',()=>sidebar());$('#veil').onclick=closeMenu;
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeMenu();return}
+ if($('#enlarge').open||$('#notes').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='/'){e.preventDefault();if(matchMedia('(max-width:1020px)').matches)document.body.classList.add('open');$('#search').focus()}
+});
+document.addEventListener('input',e=>{
+ let el=e.target;if(el.id==='note'){P.note[cur.n]=el.value;save();$('#saved').textContent=persist?'已保存到当前浏览器。':'本次无法持久保存，请导出笔记。'}
+ if(el.id==='push'||el.id==='barrier'){
+  demo[el.id]=+el.value;let temp=document.createElement('div');temp.innerHTML=cupScene();
+  let sliders=$('.sliders'), updated=temp.querySelector('.sliders');
+  sliders.querySelectorAll('label').forEach((v,i)=>v.firstChild.data=updated.children[i].firstChild.data);
+  $('.cup svg').replaceWith(temp.querySelector('svg'));$('.cup .key').replaceWith(temp.querySelector('.key'));
+  let newLines=temp.querySelectorAll('.trackline');
+  $$('.trackline').forEach((v,i)=>v.replaceWith(newLines[i]));
+ }
+ if(el.id==='wait'){demo.seconds=+el.value;$('#sec').textContent=el.value;$('.demo .out').innerHTML=costs(+el.value)}
+});
+document.addEventListener('change',e=>{
+ const el=e.target,i=+el.id.slice(-1);
+ if(el.id.startsWith('pick')){pair[i]=+el.value;$('#chart').innerHTML=graph(cur);$('#pick'+i).focus({preventScroll:true})}
+ if(el.id.startsWith('compare')){if(compare[1-i]===+el.value)compare[1-i]=compare[i];compare[i]=+el.value;go('compare')}
+ if(el.id==='importer'&&el.files.length)loadBackup(el.files[0]);
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();
+ const [cmd,x,y]=b.dataset.act.split(':'),n=+x,d=cur;
+ switch(cmd){
+ case 'menu':document.body.classList.add('open');sidebar(true);$('#close').focus();break;
+ case 'close':closeMenu();break;
+ case 'read':if(view==='read'&&!$('#notes').open&&mode==='all')window.scrollTo(0,0);else go('read');break;
+ case 'map':go('map');break;
+ case 'cup':go('cup');break;
+ case 'resetcup':delete demo.push;delete demo.barrier;$('#cupScene').innerHTML=cupScene();break;
+ case 'challenges':go('challenges');break;
+ case 'groupquest':go('challenges');jump('quest'+n);break;
+ case 'try':choices[n]=+y;if(+y===+quests[n][8]&&!P.won.includes(n)){P.won.push(n);save();$('#won').textContent='已过 '+P.won.length+' / 6 关';flash('已过第 '+(n+1)+' 关')}$('#quest'+n).outerHTML=challenge(n);break;
+ case 'go':go('read',n);break;
+ case 'compare':if(n&&+y)compare=[n,+y];else if(view==='read')compare=[d.n,+d.rel[0]];go('compare');break;
+ case 'filter':filter=x;if(x==='all')$('#search').value='';sidebar(true);break;
+ case 'jump':jump(x);break;
+ case 'size':P.big=!P.big;size();save();topbar();break;
+ case 'mode':remember();mode=mode==='all'?'short':'all';$('#main').innerHTML=article(d);Plates.mount();window.scrollTo(0,0);break;
+ case 'step':step=n;P.step[d.n]=step;save();allSteps=false;$('#pipe').innerHTML=pipeline(d);if($('#stepContent').getBoundingClientRect().top>innerHeight-125)jump('flow');break;
+ case 'allsteps':allSteps=!allSteps;$('#pipe').innerHTML=pipeline(d);jump('flow');break;
+ case 'mark':toggle(P.marks,d.n);save();b.classList.toggle('on',P.marks.includes(d.n));b.innerHTML=ic('star')+(P.marks.includes(d.n)?'已收藏':'收藏');sidebar();break;
+ case 'done':toggle(P.done,d.n);save();sidebar();$('#complete').innerHTML=progress(d);flash(P.done.includes(d.n)?'已记入阅读进度':'已改为未读');break;
+ case 'what':scenario[d.n]=n;$('#whatbox').innerHTML=answer(d);break;
+ case 'quiz':qa[d.n]=n;if(n===1&&!P.pass.includes(d.n)){P.pass.push(d.n);save();sidebar();$('#quiz .tiny').textContent='本篇已通过'}$('#quizbox').innerHTML=answer(d,true);break;
+ case 'demo':demo[d.n]=n;$('#demo').innerHTML=experiment(d);break;
+ case 'notes':remember();notes();break;
+ case 'closeNotes':$('#notes').close();break;
+ case 'export':output();break;
+ case 'backup':download('物理智能研读进度.json',JSON.stringify({...P,book:'物理智能研读室'},null,2));break;
+ case 'import':$('#importer').click();break;
+ }
+});
+window.addEventListener('beforeprint',()=>{if($('#pipe')){let prev=allSteps;allSteps=true;$('#pipe').innerHTML=pipeline(cur);allSteps=prev}});
+window.addEventListener('afterprint',()=>{if($('#pipe'))$('#pipe').innerHTML=pipeline(cur)});
+const Plates=(()=>{
+ const bg='#f0f6f4',ink='#163846',dark='#112f3b',sub='#496771',light='#cfddda',gray='#9bb2b4',jade='#047a69',mint='#d2f0e6',aqua='#79d6bc',orange='#bb561e',coral='#df7742',peach='#ffebd7',rust='#a94436',blue='#316fb2',sky='#deebfb',white='#fff',purple='#7855a4';
+ const clamp=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v)),frac=(t,a,b)=>clamp((t-a)/(b-a)),ramp=(t,a,b)=>{let s=frac(t,a,b);return s*s*(3-2*s)},mix=(a,b,t)=>a+(b-a)*t,
+ N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),g=(str,tr='',o=1)=>`<g opacity="${o}" transform="${tr}">${str}</g>`,
+ at=(x,y,v,s=1,r=0,o=1)=>g(v,`translate(${x} ${y}) rotate(${r}) scale(${s})`,o),
+ tex=(x,y,v,c=ink,z=19,w=540,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="${c}" dy=".345em">${v}</text>`,
+ box=(x,y,w,h,f=white,r=8,c='none',sw=1.5,d='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${f}" rx="${r}" stroke="${c}" stroke-width="${sw}" stroke-dasharray="${d||'none'}"/>`,
+ dot=(x,y,r,f,c='none',w=1.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`,
+ el=(x,y,w,h,f,c='none',sw=1.5)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`,
+ path=(d,c=ink,w=2,f='none',dash='',extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" fill="${f}" stroke-dasharray="${dash||'none'}" ${extra}/>`,
+ line=(x,y,x2,y2,c=gray,w=2,dash='')=>path(`M${x} ${y} L${x2} ${y2}`,c,w,'none',dash),
+ head=(x,y,angle,c=jade,s=1)=>at(x,y,path('M-9 -5L0 0 -9 5Z',c,1,c),s,angle),
+ arr=(x,y,X,Y,c=jade,w=2.5,d='')=>line(x,y,X,Y,c,w,d)+head(X,Y,Math.atan2(Y-y,X-x)*180/Math.PI,c,w/2.5),
+ pill=(x,y,w,v,f=mint,c=jade,z=18,h=32)=>box(x-w/2,y-h/2,w,h,f,h/2)+tex(x,y,v,c,z,650),
+ lbl=(x,y,w,v,f=white,c=ink,z=19,h=46,edge=light)=>box(x-w/2,y-h/2,w,h,f,9,edge,1.6)+tex(x,y,v,c,z,630),
+ shadow=(x,y,rx,ry)=>el(x,y,rx,ry,'url(#shade)'),
+ ring=(x,y,c,r=10)=>dot(x,y,r,white,c,2)+dot(x,y,r*.52,c),
+ grad=(id,colors,vertical=false)=>`<linearGradient id="${id}" x2="${vertical?0:1}" y2="${vertical?1:0}">${colors.map((c,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const defs=`<defs>
+ <pattern id="papergrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#417d86" stroke-opacity=".095" stroke-width="1.25"/></pattern>
+ <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V8" stroke="#54797d" stroke-width="2.8" opacity=".32"/></pattern>
+ <pattern id="wood" width="39" height="39" patternUnits="userSpaceOnUse"><rect width="39" height="39" fill="#efd3ad"/><path d="M0 4Q12 2 39 4M0 17Q10 21 39 17M0 37H39" stroke="#ccaa7f" fill="none" stroke-width=".8"/></pattern>
+ <radialGradient id="shade"><stop stop-color="#123244" stop-opacity=".25"/><stop offset="1" stop-color="#123244" stop-opacity="0"/></radialGradient>
+ ${grad('blueMug',['#244f81','#548ed4','#6ca7e1','#316fb2','#235087'])}${grad('redMug',['#954334','#e87453','#f79b7f','#d46149','#aa4a37'])}${grad('creamMug',['#9baea9','#e6eee9','#fff','#ebefec','#9fb5b0'])}
+ ${grad('steel',['#b5cbd0','#fdfefe','#dde7e9','#8ea5ac'])}${grad('base',['#fbfdfd','#e0eeeb'],true)}${grad('tealBlock',['#79d6bc','#178e7d'],true)}${grad('boxFace',['#ffe4b7','#f0bf82'],true)}
+ </defs>`;
+ function svg(body,label,uid='v'){
+ let str=`<svg viewBox="0 0 600 334" xmlns="http://www.w3.org/2000/svg" class="plateSvg" role="img" aria-label="${esc(label)}" focusable="false">${defs}${box(0,0,600,334,'url(#base)',0)}${box(0,0,600,334,'url(#papergrid)',0)}${body}</svg>`;
+ return str.replaceAll('url(#','url(#'+uid+'-').replaceAll(' id="',' id="'+uid+'-');
+ }
+ function mug(x,y,s=1,hue='blue',handle=1){
+ const c={blue:'#265780',red:'#973e2b',cream:'#789398'}[hue],l={blue:'#a8cef0',red:'#facdb2',cream:'#fff'}[hue];
+ return at(x,y,g(path('M25 -18C55 -34 51 6 22 5',c,10)+path('M25 -19C55 -35 51 5 22 4',l,4),`scale(${handle} 1)`)+path('M-29 -24L-24 14C-22 27 22 27 24 14L29 -24Z',c,1.8,'url(#'+hue+'Mug)')+el(0,-24,29,10,l,c,1.6)+el(0,-24,24,6.7,c)+el(0,-22,21,4.3,hue==='cream'?'#abc3c1':'#182f48')+path('M-17 -8L-15 10','#ffffff8c',3)+path('M-18 17Q-4 23 12 19','#0b283d44',2),s)
+ }
+ const grip=(x,y,open=1,s=1)=>at(x,y,box(-19,-93,38,58,'url(#steel)',6,sub)+box(-23,-58,46,13,dark,3)+box(-34,-46,68,25,'url(#steel)',5,ink,2)+box(-12,-42,24,8,ink,2)+dot(6,-38,2.5,aqua)+[1,-1].map(k=>g(box(12+open*13,-22,10,36,ink,2)+box(8+open*13,1,9,17,jade,2)+dot(17+open*13,-15,2,light),`scale(${k} 1)`)).join(''),s);
+ const topMug=(x,y,r=25,c=blue,ang=0)=>at(x,y,shadow(3,5,40,40)+path('M21 -9C45 -18 45 18 21 9',c,8)+dot(0,0,26,c)+dot(0,0,22,'#dfedf2')+dot(0,0,19,c)+dot(0,0,16,'#18384c')+path('M-12 1A12 12 0 0 1 0 -12','#ffffff99',2.6),r/26,ang);
+ function block(x,y,r=0,s=1,ghost=false){
+ const t='M-36-26H36V-5H11V34H-11V-5H-36Z';
+ return at(x,y,ghost?path(t,jade,2.3,'#83cdbd36','5 4'):g(path(t,'#13514c',2,'#13514c'),'translate(0 5)')+path(t,'#125d52',2,'url(#tealBlock)')+line(-31,-22,29,-22,'#c5f6ea',2)+dot(0,-15,3,white),s,r);
+ }
+ const cart=(x,y,s=1)=>at(x,y,shadow(1,28,62,12)+path('M-53 -20H53L43 21Q42 27 36 27H-36Q-42 27-43 21Z',orange,2,'url(#boxFace)')+box(-57,-26,114,10,coral,4,orange)+N(6,i=>box(-35+13*i,-8,6,23,'#b26228',3)),s);
+ const wire=(x,y,X,Y,p,c=jade)=>arr(x,y,X,Y,c,2.6)+dot(mix(x,X,p),mix(y,Y,p),6,c,white,2);
+ const plates={},def=(id,title,time,modes,fn,detail='',start=0,shot=.64)=>{plates[id]={id,title,time,modes:modes?modes.split('|'):[],fn,detail,start,shot}};
+ const stage=(t,steps)=>steps[Math.min(steps.length-1,Math.floor(t*steps.length))];
+ const groupFrame=(body,h,caption)=>[body,h,caption];
+ // 标注只参与训练，在部署画面中收起
+ def(1,'重建这一小片，机器人多学了什么？',0,'整图监督|目标局部|部署现场',(t,k)=>{
+ let deploy=k===2,focus=k===1;
+ const table=box(22,62,298,216,'#dde2d8',14,'#819c99',2)+box(28,68,286,204,'url(#wood)',10)+el(98,117,47,31,white,'#bcc8c5',2)+el(98,117,32,20,'#ecf2f0')+topMug(deploy?109:203,195,29,blue,-15)+topMug(deploy?207:117,211,25,'#8ba29b',128)+topMug(251,110,24,coral)+box(271,170,21,73,'#51837d',5)+line(278,179,278,225,white,2);
+ let b=tex(170,34,deploy?'新桌面 · 杯子已换位':'同一张训练照片',ink,20,620)+table;
+ if(focus)b+=path('M28 68H314V272H28Z M164 151V236H256V151Z','none',0,'#0e2e3c7a','', 'fill-rule="evenodd"')+box(164,151,92,85,'none',5,'#fffff7',3)+line(256,151,381,83,jade,2,'6 5')+line(256,236,381,252,jade,2,'6 5');
+ b+=tex(474,34,deploy?'动作通路':focus?'局部重建目标':'整图重建目标',ink,20,620);
+ if(deploy)b+=grip(109,171,1,1.13)+arr(339,164,370,164)+lbl(474,110,176,'当前图像和指令')+arr(474,136,474,181)+lbl(474,208,176,'伸向左侧蓝杯',mint,jade)+tex(475,261,'没有目标裁剪图',sub,18);
+ else if(focus)b+=box(381,82,185,171,'url(#wood)',8,ink,2)+topMug(460,170,59,blue,-15);
+ else b+=arr(333,170,372,170)+at(362,63,table,.68);
+ return [b+pill(171,304,194,'指令　拿起蓝杯',dark,white),['大部分面积是背景','同一份表示，另交一份答案','撤走辅助题'][k],['看右边的缩略图。就算画对了大片桌面，蓝杯把手的位置也可能很模糊。','把练习目标换成杯子附近。把手方向一旦画错，模型就会收到更直接的误差信号。','蓝杯移到左边。现在只给新画面与指令，让动作通路自己定位。图中的移动是要检验的理想行为。'][k]];
+ },'图解的是监督范围，不能当成模型真实注意力热图。',1);
+ def(2,'机械臂在走，下一批动作何时算？',13,'同步等待|提前请求|传输变慢',(t,k)=>{
+ const now=t*1000,ask=k?200:500,ready=ask+(k===2?350:200),start=Math.max(500,ready),gap=start-500,x=ms=>112+.45*ms;
+ let b=tex(110,28,'动作节拍 · 每格 50 毫秒',ink,19,620,'start')+tex(563,28,Math.round(now)+' 毫秒',jade,20,650,'end');
+ b+=N(6,i=>line(x(i*200),51,x(i*200),222,light,1.2)+tex(x(i*200),241,i*200,sub,16));
+ b+=tex(52,87,'手臂')+tex(52,170,'计算');
+ for(let j=0;j<2;j++){let st=j?start:0;b+=N(Math.min(10,Math.floor((1000-st)/50)),i=>{let a=st+i*50;return box(x(a)+1,67,20,39,now>=a?(j?blue:jade):(j?'#bbd3ee':'#a3cfc6'),3)})}
+ b+=box(x(ask),151,x(ready)-x(ask),38,'#f6ceaa',6)+box(x(ask),151,.45*clamp(now-ask,0,ready-ask),38,coral,6)+tex(x((ask+ready)/2),170,'下一批',dark,17,650)+line(x(ready),142,x(ready),113,orange,2,'4 3')+head(x(ready),113,-90,orange);
+ if(gap)b+=box(x(500),67,.45*gap,39,'url(#hatch)',2,rust,1.5)+tex(x(500+gap/2)-(gap<60?19:0),127,'空等',rust,17,650);
+ b+=line(x(now),48,x(now),222,'#16384699',1.7)+head(x(now),55,90,ink)+dot(x(now),222,4,ink)+pill(193,294,272,k?'剩 6 步时发起计算':'走完再发起计算',white,sub)+pill(441,294,185,gap?'断供 '+gap+' 毫秒':'无缝接续',gap?peach:mint,gap?orange:jade);
+ const st=now<ask?0:now<ready?1:now<start?2:3;
+ return [b,['先走第一批','模型正在计算','命令已就绪','换到下一批'][st],['假设每秒执行 20 步，前 10 步占 500 毫秒。绿色是第一批动作，蓝色是下一批。',k?'算下一批时，手还可以继续执行队列中剩下的动作。看橙色进度能否赶在绿色耗尽前结束。':'第一批已经用完，下一批还在算。斜线区间里，机器人没有新命令可用。','新命令先排队，等旧动作消耗完。过早计算也意味着依赖较旧的观察。',gap?'两批之间有 '+gap+' 毫秒的空白。剩余动作能覆盖多久，决定能否藏住计算延迟。':'计算比动作早结束 100 毫秒。两批正好接上，还要另测突然挪走杯子时能否及时纠偏。'][st]]
+ },'教学时钟放慢播放。三组假定的计算与传输耗时分别为 200、200、350 毫秒。',1,.53);
+ def(3,'相同的“向前”，在桌面上指向哪边？',0,'照抄局部命令|换到共同坐标',(t,k)=>{
+ let b=box(135,22,330,288,'url(#wood)',20,'#b09a7c',2)+box(146,34,308,264,'none',15,'#fff4',2);
+ for(const [x,y,r] of [[224,287,180],[375,46,0]])b+=at(x,y,box(-34,-17,68,34,ink,8)+box(-26,12,52,22,'url(#steel)',5,sub)+box(-30,26,60,12,dark,5)+line(-24,36,-24,55,jade,7)+line(24,36,24,55,jade,7),1,r);
+ b+=topMug(224,188,29)+topMug(375,143,29)+arr(224,149,224,83,jade,5)+arr(375,k?104:182,375,k?72:246,k?jade:orange,5);
+ b+=tex(66,249,'甲 · 面北',ink,19,650)+tex(66,276,'前伸',jade,21,650)+tex(531,51,'乙 · 面南',ink,19,650)+tex(531,79,k?'回收':'前伸',k?jade:orange,21,650)+arr(66,146,66,73,ink,3)+tex(66,49,'北',ink,20,650)+tex(529,198,k?'同向':'反向',k?jade:orange,22,680)+tex(529,226,'桌面位移',sub,17);
+ return [b,k?'先对齐意图，再换回本机':'两台手臂都在前伸',k?'把动作统一写成“向北移动”。甲保持前伸，朝南安装的乙要反向移动。共享的是杯子的位移。':'两台机械臂相向安装。把相同的局部命令发给两台手臂，杯子的运动方向正好相反。']
+ },'这里用俯视图隔离坐标差异，省略夹持与关节限制。');
+def(6,'预测到终点，为什么只走一小步？',14,'按预期移动|接触打滑',(t,k)=>{
+ const st=Math.min(3,Math.floor(t*4)),q=ramp(t,.5,.71),d=(k?84:128)*q,cx=118+d,plan=ramp(t,.76,.92),gap=Math.round(360-d);
+ let b=tex(35,31,'推块 · 滚动规划',ink,20,660,'start')+pill(492,31,156,['试三条路','挑最近的','只执行开头','重新观测'][st],dark,white);
+ b+=box(25,62,550,202,'#fcfdfc',14,light)+box(25,62,550,202,'url(#papergrid)',14);
+ b+=block(478,163,0,1.05,true);
+ const choices=[[399,99,-23],[478,163,0],[426,222,16]];
+ let f=ramp(t,0,.22),sel=ramp(t,.22,.31);
+ choices.forEach(([x,y,a],i)=>{
+ let v=i===1?jade:gray,op=i===1?1:(1-sel*.84)*(1-ramp(t,.47,.51));
+ const p=(n)=>[mix(118,x,n),mix(163,y,n)];
+ b+=g(line(118,163,x,y,v,i===1?3:2.5,'6 6')+N(3,j=>{let [a,z]=p((j+1)*f/4);return dot(a,z,5,v,white)})+g(block(...p(f),a*f,.7,true),'',.76*f),'',op*(1-plan*.75));
+ });
+ if(st===3)b+=g(N(3,i=>line(cx,163,478,[106,163,225][i],i===1?jade:gray,i===1?3:2,'5 6')+dot(478,[106,163,225][i],6,i===1?jade:gray,white,2)),'',plan);
+ if(t>.5&&t<.96)b+=g(block(246,163,0,1,true),'',1-ramp(t,.79,.96));
+ b+=block(cx,163)+dot(cx-52,148,14,coral,orange,2.2)+dot(cx-56,144,4,'#ffc9a2');
+ if(k&&st===3)b+=line(cx,212,246,212,orange,3)+line(cx,206,cx,218,orange,2)+line(246,206,246,218,orange,2)+tex((cx+246)/2,233,'落后',orange,18,650);
+ b+=dot(44,298,8,coral)+tex(62,298,'推头',sub,18,580,'start')+dot(170,298,8,jade)+tex(186,298,'实况',sub,18,580,'start')+line(282,298,321,298,jade,2,'5 4')+tex(334,298,'预测',sub,18,580,'start')+tex(566,298,'距目标 '+gap,ink,19,630,'end');
+ return [b,...stage(t,[['从相同起点试推','先不动真物块。虚线代表三种候选的未来，终点越接近目标特征，评分越好。'],['选择中间路线','上、下两种推法会偏离。预测器给出后果，规划器用目标距离来挑选。'],['想得远，走得短',k?'虚框是预期落点。物块打滑，实际移动量小于预测。':'这里只执行前一小段。虚框标出规划器希望下一次观察看到的落点。'],['从实况重新开始',k?'观察发现落后一段。下一轮从绿色实心块重新出发，不能沿用旧的虚框。':'观察与预测重合。即便如此，下一轮仍会读取实况，重新试几种推法。']])];
+ },'把特征距离画成平面距离，数值使用图中相对单位。真实规划器比较的是特征网格。',1,.82);
+ def(8,'猜得全对，为什么依旧选不出路线？',12,'全部记零|只分左右|记住位置',(t,k)=>{
+ const xs=[2,5,9],colors=[blue,orange,jade],letters=['甲','乙','丙'],fn=x=>k===0?0:k===1?+(x>=5):x,tar=fn(6),m=ramp(t,.16,.61),score=ramp(t,.65,.8);
+ const x=v=>89+v*47;
+ let b=tex(26,28,'实际位置',ink,19,690,'start')+tex(562,28,'目标在 6',jade,19,670,'end')+line(x(0),79,x(10),79,gray,2)+N(11,j=>line(x(j),73,x(j),85,gray,1.5)+tex(x(j),100,j,sub,17));
+ b+=line(x(6),47,x(6),84,jade,2,'4 3')+path(`M${x(6)} 43h21l-8 7 8 7h-21Z`,jade,1,jade);
+ let u=v=>k===0?300:k===1?(v?430:170):x(v);
+ b+=tex(26,158,'内部表示',ink,19,650,'start')+line(91,214,559,214,gray,2);
+ let marks=k===0?[0]:k===1?[0,1]:[2,5,6,9];
+ b+=marks.map(a=>tex(u(a),245,a,a===tar?jade:sub,18,650)).join('')+line(u(tar),181,u(tar),230,jade,2.5,'4 4') +pill(67,191,92,'目标 '+tar,mint,jade,17,29);
+ xs.forEach((v,i)=>{
+ let X=x(v),Y=u(fn(v)),c=colors[i];
+ b+=path(`M${X} 75 C${X} 139 ${Y} 139 ${Y} 214`,c,2,'none','3 5')+dot(X,67,16,c)+tex(X,67,letters[i],white,18,650);
+ let a=m*m*(3-2*m),tx=mix(X,Y,a),ty=75*(1-m)**3+3*139*m*(1-m)+214*m**3;
+ b+=g(dot(tx,ty,15-i*4,c,white,1.7),'',ramp(m,0,.13))+g(lbl(105+i*195,295,170,letters[i]+' 距离 '+Math.abs(fn(v)-tar),white,c,19,44,light),'',score);
+ });
+ return [b,...stage(t,[['从三种画面开始','三个动作分别把物块移到 2、5、9，目标是 6。为了单独看表示的影响，假设每个下一步都能预测对。'],['把位置压成表示',['不管物块在哪，编码器都答零。观察三个彩点怎样挤在一起。','用 5 作分界，左边记零，右边记一。乙、丙和目标被分到了同一边。','不同位置仍能分开。三个候选和目标之间的距离现在可以反映真实偏差。'][k]],['按距离选动作',['三个距离都是零，模型无法分出优劣。分布约束的作用之一就是避免这种坍塌。','甲可以排除了，但乙和丙仍打成平手。成功把点分开，不一定分对了。','乙离目标最近。预测精度没变，留下来的位置差异改变了决策。'][k]]])];
+ },'一维算例。真实模型学习高维表示，分布约束本身不保证编码的就是位置。',0,.9);
+ def(9,'赢家相同，下一轮为什么走向不同？',15,'并排看|突出细分|突出粗分',(t,k)=>{
+ let b='',progress=ramp(t,.23,.47),fade=ramp(t,.49,.64),go=ramp(t,.58,.90),st=Math.min(3,Math.floor(t*4));
+ const pos=[48,100,166,224],cost=[9,6,3,1],symbol=['甲','乙','丙','丁'];
+ for(let a=0;a<2;a++){
+ const off=a*289+12,op=k&&k!==a+1?.43:1;
+ const p=a?0:2,centre=(pos[p]+pos[3])/2,offsets=[-1,-.79,-.6,-.25,0,.25,.6,.8,1],spread=a?94:42;
+ let z=box(0,0,286,301,'#ffffffdd',14,light)+pill(143,28,224,a?'粗分 · 只报赢家':'细分 · 报出代价',a?peach:mint,a?orange:jade,19);
+ z+=line(25,113,258,113,gray,1.8)+N(4,i=>{
+ let h=i===3?jade:sub,selected=i===3||i===p;
+ return g(tex(pos[i],69,a?(i===3?'赢':'其余'):cost[i],h,18,630)+dot(pos[i],113,18,i===3?jade:!selected||progress<.4?sky:blue)+tex(pos[i],113,symbol[i],i===3||selected&&progress>=.4?white:ink,18,610),'',selected?1:1-progress*.6)
+ });
+ z+=g(box(pos[p]-23,89,46,48,'none',11,blue,2.2)+box(pos[3]-23,89,46,48,'none',11,jade,2.2)+line(pos[p],138,centre,188,a?orange:jade,2)+line(pos[3],138,centre,188,a?orange:jade,2)+dot(centre,188,5,a?orange:jade)+g(tex(143,218,'留下 '+symbol[p]+' 和 丁',ink,19,600),'',1-ramp(t,.84,.89)),'',progress);
+ let c=a?orange:jade;
+ z+=line(25,261,258,261,gray,1.8)+g(box(201,241,47,40,mint,6,jade,1.5,'4 4')+el(centre,261,a?100:51,21,a?'#fce2c266':'#76d7c360',c,1.2)+N(offsets.length,i=>{
+ let q=offsets[i];
+ return dot(centre+q*go*spread,mix(188,261+Math.sin(i*2)*10,go),4.8,c,white,1);
+ }),'',fade);
+ if(t<.46)z+=g(tex(143,208,'下一轮还要留下谁？',sub,17,540),'',1-ramp(t,.18,.27));
+ if(t>.90)z+=g(pill(143,218,185,'进入目标区 '+offsets.filter(q=>centre+q*spread>=201&&centre+q*spread<=248).length+' 个',a?peach:mint,a?orange:jade,17,29),'',ramp(t,.90,.94));
+ b+=at(off,15,z,1,0,op);
+ }
+ return [b,...[['两边都挑对了冠军','四条推法按接触位置排列。左边看到代价，越低越好。右边只知道丁赢了。现在两边都会选丁。'],['搜索要留两条路','左边还知道丙第二好。右边三条并列，这次按列表顺序补入甲。能挑到冠军，仍可能挑错陪它一起留下的方案。'],['看连线汇合在哪里','两条入选路线的中点决定下轮从哪里找。丙和丁离得近，甲和丁隔得远，中点和范围都变了。'],['换成同一位裁判也晚了','底部新样本是按不同范围生成的。落进绿色目标区的数量不同。右边这次花了更多预算在远处，不代表粗分一定更差。']][st]];
+ },'手算示意，固定了并列取舍规则与采样偏移。论文的一比特消息由训练得到，实测代价见下方图表。',0,.97);
+// 抬起、移动、放下的几何轨迹，只有接触后杯子才跟随夹爪
+ function transfer(t,k){
+ const up=ramp(t,.23,.39),side=ramp(t,.4,.65),down=ramp(t,.68,.83),release=ramp(t,.83,.88);
+ const x=144+310*side,y=235-115*up+101*down;
+ let a=box(26,256,548,14,'url(#wood)',6,'#ae9067')+shadow(k===0?144:x,254,48-14*(up-down),9);
+ a+=el(454,204,68,15,'#e7ad73','#c77537',2)+box(391,205,126,39,'#eabe88',5);
+ let viewAction=k!==3;
+ if(k===2)a+=g(mug(454,221,.85),'',.32);
+ if(viewAction)a+=path('M144 209V137Q144 119 163 119H435Q454 119 454 138V192',orange,2.75,'none','6 6')+head(454,192,90,orange)+pill(295,199,141,k===1?'给定的动作':'推断的动作',peach,orange,17);
+ if(k===0)a+=g(mug(144,235,.85),'',1-.45*up);
+ else a+=mug(x,y,.85);
+ if(viewAction)a+=grip(x,y-7-57*(1-ramp(t,.01,.16))-76*ramp(t,.89,1),1.55-.63*ramp(t,.16,.23)+.63*release,1.12);
+ a+=at(454,229,box(-67,-21,134,14,'#ffd5a2',6,orange)+path('M-63 -8L-58 28H58L63 -8Z',orange,2,'url(#boxFace)')+N(8,i=>box(-48+13*i,0,5,19,'#bd7046',2)));
+ if(k===0)a+=pill(295,237,165,'不生成未来画面',white,sub,17);
+ if(k===3)a+=pill(300,59,196,'只想象画面变化',white,sub,18);
+ return a;
+ }
+ def(11,'同一只蓝杯，五种问法各要算什么？',11,'直接动作|世界预测|反推动作|只生成视频|联合预测',(t,k)=>{
+ const roles=[['待求','不生成'],['给定','待求'],['待求','给定'],['未指定','待求'],['待求','待求']][k];
+ let b=transfer(t,k);
+ b+=[['现在','给定'],['动作',roles[0]],['未来',roles[1]]].map(([a,v],i)=>pill(108+i*192,302,176,a+' · '+v,v==='给定'?dark:v==='待求'?jade:white,v==='不生成'||v==='未指定'?sub:white,18,38)).join('');
+ return [b,['控制问题','正向预测','逆向推断','想象问题','共同生成'][k],['已知现在和任务，求一段控制。只演示夹爪的计划轨迹，蓝杯留在输入位置。没有生成未来视频。','把动作当题目的一部分。既然手会沿橙线移动，假如抓稳了，接下来会看见什么？','虚影先给出了终点。现在倒推一条能把杯子送过去的动作。能到同一终点的动作并不唯一。','没有指定控制命令。只续写杯子移动的画面，图中省去施力者。这段画面不能检验哪条控制命令。','绿色两格都是要生成的答案。夹爪的动作与视频中的杯子变化一起生成。切到“直接动作”，看哪一格消失。'][k]];
+ },'下排深色是已知条件，绿色是待预测量。为区分输出类型，图中把动作轨迹与画面分开示意。',4,.53);
+ const module=(x,y,name,c,second='',w=126,fill=white)=>box(x-w/2,y-31,w,62,fill,10,c,1.8)+tex(x,y-(second?10:0),name,c,20,650)+(second?tex(x,y+13,second,sub,16):'');
+ def(14,'训练多交一份答案，执行少走一条路',13,'训练和执行|只看训练|只看执行',(t,k)=>{
+ const run=k===2||k===0&&t>=.5,v=k?t:(t*2)%1;
+ const f=v===0&&t===1?1:v;
+ let b=pill(112,36,165,run?'执行 · 只出手':'训练 · 两个目标',run?peach:mint,run?orange:jade,19,38);
+ b+=tex(565,35,run?'新场景 · 只有当前图':'示范 · 有后续画面',sub,18,540,'end');
+ b+=box(28,109,114,123,white,12,light)+mug(82,155,.88)+tex(85,207,'看见蓝杯',ink,18,620)+wire(142,171,197,171,ramp(f,.01,.24));
+ b+=module(254,171,'共享特征',ink,'来自当前图',112);
+ const a=ramp(f,.22,.54),l=run?gray:blue;
+ for(let j of [0,1]){
+ let yy=j?245:100,c=j?jade:l,end=j?'动作输出':'视频预测',dis=!j&&run;
+ b+=path(`M310 171H340V${yy}H375`,c,2.6,'none',dis?'5 6':'')+head(375,yy,0,c)
+ +module(433,yy,end,dis?'#71888e':c,dis?'本轮跳过':!j?'预测变化':'给出抓法',112,dis?'#eef3f2':white);
+ if(!dis)b+=dot(a<.2?310+a*150:a<.8?340:340+(a-.8)*175,a<.2?171:a<.8?mix(171,yy,(a-.2)/.6):yy,6,c,white);
+ if(dis)b+=line(387,126,478,72,coral,3)+tex(533,99,'省去',sub,18);
+ else b+=wire(489,yy,518,yy,ramp(f,.53,.83),c)+g(run?grip(550,255,1,.57):box(524,yy-25,54,50,j?mint:sky,8,c)+path(`M539 ${yy}l9 9 15-19`,c,4),'',.35+.65*ramp(f,.53,.81));
+ }
+ b+=run?tex(301,309,'模型不必等待未来视频生成完毕',jade,19,630):tex(301,309,'用实际后帧和专家动作分别评分',ink,19,630);
+ return [b,run?'执行只取动作':'训练同时学两项',run?'上方视频通路不再计算。动作通路从一开始就只用当前可得的信息，所以不需要临时拿走它依赖的输入。':'同一段示范给出两个答案。蓝路练习预测视频，绿路练习直接出动作。留意绿路没有从未来画面取输入。'];
+ },'图中线条表示信息依赖，省略网络内部的去噪细节。点“只看执行”可单独追踪部署路径。',0,.79);
+ def(15,'把“学过未来”和“看着未来”拆开',0,'只学动作|兼学视频|测试换噪声|完整模型',(t,k)=>{
+ const yes=(x,y,on,muted=false)=>dot(x,y,13,on?jade:'#e7eeec')+(on?path(`M${x-6} ${y}l4 5 9-10`,white,2.8):line(x-5,y,x+5,y,sub,2));
+ let b=tex(273,30,'训练阶段',sub,17,680)+line(173,49,364,49,gray,1.4)+tex(466,30,'测试阶段',sub,17,680)+line(396,49,535,49,gray,1.4);
+ ['训练配置','预测视频','允许读未来','送入动作侧','成功率'].forEach((u,i)=>b+=tex([86,211,320,439,550][i],73,u,ink,i===2?17:18,620));
+ ['只学动作','兼学视频','测试换噪声','完整模型'].forEach((v,i)=>{
+ const y=113+52*i;
+ b+=box(14,y-22,572,44,k===i?'#ccece0':'#ffffffee',9,k===i?jade:'none',1.6)+tex(86,y,v,ink,18,600)+yes(211,y,i>0)+yes(320,y,i>=2)+tex(439,y,['不读','不读','噪声','预测'][i],i===2?orange:i===3?jade:sub,19,620)+tex(550,y,paper(15).bars[i][1]+'%',ink,18,670);
+ });
+ b+=tex(300,311,k<2?'比较第 1、2 行 · 训练目标不同':'比较第 3、4 行 · 同一份训练权重',jade,18,660);
+ return [b,k<2?'只改训练目标':'只换测试输入',['动作分支从未读未来。拿它和第二行比较，能更干净地检查视频预测这道附加题的作用。','依然不允许动作读未来，训练时多练视频预测。相比只学动作多 11.3 个百分点。','训练经历和完整模型一样，只在测试时打乱预测内容。保留了输入的位置和形状。','恢复正常预测后比噪声版高约 12 个百分点。不要用第一行和第四行的差值估计现场想象的收益。'][k]];
+ },'原文图 3 及同节噪声实验重排。四行均保留视频预训练，指标为 120 项仿真任务成功率。',2);
+ def(16,'落点猜错，为什么不用从头搜？',16,'挡板在近处|挡板在远处',(t,k)=>{
+ const step=Math.min(3,Math.floor(t*4)),push=k?10:2,dist=push*13*ramp(t,.34,.52),ob=push*13+241;let b=box(18,49,564,182,'#fbfdfb',9,light)+path('M38 213V65H563V213',ink,7)+topMug(93,106,26)+tex(168,102,'蓝杯',blue,18,620);
+ b+=tex(26,24,'货架俯视',ink,19,630,'start')+pill(468,23,219,'取杯需 8 厘米净空',dark,white,17,32);
+ b+=box(42,148,dist,60,'#9de0c9',0)+box(172,148,196,60,'#a6bde62e',6,blue,2.5,'5 6')+line(270,148,270,111,blue,2,'5 4')+tex(285,95,'预期移开 10 厘米',blue,18,620);
+ b+=box(42+dist,150,196,56,'url(#boxFace)',6,orange,1.7)+box(123+dist,150,26,56,'#ffffff65',0)+tex(140+dist,177,step===0?'待推的盒子':'移开 '+(dist/13).toFixed(1)+' 厘米',ink,18,620);
+ b+=line(ob,138,ob,214,rust,6)+line(ob,139,ob+31,127,rust,1.8)+tex(ob+35,128,'挡板',rust,18,650,'start');
+ b+=line(146,135,146,151,jade,2.5,'4 5')+line(146,206,146,223,jade,2.5,'4 5')+line(42,220,146,220,jade,2.3)+line(42,214,42,224,jade,2.3);
+ const repair=!k&&step===3;
+ let items=['靠近','推开','伸手','取杯'];
+ items.forEach((a,i)=>{
+ const x=83+145*i,passed=i===0||i===1&&step>=2||k&&step===3,failed=i===2&&!k&&step>=2;
+ if(i)b+=arr(x-85,276,x-59,276,passed?jade:gray,2);
+ b+=lbl(x,276,112,repair&&i===2?'换个推法':a,passed?mint:failed?peach:white,passed?jade:failed?orange:sub,18,42,passed?jade:failed?orange:gray);
+ });
+ b+=tex(300,316,['先按预测拼出候选路径','只模拟当前有希望的技能',k?'通道够宽，继续核验':'两厘米不够，旧抓法失效',k?'逐步确认后再放行':'前两步保留，从新状态接着搜'][step],ink,17,620);
+ return [b,...stage(t,[['先从假设出发','虚线框是预测的落点。盒子若移开十厘米，宽八厘米的手可以通过。下排白色节点尚未核验。'],['让模拟器检查推法','让盒子推到挡板处。注意实心盒子能否完整落入预测框，绿色区域是空出的通道。'],[k?'检查下一步':'保留真实位移',k?'通道宽度足够。这只说明伸手有希望，仍然要核验具体的伸手和取杯动作。':'盒子只动了两厘米。推这一步产生了有用的新状态，但旧的伸手计划已不可行。'],[k?'整条路线都要查':'只改失效的后半段',k?'假设后面的伸手、抓杯也通过模拟，才允许返回整条路线。':'把旧的伸手方案撤回，考虑换方向推。这里的橙色是待处理问题，白色新路线仍待核验。']])];
+ },'简化的一维挡板示例。下排绿色代表已经核验的步骤，模拟中的有效性仍需真机复查。',0,.86);
+function pan(x,y,a=0,s=1){return at(x,y,shadow(3,8,57,57)+box(36,-9,88,18,ink,8)+box(43,-10,21,20,'url(#steel)',2,sub)+dot(0,0,48,'#759396',dark,2)+dot(0,0,40,'#1e3e48')+dot(0,0,32,'#355764')+dot(112,0,4,bg),s,a)}
+ def(18,'图能运行，手却抓空了。该改哪一格？',0,'接口不匹配|抓错位置|改抓锅柄',(t,k)=>{
+ const good=k===2;
+ let b=box(21,22,558,176,white,12,light)+line(296,38,296,180,light,1.7);
+ if(!k)b+=box(66,48,167,112,sky,8,blue)+pan(126,109,-14,.69)+textCorner(65,48,169,112,blue)+tex(149,181,'只有平面轮廓',blue,17,600)+arr(417,94,417,54,ink,2.8)+arr(417,94,482,122,jade,2.8)+arr(417,94,372,136,blue,2.8)+dot(417,94,4,ink)+tex(417,42,'高',sub,16)+tex(499,127,'深',sub,16)+tex(357,146,'宽',sub,16)+tex(437,174,'需要空间位姿',ink,18,620);
+ else{
+ let target=good?211:126,ox=good?91:0;
+ b+=pan(126,102)+ring(target,102,coral,13)+line(target,56,target,88,orange,2,'4 4')+tex(150,178,good?'定位到锅柄':'定位到锅身中心',sub,17,620);
+ b+=box(342,53,176,93,'#f0f6f3',5,gray)+dot(397,100,39,light,sub)+dot(397,100,30,white)+pan(397,100,0,.75)+ring(397+ox*.75,100,coral,10);
+ b+=tex(443,174,good?'手腕要偏离炉心':'手腕对准炉心',sub,17,620);
+ }
+ b+=N(3,i=>{
+ const xx=106+i*194,c=i===(k===0?0:k===1?1:2)?orange:jade;
+ return (i?arr(xx-108,257,xx-86,257,k===0?gray:jade):'')+module(xx,257,['感知','抓取','放置'][i],c,[['输出轮廓','缺三维坐标','尚未执行'],['整口锅','没有接触','尚未执行'],['只找锅柄','检查接触','重算偏移']][k][i],163,i===(k===0?0:k===1?1:2)?peach:white)
+ });
+ return [b,['连线先报错','类型对，位置错','连下游也要复查'][k],['感知给的是轮廓，抓取需要空间位姿。接口声明清楚时，在机器人动之前就能发现这条边缺了转换。','给出锅中心的坐标并不等于那里有可夹的东西。只有跑过动作，才知道接触没有发生。','把目标改成锅柄。现在手腕与锅心隔着一段距离，放置时必须补偿这个偏移，否则锅底就对不准炉面。'][k]];
+ },'借用原作的锅柄修复案例。接口不匹配是补充的教学情境。',2);
+ function textCorner(x,y,w,h,c=jade){
+ return [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].map(([a,b,u,v])=>path(`M${a+u*17} ${b}H${a}V${b+v*17}`,c,3.5)).join('');
+ }
+ const radio=(x,y,s=1)=>at(x,y,shadow(4,5,48,36)+box(-34,-20,68,40,'#364e55',6,dark,2)+box(-29,-15,57,30,'#749296',4)+dot(-12,0,12,dark)+dot(-12,0,7,'#365660')+dot(16,6,6,white)+box(4,-11,20,6,'#efc077',1)+line(-20,-20,-44,-48,ink,3)+dot(-44,-48,3,ink),s);
+ const rover=(x,y,scale=1)=>at(x,y,shadow(4,4,54,52)+box(-28,-34,56,68,ink,12,dark)+box(-32,-25,64,50,'url(#steel)',10,ink)+dot(0,0,20,white,ink)+dot(0,0,13,jade)+box(20,-12,22,24,dark,4)+dot(32,0,5,aqua),scale);
+ def(19,'改好一次站位，怎样把经验带到下一桌？',15,'只重试|记绝对位置|保存检查规则',(t,k)=>{
+ const u=Math.min(2,Math.floor(t*3)),change=ramp(t,.64,.71),targetX=352+136*change,oldX=134,move=ramp(t,.35,.57),xx=oldX+(k?move*118:0)+(k===2?136*ramp(t,.76,.93):0),delta=targetX-xx,ok=delta<=140;
+ let b=box(targetX-53,59,115,142,'url(#wood)',14,'#b78c62',2);
+ b+=pill(109,32,166,change>.5?'任务乙 · 取罐':'任务甲 · 收音机',dark,white,18);
+ b+=tex(566,32,'最大可达距离 140',sub,18,600,'end');
+ b+=g(radio(targetX,143,.8),'',1-change)+g(dot(targetX,143,20,coral,orange,2)+dot(targetX,143,15,'#e2eae6')+box(targetX-5,136,10,14,sub,3),'',change);
+ b+=path(`M${xx} 143 l107 -90 a140 140 0 0 1 0 180Z`,ok?jade:orange,1.8,ok?'#1da18619':'#e974471a','6 5')+rover(xx,143,.87);
+ b+=line(xx,91,targetX,91,ok?jade:rust,2.3)+line(xx,85,xx,97,ink,2)+line(targetX,85,targetX,97,ink,2)+pill((xx+targetX)/2,91,65,Math.round(delta),white,ok?jade:rust,18,27);
+ b+=pill(297,228,200,ok?'距离足够，可以试抓':'太远，当前够不到',ok?mint:peach,ok?jade:orange,18);
+ const words=['检查距离','再试一次','换到新桌'];if(k)words[1]=k===1?'保存站位':'保存规则';
+ b+=N(3,i=>lbl(108+i*191,286,145,words[i],u===i?dark:white,u===i?white:sub,19)+ (i<2?arr(188+i*191,286,219+i*191,286,gray):''));
+ return [b,...stage(t,[['第一桌够不到','扇形是手臂能触及的范围。日志显示，底座停下时目标距离 218，已经超过上限。问题出在闭合夹爪之前。'],['决定留什么经验',['程序只重试抓取，底座没有动。即使尝试更多次，够不到的问题仍在。','把底座移到能抓到的位置，并记住这一次的绝对坐标。','从这次修复提炼规则，每次抓前都检查相对距离，超过上限就重选站位。'][k]],['换一张桌子试试',['第二项任务也没有得到有效的修复信息。','复制第一张桌子的成功站位，罐子仍然在范围外。任务变了，坐标就失效了。','使用相同的检查规则，按罐子的位置重新选择站位。是否真能迁移，还要用留出任务来验证。'][k]]])]
+ },'俯视教学示例。距离为相对单位，只检查水平可达范围，暂不考虑碰撞和底座转向。',2,.98);
+ def(22,'抽屉打不开，应该改计划还是改场景？',14,'保持原样|先挪椅子|修改初始布局',(t,k)=>{
+ const step=Math.min(2,Math.floor(3*t)),slide=k===1?ramp(t,.37,.59):k===2?1:0,
+ x=238+181*slide,ext=50*ramp(t,.07,.32)+(k===0?0:72*ramp(t,.62,.9));
+ let b=box(73,30,300,89,'url(#wood)',9,'#927757',2.4)+box(135,69,204,42,ink,6)+box(143,87,188,ext+32,'#fff4de',6,orange,2)+box(151,98,172,ext+9,'#e8c8a0',3);
+ b+=line(188,65+ext,284,65+ext,'#658387',9)+el(191,65+ext,21,12,'#cededf','#607b84',1.8);
+ b+=box(141,110+ext,192,18,'url(#boxFace)',4,'#a47842',2)+box(212,127+ext,52,8,ink,3)+box(72,23,303,103,'url(#wood)',7,'#ad8c63',2)+tex(222,74,'操作台',ink,21,630);
+ b+=box(131,128,212,132,'none',8,jade,2,'6 6')+tex(236,308,'抽屉需要的空间',jade,18,620);
+ b+=shadow(x+3,250,90,40)+box(x-62,185,124,98,'url(#steel)',18,ink,2.5)+box(x-51,192,102,69,'#87b9ac',13,'#538677',2)+box(x-66,264,132,22,ink,7)+tex(x,226,'椅子',dark,20,640);
+ if(step&&k===1&&slide<.99)b+=arr(x+70,232,507,232,orange,3,'6 6');
+ if(ext>=49&&slide<.04)b+=path('M217 180l-7 -9m48 9 7-9m-28 9V168',rust,3);
+ b+=pill(483,52,173,k===2?'起点已改变':'同一个起点',white,ink);
+ b+=tex(477,110,ext>=120?'可以取勺':ext>=49&&slide<.36?'开口受阻':'尚未全开',ext>=120?jade:orange,20,650);
+ return [b,...stage(t,[['先试着打开',k===2?'这次改了初始摆设。打开抽屉更容易，但任务里已经没有移开障碍这一步。':'俯视图中虚线是抽屉完全打开所需的范围。椅子在这个范围里，抽屉会被挡住。'],['反馈交给谁？',['继续重复原计划，受到的空间限制没有变。','保留原有场景，在计划里加入移椅动作。移动的过程也要放进示范。','生成器把椅子预先摆到旁边，规划器不必学会如何移开它。'][k]],['核对任务是否保留',['约束没变，取勺子仍然失败。下一步要区分是场景不合理，还是任务需要更长的计划。','能打开抽屉，也保留了处理障碍的要求。若目标是训练多步家务，应检查整个过程是否可执行。','同样能打开抽屉，却变成了更简单的一道题。示范生成率提高，不能直接推断策略变强。'][k]]])];
+ },'俯视几何示意，展示反馈可以改哪一层。图中没有模拟机器人移椅时的动力学。',1,.52);
+ def(23,'四次扰动，哪几次动作应该跟着变？',0,'只换桌布|台面升高|改目标杯|光线变暗',(t,k)=>{
+ let b='';
+ for(let j=0;j<2;j++){
+ const top=j&&k===1?182:232,tgt=j&&k===2?211:86;
+ let a=box(0,0,277,267,white,12,light)+tex(139,27,j?'变化后':'起始场景',ink,19,680);
+ a+=box(8,top,261,23,j&&k===0?'#84b8b1':'url(#wood)',3,'#7d918a')+box(10,top+22,256,8,light,2);
+ if(k===0&&j)a+=N(11,i=>path(`M${14+23*i} ${top+10}l7 -6 7 6-7 6Z`,white,2));
+ a+=mug(86,top-21,.87)+mug(211,top-21,.87,'red',-1)+grip(tgt,92,1.15,.55)+arr(tgt,105,tgt,top-57,j&&k===2?orange:jade,3.5,'4 5');
+ if(j&&k===1)a+=line(19,232,258,232,gray,2,'6 6')+arr(249,230,249,187,orange,2);
+ if(j&&k===3)a+=box(0,40,277,227,'#0e294264',7);
+ b+=at(16+291*j,9,a)+pill(154+291*j,303,213,j&&k===2?'指令 · 拿红杯':'指令 · 拿蓝杯',j&&k===2?peach:sky,j&&k===2?orange:blue);
+ }
+ return [b,['路线尽量保持','高度必须改变','目标必须改变','仍要识别蓝杯'][k],['背景纹理不同，目标位置相同。检查夹爪是否被花纹带偏。','桌面升高后仍照原来高度下降，可能发生碰撞。此时“动作不变”恰好是错误。','场景没有动，只改一个词。要考察指令理解，正确动作就必须随指令改变。','光线暗了，几何关系仍然相同。先看选错目标的比例，别急着修改抓取轨迹。'][k]];
+ },'配对测试设计。改目标用于对照语言语义变化，与同义改写分开计分。',1);
+def(24,'拿对了蓝杯，模型可能只看了编号',0,'固定题库|改写但给编号|新组合且无编号',(t,k)=>{
+ let b=box(24,28,254,278,white,14,light)+tex(151,58,'相机画面不变',sub,18,620);
+ b+=box(38,84,226,154,'url(#wood)',8)+topMug(94,130,25)+topMug(193,175,25,blue,115)+topMug(99,196,21,coral,10)+el(198,116,36,24,white,gray,2)+el(198,116,25,16,bg);
+ b+=ring(k===2?193:94,k===2?175:130,aqua,12)+tex(150,270,k===2?'选靠盘子的蓝杯':'选左上方的蓝杯',ink,19,600);
+ b+=lbl(433,58,267,['拿左上方的蓝杯','把左上角的蓝杯拿来','拿最靠近盘子的蓝杯'][k],sky,blue,18)+arr(433,83,433,112);
+ b+=lbl(433,140,206,k===2?'没有对应编号':'任务编号 03',k===2?peach:mint,k===2?orange:jade)+arr(433,165,433,192,k===2?orange:jade,2.5,k===2?'4 4':'');
+ b+=lbl(433,220,211,k===2?'查表无法决定':'查表 → 左上方',white,k===2?orange:ink);
+ b+=pill(433,282,212,k===2?'必须再找决定线索':'可以绕开句子',dark,white);
+ return [b,k===2?'让新词真正改变答案':'编号本身提供了线索',['假如“左上方的蓝杯”固定对应任务 03，一个仅会查表的模型也能指定目标。它还得看图完成动作。','句子换了，但仍提供同一个编号。哪怕机器人继续做对，仍然没有排除它只用编号的可能。','保留桌面，改成一个新关系，且不提供任务编号。正确目标也变了。索引捷径失效，才值得继续考语言理解。'][k]];
+ },'自拟对照，图中编号不对应原基准条目。绿色圆点标示正确目标。');
+ def(25,'模拟器最该算对的是分数，还是名次？',0,'全体低估|前两名颠倒|一次没对上',(t,k)=>{
+ const names=['甲','乙','丙'],colors=[jade,blue,orange],real=[80,60,30],sim=[[60,40,10],[60,80,30]][k];
+ let b='';
+ if(k===2){
+ b+=tex(300,33,'同一个策略 · 同样的十个起点',ink,20,650);
+ [0,1].forEach(j=>{
+ let y=114+82*j;b+=tex(62,y,j?'仿真':'真机',ink,20,650);
+ b+=N(10,i=>{const x=121+i*43,ok=(i<5)!==!!j;return box(x-18,y-20,36,40,ok?jade:peach,6)+(ok?path(`M${x-9} ${y}l7 7 12-14`,white,3.4):path(`M${x-7} ${y-7}l14 14m0-14-14 14`,orange,3))+(j?'':tex(x,73,i+1,sub,16))});
+ });
+ b+=pill(300,272,460,'两边都成功 5 次，同一轮却全都相反',white,ink,19,46);
+ }else{
+ b+=tex(100,31,'真机成功率',ink,19,660)+tex(498,31,'仿真成功率',ink,19,660);
+ let y=v=>62+(80-v)*2.68;
+ for(let i=0;i<3;i++){
+ let c=colors[i],a=y(real[i]),z=y(sim[i]);
+ b+=line(144,a,450,z,c,3.7)+dot(144,a,7,c,white,2)+dot(450,z,7,c,white,2)+tex(81,a,names[i]+' '+real[i]+'%',c,21,670)+tex(519,z,names[i]+' '+sim[i]+'%',c,21,670);
+ }
+ b+=pill(300,293,425,k?'总体平均相同，但会选错冠军':'全都低了 20 个百分点，冠军不变',k?peach:mint,k?orange:jade,19,40);
+ }
+ return [b,['平行下降，顺序不变','两条线交叉，赢家换了','分数相同，回合错开'][k],['三组成绩都减去相同数值。用来筛选策略仍会选甲，但要预测能做成多少次，就需要先校准。','甲乙的模拟成绩互换，三者平均值与真机相同。若只留仿真第一名，会漏掉真实最强的甲。','绿色是成功，橙色是失败。模拟和真实都能达到一半成功率，却无法判断某一次具体操作能否成功。'][k]];
+ },'假想数字，只用于区分三种评测要求。原文六份策略的相关系数见证据区。',1);
+ def(26,'放杯时撞到篮子，错误从哪一刻开始？',0,'只看终点|抓起就偏|移动中滑落',(t,k)=>{
+ let b='';
+ const offset=k===0?[0,0,3]:k===1?[3,3,3]:[0,3,3];
+ for(let i=0;i<3;i++){
+ let X=107+i*193,off=offset[i]*9,hidden=!k&&i<2;
+ b+=box(X-90,23,180,236,white,11,light)+tex(X,47,['① 抓起','② 移动','③ 放下'][i],sub,19,620);
+ if(hidden)b+=tex(X,132,'？',gray,48,500)+tex(X,222,'没有中间记录',sub,17);
+ else {
+ b+=line(X,75,X,184,sub,1.8,'5 6')+dot(X,129,51,sky,blue,2)+box(X-4,69,8,17,ink,3)+box(X-4,173,8,17,ink,3);
+ if(i===2)b+=box(X-42,79,84,100,'none',7,orange,3,'5 5');
+ b+=topMug(X+off,130,24,blue,-90)+line(X,94,X,172,jade,2.4,'4 5');
+ if(off)b+=arr(X,141,X+off,141,coral,2.7);
+ b+=pill(X,222,140,'偏移 '+offset[i]+' 厘米',off?peach:mint,off?orange:jade,18);
+ }
+ }
+ b+=tex(300,296,['只看到杯子越过右侧篮沿','抓取时已有偏差 · 先查抓点','第二段才有偏差 · 先查移动过程'][k],ink,19,650);
+ return [b,['同样的末帧，两个可能原因','最早偏差在抓取','最早偏差在途中'][k],['橙色虚框是篮口。最后一帧只能看到杯子撞向右边。分别点后两项，比较相同结局的两段历史。','绿色虚线是手的参考线。杯子从一开始就在右边，之后相对手的位置不变。若只改最后的放置点，会错过更早的原因。','第一段居中，第二段开始偏离。终点和刚才相同，这次更值得检查夹持与搬运过程。'][k]];
+ },'教学示意，三厘米是人为设置的偏差。手的位置用参考线表示，篮口仅在末帧显示。',1);
+ def(28,'人手、真机、仿真，哪些答案能一起批？',0,'有手部轨迹|手部被遮挡|错误地补零',(t,k)=>{
+ const labels=['视频','手部路径','夹爪开度'];
+ let b=labels.map((l,i)=>tex(240+i*128,38,l,ink,19,660)).join('');
+ const vals=[['有',k===0?'可估计':'缺失',k===2?'填了 0':'缺失'],['有','有','有'],['有','有','有']];
+ b+=vals.map((row,i)=>{
+ const y=91+68*i;
+ return tex(32,y,['人类视频','真机示范','仿真记录'][i],ink,19,620,'start')+row.map((v,j)=>{
+ let miss=v==='缺失',err=v==='填了 0',est=v==='可估计';
+ return box(184+j*128,y-26,112,52,miss?'url(#hatch)':err?peach:est?sky:mint,8,miss?gray:err?orange:est?blue:jade,1.5,miss?'4 4':'')+tex(240+j*128,y,v,err?orange:miss?ink:est?blue:jade,19,650)
+ }).join('')
+ }).join('');
+ b+=pill(300,295,475,['可靠的人手路径可以共享，机械开度不打分','遮挡处跳过动作评分，仍可使用视频标签','补零再评分，等于把“未知”错当成测量值'][k],k===2?peach:white,k===2?orange:ink,18,44);
+ return [b,['哪些线索能共享','保留可用的部分','未知和零是两种信息'][k],['人手和夹爪都向上抬，能在共同任务空间里描述方向。只有可靠的手部轨迹才参与这部分训练。','人手被挡住，没有足够依据确定路径。屏蔽缺失动作，视频分支仍然可以学习可见画面。','如果把缺失开度写成零还参与打分，模型就被要求预测一个没有观察过的数。真正要关掉的是这格误差。'][k]]
+ },'示例假设真机和仿真记录齐全。每一格描述该样本可否提供一种训练目标。');
+ def(30,'生成了代码，究竟哪条线在控制手臂？',14,'默认模式|程序无效|没有进展|允许接管',(t,k)=>{
+ const phase=Math.min(3,Math.floor(t*4)),used=k===3,x=455;
+ let b=pill(100,31,145,k?'混合模式':'默认模式',dark,white)+tex(572,31,phase<2?'判断控制来源':used?'由程序调用工具':'由动作块控制',used?orange:jade,20,670,'end');
+ b+=module(80,167,'同轮预测',ink,'含未来画面',130);
+ [0,1].forEach(i=>{
+ const y=i?243:90,c=i?jade:orange,pass=!!i!==used;
+ b+=path(`M145 167H164V${y}H190`,c,2.6)+head(190,y,0,c);
+ let a=ramp(t,.02,.23);
+ b+=dot(a<.2?145+19*a*5:a>.8?164+(a-.8)*130:164,mix(167,y,frac(a,.2,.8)),5.5,c,white);
+ b+=module(252,y,i?'动作块':'技能程序',c,i?'连续控制':'代码片段',120,i?mint:peach);
+ b+=line(314,y,352,y,c,2.6);
+ b+=lbl(400,y,95,i?(used?'待命':'选用'):['仅计划','无效','未推进','通过'][k],pass?c:white,pass?white:sub,18,44,pass?c:gray);
+ const p=ramp(t,.47,.78);
+ b+=path(`M449 ${y}H482V167H510`,pass?c:gray,pass?3.5:2,'none',pass?'':'5 5')+head(510,167,0,pass?c:gray);
+ if(!pass)b+=path(`M459 ${y-7}l12 14m0-14-12 14`,rust,3);
+ else if(t>.45)b+=dot(p<.2?449+p*165:p>.8?482+(p-.8)*140:482,mix(y,167,frac(p,.2,.8)),7,c,white,2);
+ });
+ b+=line(252,124,252,207,sub,2,'4 5')+head(252,207,90,sub)+pill(256,165,137,'共同生成',white,sub,17);
+ const h=31*ramp(t,.8,.99);b+=grip(549,161+h,.82,.8)+mug(549,201,.62)+tex(549,247,'执行',ink,18,620);
+ b+=tex(300,307,phase<2?'两份输出同时存在，只有一条会下发':used?'程序通过检查，本轮由工具执行':'本轮直接采用同次预测的动作块',ink,18,620);
+ return [b,...stage(t,[['同一轮的两种候选','上面是程序，下面是连续动作。两者共同生成，所以代码即使没有运行，也可能影响动作内容。'],['程序能否接管？',['默认只把代码作为子任务计划，不交给工具执行。','混合模式检查程序有效性。片段无效，不能交给工具。','程序可以运行，但进度检查未通过。能运行仍不足以接管。','混合模式下，程序既有效又符合进展要求，本阶段可以调用工具。'][k]],['沿实线追到手臂',used?'橙色脉冲来自程序。下方动作块在本轮待命。':'绿色脉冲来自动作分支，上方虽然生成了代码，工具却没有实际接到这条指令。'],['下轮重新判断','本轮控制来源已经确定。执行后读取新观察，到下一个规划点重新判断。检查通过也不保证动作一定成功。']])];
+ },'按原文第 2.3 节简化。彩色脉冲展示信息路径，图中阶段时长不表示实际延迟。',0,.68);
+const cues={2:['出发','请求','衔接'],6:['试推','选路','走一段','重看'],8:['画面','编码','选路'],9:['赢家','入围','更新','再搜索'],11:['靠近','夹起','平移','放下'],14:['训练','执行'],16:['猜测','核验','偏差','修复'],19:['失败','修订','换任务'],22:['尝试','改动','再检查'],30:['候选','检查','下发','重判']};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=null,filterBy='all',cmpPhase=1,cmpMode=4;
+ const controls=(action,name,attr='')=>`<button type="button" data-v="${action}" ${attr}>${name}</button>`;
+ const indexButton=()=>controls('atlas','图解索引　↗','class="vText"');
+ const media=(n)=>!!plates[n],animated=n=>plates[n]?.time;
+ function buttons(v,m){
+ return v.modes.map((label,i)=>controls('choice:'+i,label,'aria-pressed="'+(i===m)+'"')).join('')
+ }
+ function keyTimes(n,m){
+ let a=cues[n];
+ if(n===2)return m===1?[.08,.29,.55]:m===2?[.08,.52,.77]:[.28,.62,.86];
+ if(n===14)return m?[.14,.49,.94]:[.38,.94];
+ if(n===11)return [.15,.37,.55,.98];
+ if(n===8)return [.12,.62,.94];
+ return a.map((s,i)=>(i+.83)/a.length)
+ }
+ function jumps(v,m){return (v.id===14&&m?['读图','分支','结果']:v.id===16&&m?['猜测','核验','净空','放行']:cues[v.id]).map((l,i)=>controls('tick:'+i,l)).join('')}
+ function markup(n){
+ const v=plates[n];if(!v)return '';
+ const play=controls('play','▶ 播放','class="vPlay"'),scrub=`<input type="range" min="0" max="1000" step="1" value="0" class="vTime" aria-label="动画进度">`;
+ return `<section id="visual"><div class="viz" data-paper="${n}"><div class="vHead"><span class="vNo">${v.time?'动态图解':'交互图解'}　${pad(n)}</span><h2>${v.title}</h2>${controls('detail','看细节 ＋','class="vDetail" aria-pressed="false"')}${controls('zoom','放大 ⤢','class="vZoom"')}</div>
+ <div class="vOptions">${buttons(v,v.start)}</div>
+ <div class="vBody"><div class="vScene"><div class="vViewport"><div class="vScreen"></div></div>${v.time?`<div class="vControl">${play}${scrub}<span class="vSecs"></span>${controls('speed','原速','class="vSpeed" aria-label="切换播放速度"')}</div>`:''}</div>
+ <div class="vWords"><div class="vLens"></div><h3></h3><p></p><div class="vNav">${v.time?jumps(v,v.start):''}</div></div></div>
+ ${trailFollow(n)}<div class="vFine"><span>${v.detail}</span>${indexButton()}</div></div></section>`;
+ }
+ function draw(){
+ const A=active;if(!A)return;const {v,e,m,t}=A;
+ const [body,h,txt]=v.fn(t,m);
+ e('.vScreen').innerHTML=svg(body,v.title+'。'+h);
+ let p=e('.vWords p');if(p.textContent!==txt||e('.vWords h3').textContent!==h){p.textContent=txt;e('.vWords h3').textContent=h}
+ if(v.time){
+ e('.vTime').value=Math.round(t*1000);
+ e('.vSecs').textContent=Math.round(t*v.time)+' / '+v.time+' 秒';
+ let a=v.id===2?(t<(m?.2:.5)?0:t<(m===2?.55:m?.5:.7)?1:2):v.id===14?(m?Math.min(2,Math.floor(t*3)):t>=.5?1:0):v.id===11?(t<.23?0:t<.4?1:t<.66?2:3):Math.min(cues[v.id].length-1,Math.floor(t*cues[v.id].length));
+ e('.vNav').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('vAt',i===a));
+ }
+ const l=e('.vLens'),name=v.modes[m];
+ if(l.textContent!==name)l.textContent=name;
+ }
+ function setPlay(on){
+ let A=active;if(!A||!A.v.time)return;
+ cancelAnimationFrame(A.raf);A.play=on;A.last=0;
+ A.e('.vPlay').textContent=on?'Ⅱ 暂停':A.t>=1?'↻ 重播':'▶ 播放';
+ if(!on)return;
+ A.raf=requestAnimationFrame(tick);
+ }
+ function tick(now){
+ const A=active;if(!A||!A.play||!A.root.isConnected)return;
+ if(!A.last)A.last=now;
+ if(now-A.last>=40){
+ A.t=clamp(A.t+Math.min(now-A.last,150)*A.speed/(1000*A.v.time));A.last=now;draw();
+ if(A.t>=1){setPlay(false);return}
+ }
+ A.raf=requestAnimationFrame(tick)
+ }
+ function stop(){
+ if(!active)return;
+ const a=active;setPlay(false);a.io?.disconnect();active=null;
+ if($('#enlarge').open)$('#enlarge').close();
+ $('#enlarge').replaceChildren();
+ }
+ function mount(){
+ stop();
+ const root=$('#visual .viz');if(!root)return;
+ const v=plates[+root.dataset.paper],A=active={v,root,e:q=>root.querySelector(q),m:v.start,t:reduced.matches?v.shot:0,speed:1,play:false,auto:!reduced.matches};
+ draw();if(!v.time)return;
+ let range=A.e('.vTime');
+ range.oninput=()=>{A.auto=false;A.t=range.valueAsNumber/1000;setPlay(false);draw()};
+ A.io=new IntersectionObserver(entries=>{
+ if(!active||active!==A)return;
+ const ratio=entries[entries.length-1].intersectionRatio;
+ if(ratio>.6&&A.auto&&!document.hidden){A.auto=false;setPlay(true)}
+ if(ratio<.06&&A.play&&!$('#enlarge').open){A.auto=true;setPlay(false)}
+ },{threshold:[0,.06,.61,1]});
+ A.io.observe(A.e('.vScreen'))
+ }
+ function zoom(){
+ const A=active,dlg=$('#enlarge');if(!A)return;
+ if(dlg.open){dlg.close();return}
+ A.e('.vZoom').textContent='关闭 ×';$('#visual').style.height=A.root.offsetHeight+'px';
+ dlg.append(A.root);dlg.showModal();A.e('.vZoom').focus({preventScroll:true});
+ }
+ const restoreBox=()=>{
+ if(!active||!$('#enlarge').contains(active.root))return;
+ active.e('.vViewport').classList.remove('vMagnified');
+ active.e('.vDetail').textContent='看细节 ＋';active.e('.vDetail').setAttribute('aria-pressed','false');
+ $('#visual').append(active.root);$('#visual').style.height='';active.e('.vZoom').textContent='放大 ⤢';
+ active.e('.vZoom').focus({preventScroll:true});
+ };
+ $('#enlarge').addEventListener('close',restoreBox);
+ $('#enlarge').addEventListener('click',e=>{if(e.target===$('#enlarge'))$('#enlarge').close()});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlay(false)});
+ reduced.addEventListener?.('change',e=>{if(e.matches&&active){active.auto=false;setPlay(false)}});
+ document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-v]');if(!b)return;
+ const [cmd,raw]=b.dataset.v.split(':'),i=+raw;
+ if(cmd==='atlas'){if($('#enlarge').open){$('#enlarge').close();restoreBox()}go('atlas');return}
+ if(cmd==='filter'){filterBy=raw;$('#main').innerHTML=gallery();return}
+ if(cmd==='show'){if($('#enlarge').open){$('#enlarge').close();restoreBox()}go('read',i);jump('visual');return}
+ if(cmd==='phase'||cmd==='ask'){
+ if(cmd==='phase')cmpPhase=i;else cmpMode=i;
+ $('#vCompare').innerHTML=compareContent();return;
+ }
+ const A=active;if(!A)return;
+ if(cmd==='zoom'){zoom();return}
+ if(cmd==='detail'){
+  const view=A.e('.vViewport'),more=view.classList.toggle('vMagnified');b.textContent=more?'适应屏幕':'看细节 ＋';
+  b.setAttribute('aria-pressed',String(more));view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;return;
+ }
+ A.auto=false;
+ if(cmd==='play'){if(A.t>=1){A.t=0;draw()}setPlay(!A.play)}
+ if(cmd==='speed'){A.speed=A.speed===1?.5:A.speed===.5?1.5:1;b.textContent=A.speed===1?'原速':A.speed+' 倍'}
+ if(cmd==='tick'){A.t=keyTimes(A.v.id,A.m)[i];setPlay(false);draw()}
+ if(cmd==='choice'){
+ const end=A.t>=1;A.m=i;
+ A.e('.vOptions').querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ if(A.v.time){A.e('.vNav').innerHTML=jumps(A.v,i);
+ if(end&&!reduced.matches&&[2,6,11,14,16,19,22,30].includes(A.v.id)){A.t=0;setPlay(true)}
+ }
+ draw();
+ }
+ });
+
+const trails={
+  planning:{title:'预测怎样变成行动',ids:[8,9,6,16],intro:'把“预测很准”拆开看。模型保留了什么？规划器如何挑下一批动作？做偏了又怎么办？',after:[
+   '位置挤成同一个点，当然没法挑。可就算能挑对冠军，规划器得到的信息就够了吗？',
+   '保留哪些候选会改变下一轮搜索。选好一条完整路线以后，手臂应该一次走完吗？',
+   '推块打滑，可以从新位置继续规划。换成一串有先后依赖的技能，哪些已经验证过的步骤还能保留？',
+   '把一个失败拆成四个问题。状态有没有分开，候选有没有搜到，实况有没有读回，失效的步骤有没有重查？']},
+  future:{title:'执行时要不要想象',ids:[11,14,15,2],intro:'沿着蓝杯的动作找证据。用过视频训练、能预测视频、行动时依赖预测，这三件事怎么区分？',after:[
+   '联合预测会同时给出动作和未来。训练时做过预测，真机出手前还需要等那段视频吗？',
+   '动作可以绕开视频。要证明另一个模型确实用到了未来画面，怎样在不重训的前提下检验？',
+   '换掉预测内容能测它对成绩的作用。换个问题，省下一段计算，机器人真的能少等这么久吗？',
+   '动作得分、预测依赖、等待时间要分开测。一次模型计算变快，可能恰好只缩短了与执行重叠的时间。']},
+  skills:{title:'失败怎样留下技能',ids:[26,18,19,30],intro:'从一次放杯失败开始，沿着执行记录找原因，改程序，再换桌子验证这条经验。',after:[
+   '找到第一次偏移，下一步该改什么？看一口锅怎样把定位错、接触错和放置错分开。',
+   '改抓锅柄可以修好这一次。要让下一项任务也受益，该记住这次的坐标，还是记住检查方法？',
+   '现在有一段可以复用的程序了。它被生成、被检查和真正控制了手臂，分别要看哪条记录？',
+   '沿日志查清第一次偏差，验证修改，再换任务测迁移。评估程序的作用，还要记录实际调用和回退。']},
+  sim:{title:'仿真能证明什么',ids:[22,23,24,25],intro:'从造一间能打开抽屉的厨房，到挑一套值得上真机的策略。每次改条件，先确认试题有没有变。',after:[
+   '移开椅子能让题目变简单。换桌布、抬台面、改指令，哪些变化理应让最优动作跟着变？',
+   '指令换了，动作也换对了，就能证明机器人读懂了吗？试试把指令遮住，只给它看题号。',
+   '题号可能给高分开了捷径。排除这类捷径后，如果模拟器把分数全都压低，它还能帮你挑策略吗？',
+   '先核对任务有没有被简化，再查策略能否走捷径。最后按实际用途选择指标，挑模型先看排名，复现故障要看逐次对应。']},
+  sensing:{title:'跨机器人共享什么',ids:[1,3,28],intro:'先看图像里该留下哪些细节，再问两台手臂、人的视频和模拟记录之间，什么能共享。',after:[
+   '都看准了同一只杯子，两台朝向相反的机械臂照抄“向前”，结果会一样吗？',
+   '共同坐标让动作可以互相比较。但在人手视频里找不到机器夹爪的开度，这一项应该怎么打分？',
+   '共享数据前先查三件事。图像是否保留了目标，动作是否指向同一个方向，缺失的量是否被误当成零。']}
+ };
+ function trailFollow(n){
+  const a=trails[filterBy],i=a?.ids.indexOf(n)??-1;if(i<0)return '';
+  let next=a.ids[i+1],prev=a.ids[i-1];
+  return `<div class="vFollow"><div><small>${a.title}　${i+1} / ${a.ids.length}　${next?'接着想':'串起来看'}</small><p>${a.after[i]}</p></div><div class="vWays">${prev?controls('show:'+prev,'← '+pad(prev),'aria-label="上一张图 '+pad(prev)+'"'):''}${next?controls('show:'+next,'看 '+pad(next)+' →'):controls('atlas','回到索引')}</div></div>`;
+ }
+ function gallery(){
+ const a=trails[filterBy],cards=a?a.ids.map(n=>plates[n]):Object.values(plates).filter(v=>filterBy==='all'||(filterBy==='moving')===!!v.time);
+ const opt=([id,s])=>controls('filter:'+id,s,'aria-pressed="'+(filterBy===id)+'"');
+ return `<div class="flag">论文图解 <i></i> 10 段动画 · 9 张交互图</div><h1>看一次变化，读懂一个关键步骤</h1><p class="lead">想弄清一个细节，可以直接选图。想把几篇论文连起来读，选一个问题，从第一张图开始。</p>
+ <div class="vOptions vFilters">${[['all','全部图解'],['moving','只看动画'],['still','只看交互图']].map(opt).join('')}${btn('compare:11:14','对照 11 与 14 →','textbtn')}</div>
+ <div class="vOptions vPaths"><small>按问题串读</small>${Object.entries(trails).map(([id,t])=>opt([id,t.title])).join('')}</div>
+ ${a?`<div class="vGuide"><div><b>${a.ids.map(pad).join('　→　')}</b><p>${a.intro}</p></div>${controls('show:'+a.ids[0],'从 '+pad(a.ids[0])+' 开始 →')}</div>`:''}
+ <div class="gallery">${cards.map(v=>`<button class="vTile" data-v="show:${v.id}">${svg(v.fn(v.shot,v.start)[0],v.title,'t'+v.id)}<span><small>${pad(v.id)}　${paper(v.id).name}</small><small>${v.time?'▶ '+v.time+' 秒':'切换条件'}</small></span><b>${v.title}</b></button>`).join('')}</div><footer>${foot}</footer>`;
+ }
+ // 统一观察条件，对比信息在哪一阶段出现
+ function compareContent(){
+ const labels=['直接动作','世界预测','反推动作','视频生成','联合预测'];
+ return `<div class="between"><h3>同一段示范，两条信息路径</h3><div class="vOptions">${['训练','执行'].map((s,i)=>controls('phase:'+i,s,'aria-pressed="'+(i===cmpPhase)+'"')).join('')}</div></div>
+ ${cmpPhase?`<div class="vOptions"><small>第 11 篇的问法</small>${labels.map((s,i)=>controls('ask:'+i,s,'aria-pressed="'+(cmpMode===i)+'"')).join('')}</div>`:''}
+ <div class="vDual">${compare.map(n=>{
+ let mot=n===11;
+ const top=mot?'11　统一潜在动作世界模型':'14　快速世界动作模型';
+ let tokens=!cmpPhase?(mot?[['动作','可遮盖'],['视频','可遮盖']]:[['动作','学动作'],['视频','练预测']]):mot?[[ '动作',['生成','给定','反推','不指定','生成'][cmpMode]],['未来',['不生成','预测','给定','预测','预测'][cmpMode]]]:[['动作','生成'],['未来','跳过']];
+ const desc=!cmpPhase?(mot?'切换动作和视频的已知部分，练习不同问法。':'保留视频预测监督，动作通路学习从当前信息出手。'):mot?['直接生成动作，不要求输出未来片段。','把动作作为条件，预测做完会看到什么。','给出前后画面，反推一条能连接它们的动作。','续写一种未来画面，未提供具体控制命令。','同时求动作和未来，两者在生成过程中交换信息。'][cmpMode]:'只运行生成动作所需的通路。训练时的那道视频题，执行时可以跳过。';
+ let b=tex(300,40,top,ink,25,680)+box(36,82,166,152,white,14,light)+mug(109,146,1.22)+tex(119,204,'当前场景',ink,23,620);
+ b+=line(202,158,248,158,sub,3.5)+dot(248,158,6,ink);
+ tokens.forEach(([name,task],i)=>{
+ const skip=['不生成','不指定','跳过'].includes(task),c=skip?gray:task==='给定'?blue:i?orange:jade,y=103+106*i;
+ b+=path(`M248 158V${y}H300`,c,3.6,'none',skip?'5 6':'')+(skip?line(284,y-7,284,y+7,gray,3):task==='给定'?head(252,y,180,c,1.52):head(300,y,0,c,1.42))+lbl(433,y,248,name+' · '+task,skip?'#ebefee':white,skip?sub:c,25,70,c)
+ });
+ b+=tex(300,293,cmpPhase?(mot?labels[cmpMode]:'执行时只出动作'):'真实后帧可以用于训练',sub,22,600);
+ return `<div>${svg(b,top,'cp'+n)}<p>${desc}</p></div>`;
+ }).join('')}</div><small>读图提示　两篇都能直接出动作。只凭执行时看不到视频，无法判断训练时有没有学过预测。</small>`;
+ }
+ const compareBox=()=>compare.includes(11)&&compare.includes(14)?`<div id="vCompare">${compareContent()}</div>`:'';
+ return {media,animated,markup,mount,gallery,compareBox,stop,indexButton};
+})();
+routeHash(true);
+function challenge(j){
+ const [t,q,a,expA,b,expB,c,expC,ans,ids]=quests[j],choice=choices[j],win=P.won.includes(j);
+ return `<div class="box" id="quest${j}"><div class="between"><span class="tag">第 ${j+1} 关 · ${groups[j]}</span><small>${win?'已过关 ✓':'可自由尝试'}</small></div><h3 style="margin:13px 0 6px">${t}</h3><p>${q}</p><div class="grid answers">${[a,b,c].map((s,i)=>btn('try:'+j+':'+(i+1),s,'choice '+(choice===i+1?(+ans===choice?'active':'wrong'):''))).join('')}</div><div class="answer" aria-live="polite">${choice?[expA,expB,expC][choice-1]:''}</div><div class="tiny" style="margin:14px 0 7px">可以从这三篇找证据</div>${pills(ids.split(',').map(Number))}</div>`;
+}
+function challengesPage(){
+ return `<div class="flag">串读挑战 <i></i><span id="won">已过 ${P.won.length} / 6 关</span></div><h1>一次失败，该先查哪一步？</h1><p class="lead">每一关都把三篇论文放进一个新情境。先给出自己的判断，再看不同选择各自能解释什么。答题随时可跳过。</p><div class="tools">${groups.map((l,i)=>btn('jump:quest'+i,'第 '+(i+1)+' 关','btn sm')).join('')}</div><div class="grid" style="margin-top:20px">${groups.map((_,i)=>challenge(i)).join('')}</div><footer>${foot}</footer>`;
+}
+function cupScene(){
+ const x=demo.push??10,barrier=demo.barrier??2,estimate=Math.round(.9*x*10)/10,sim=Math.min(x,barrier),need=8,ok=v=>v>=need;
+ const line=(label,v,col)=>`<div class="trackline"><b>${label}</b><div class="ruler"><i style="width:${v/12*100}%;background:${col}"></i><em></em></div><span>${v} 厘米</span></div>`;
+ const desc=ok(sim)?(ok(estimate)?'按这两条规则，通道足够宽，可以把“伸手取杯”交给下一步核验。':'经验预测偏保守。几何模拟给出的通道已够宽，值得继续核验伸手动作。若只听经验判断，可能错过可行方案。'):ok(estimate)?'学习模型建议直接取杯，几何检查却发现会卡住。保留新落点，改推盒方向，或另找抓取路径。':barrier<8?'再使劲也越不过挡板。先检查挡板的位置，考虑换一个方向。':'通道仍然太窄。可以继续增加推程，观察两种判断何时开始不同。';
+ return `<div class="box cup"><div class="between"><h3>把一只蓝杯从货架里取出来</h3><span class="tag warm">自拟教学模型</span></div>
+ <p>手需要 <b>8 厘米</b> 的空隙。先推开挡路的盒子。假设从旧记录学到“盒子移动距离约等于推程的九成”。另一个简化模拟器知道挡板在哪，盒子碰到挡板就停。</p>
+ <svg viewBox="0 0 360 114" role="img" aria-label="俯视货架，蓝杯在通道后面，盒子移动后露出绿色通道"><defs><pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#dae4e0"/></pattern></defs><rect width="360" height="114" fill="#f1f5f2" rx="8"/><path d="M18 98V13H342V98" stroke="#456575" stroke-width="4" fill="none"/><rect x="20" y="54" width="319" height="41" fill="url(#stripes)"/><circle cx="65" cy="33" r="15" fill="#4281b5"/><circle cx="65" cy="33" r="10" fill="#c2deec"/><text x="87" y="37" font-size="11" fill="#264e62">蓝杯</text><rect x="20" y="54" width="${sim*12}" height="41" fill="#a0d7c8"/><rect x="${20+sim*12}" y="54" width="143" height="41" rx="4" stroke="#976037" fill="#e7bb8e"/><text x="${82+sim*12}" y="79" fill="#744323" font-size="12">盒子</text><path d="M${164+barrier*12} 48v52" stroke="#a64930" stroke-width="4"/><text x="${165+barrier*12}" y="41" text-anchor="middle" fill="#a64930" font-size="11">挡板</text><path d="M116 50v56" stroke="#1e685f" stroke-width="1.2" stroke-dasharray="3 3"/><text x="21" y="108" font-size="10" fill="#21655c">所需通道　8 厘米</text></svg>
+ <div class="grid two sliders"><label>尝试推 ${x} 厘米<input aria-label="推程" type="range" id="push" min="0" max="12" step="1" value="${x}"></label><label>挡板允许挪动 ${barrier} 厘米<input aria-label="挡板位置" type="range" id="barrier" min="0" max="12" step="1" value="${barrier}"></label></div>
+ ${line('经验预测',estimate,'#c97740')}${line('几何模拟',sim,'#12786d')}
+ <div class="key"><b>${ok(estimate)===ok(sim)?'两者判断一致':'两者意见不同'}　·　按几何规则${ok(sim)?'可以继续':'需要改路'}</b>${desc}</div>
+ <p class="tiny">教学规则只考虑一维平移、完全接触和刚性挡板。两种结果都由本页计算，仅供教学。若挡板位置标错，几何模拟也会错。可把挡板调至 12 厘米，再把推程从 7 调到 9，看看何时两者会给出相反决定。</p>
+ <div class="tools">${btn('resetcup','回到起点','btn sm')}${btn('compare:9:16','对照 09 与 16','btn sm')}${btn('go:25','25 怎样查模拟可信度 →','textbtn')}</div></div>`;
+}
+function blue(){
+ return `<div class="flag">蓝杯实验 <i></i> 世界模型 · 仿真 · 智能体</div><h1>如果换一种推法，会发生什么？</h1><p class="lead">仿真的好处，是可以回到同一个起点，把“换个动作会怎样”真的试一遍。可信度取决于哪些变化被写进了规则，又漏掉了哪些因素。</p>`+
+ section('blue','只改一个条件，重新推一次','<div id="cupScene">'+cupScene()+'</div>','拖动两条滑杆即可重算')+
+ section('connections','从这个例子串起六组论文','<div class="grid">'+[
+ ['表示与动作','如果只知道“有杯子”，却没看见挡板，就丢了决定路线的变量。保留哪种信息取决于下一步要做什么。',[1,6,8]],
+ ['世界模型与规划','给出一个动作，预测它会留下多大通道。若有十种推法，还要决定先搜哪些，再从中选谁。',[7,9,10]],
+ ['世界动作模型','把观察、动作和未来一起学。若训练时总是没有挡板，测试时生成的未来也可能自信地穿过挡板。',[11,14,15]],
+ ['技能与程序','把推开盒子写成技能。输入是推程，输出是剩余间隙。程序可以规定间隙不足就换方向，执行图可以把失败退回上游。',[16,17,18]],
+ ['仿真与评测','在同一推程下换挡板位置，再在同一挡板下换推程。若要预测真机表现，就需要实测少数位置来校验。',[22,23,25]],
+ ['智能体与学习','智能体可以先尝试、读失败日志、改程序，再把“抓前核对净空”存进技能库。最后还要查，这条规则是否真的触发了控制切换。',[19,26,30]]
+ ].map(([t,v,ns])=>`<div class="chapter"><h3>${t}</h3><div><p>${v}</p>${pills(ns)}</div></div>`).join('')+'</div>')+'<div class="tools">'+btn('read','回到研读','btn solid')+btn('map','查看知识地图')+'</div>';
+}</script></body></html>

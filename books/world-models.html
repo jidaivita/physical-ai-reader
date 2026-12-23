@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f8f4"><title>世界模型研读室 · 从表征到行动</title>
+<style>:root{--paper:#f8f8f4;--white:#fffffd;--ink:#182f36;--muted:#53666a;--grey:#607276;--teal:#006962;--pale:#e1f0e9;--line:#d9e0da;--faint:#ebeee8;--amber:#ae4a1a;--orange:#d87a43;--blue:#315fa5;--fs:17px;--top:68px;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--top) + 66px)}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit}button,a,select{touch-action:manipulation}a{color:var(--teal);text-decoration:none}button,select{cursor:pointer}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3279bf;outline-offset:3px}a:hover,button:hover{color:var(--teal)}button:disabled{opacity:.45;cursor:default}h1,h2,h3,h4,p,figure{margin:0}svg{display:block;max-width:100%}input[type=range],input[type=checkbox]{accent-color:var(--teal)}input[type=range]{cursor:pointer;min-width:0;margin:0;flex:1}summary{cursor:pointer}
+#mast{height:var(--top);position:sticky;top:0;z-index:21;background:#fcfcf9f7;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mastin,.bodygrid{max-width:1510px;margin:auto}.mastin,.brand,#tools,#global,.row,.barrow,.kicker,.pagebuttons,.actions,.control,.chooser{display:flex;align-items:center}.mastin{height:100%;padding:0 clamp(20px,3vw,50px);gap:32px}.brand{color:var(--ink);font-weight:750;font-size:19px;letter-spacing:.025em;gap:10px;white-space:nowrap}.brand svg{width:32px}#global{gap:clamp(19px,2.7vw,42px);height:100%;margin-left:auto}#global a{height:100%;display:flex;align-items:center;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px;white-space:nowrap}#global a.current{color:var(--teal);font-weight:650;border-color:var(--teal)}#tools{gap:15px;font-size:13px;border-left:1px solid var(--line);padding-left:23px;color:var(--muted)}.bare{font-weight:550;min-height:34px;white-space:nowrap}.bare b{font:14px var(--serif);border:1px solid;border-radius:3px;padding:0 2px;margin-right:2px}.plus{font-size:11px;vertical-align:top}.menu,#mask{display:none}
+.bodygrid{display:grid;grid-template-columns:clamp(233px,20vw,285px) minmax(0,1fr)}#side{padding:30px 20px 48px clamp(18px,2.8vw,44px);position:sticky;top:var(--top);height:calc(100dvh - var(--top));border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin}#main{min-width:0;width:100%;max-width:1110px;padding:36px clamp(36px,5vw,81px) 90px;margin:0 auto}
+.between{justify-content:space-between}.row{gap:10px;flex-wrap:wrap}.subtle,.caption,.sub,.mini,small{color:var(--muted)}.caption{font-size:13px;line-height:1.75}.mini,.sub{font-size:13px}.eyebrow,.kicker,.overline{font-size:12px;letter-spacing:.08em;font-weight:650;color:var(--teal)}.overline{letter-spacing:.1em}.mono,.num,.stat{font-family:var(--mono);font-variant-numeric:tabular-nums}.line{height:1px;background:var(--line);margin:24px 0}.track{height:4px;background:#e0e6df;border-radius:4px;margin:10px 0 21px;overflow:hidden}.track i{display:block;height:100%;background:var(--teal);transition:width .3s}.sideclass{font-size:12px;letter-spacing:.08em;color:var(--grey);margin:20px 0 6px;font-weight:600}.booklink{display:flex;align-items:center;gap:11px;padding:9px 11px 9px 8px;border-radius:9px;margin:2px -8px;color:var(--ink);line-height:1.44}.booklink:hover,.navbox:hover{background:#edf1eb}.booklink.active{color:#005b54;background:#dfede6}.booklink .num{font-size:12px;color:#71817f}.booklink.active .num,.done{color:var(--teal)}.booklink strong{display:block;font-size:14px;font-weight:620}.booklink small{display:block;font-size:12px;margin-top:2px}.mark{color:var(--amber);margin-left:auto}.sidefooter{border-top:1px solid var(--line);padding-top:15px;margin-top:20px}.sidefooter a{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:7px 0}.sidefooter p{line-height:1.65;font-size:12px;color:var(--muted);margin-top:14px}
+.kicker{gap:10px;flex-wrap:wrap}.kicker .sep{height:12px;width:1px;background:#bfcac5}.kicker span{font-size:13px}.kicker .meta{color:var(--muted);letter-spacing:.025em;font-weight:450}.bookbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:500}.bookbtn.active{color:#995021}.bookbtn svg{width:17px;height:19px}h1,h2{font-family:var(--serif);line-height:1.38;text-wrap:pretty;font-weight:700}h1{font-size:clamp(34px,3.2vw,48px);letter-spacing:.006em;margin:18px 0 12px}h2{font-size:clamp(25px,2.2vw,34px);margin:8px 0 18px}h3{font-size:19px;line-height:1.5}h4{font-size:16px}.lead{font-size:calc(var(--fs) + 2px);line-height:1.82;color:#344e54;max-width:46em}.byline{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:13px;margin:17px 0 23px;color:var(--muted);align-items:center}.byline strong{color:var(--ink);font-size:14px}.link{color:var(--teal);font-size:14px;border-bottom:1px solid #97b9b0;display:inline-block;width:fit-content}.links{display:flex;gap:10px 20px;flex-wrap:wrap}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;overflow:hidden}.figtop,.figbottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 22px}.figtop{border-bottom:1px solid var(--faint);font-size:14px;font-weight:620}.tag{display:inline-flex;align-items:center;gap:7px;color:var(--teal);font-size:12px;font-weight:550;letter-spacing:.035em}.tag:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.tag.example{color:#995023}.figbottom{background:#f2f6f2;padding:14px 22px;color:#2f5152;font-size:15px;line-height:1.8}.figbottom strong{color:var(--teal)}.figcore{padding:20px 23px 17px}.figcore .caption{margin-top:12px}.figcore svg{margin:0 auto;display:block;font-family:inherit}.action,.primary,.chip,.pills button,.sq,select{border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--white);font-size:14px;padding:8px 14px;line-height:1.5;font-weight:540;min-height:37px;transition:background .17s,color .17s,border-color .17s}button.action:hover,a.action:hover,.sq:hover,.chip:hover{background:#f2f7f1;border-color:#89aea5}.primary,.primary:hover{color:white;background:var(--teal);border-color:var(--teal)}.primary:hover{background:#05544f}.sq{padding:7px 11px}.pills{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.pills button{padding:6px 13px;font-size:14px;min-height:35px;color:var(--muted)}.pills .sel,.sel,.action.sel{color:var(--teal);background:var(--pale);border-color:#7cafa1;font-weight:650}.control{gap:16px;justify-content:space-between;flex-wrap:wrap}.range{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:15px 0 4px}.range input{min-width:100px}.range b{color:var(--ink);font-variant-numeric:tabular-nums}.chapterNav{display:flex;gap:26px;align-items:center;z-index:10;background:var(--paper);position:sticky;top:var(--top);border-bottom:1px solid var(--line);font-size:14px;min-height:54px;margin-top:15px}.chapterNav button{min-height:52px;color:var(--muted);border-bottom:2px solid transparent}.chapterNav button:first-child{margin-left:1px}.chapterNav button.on{color:var(--teal);border-color:var(--teal);font-weight:650}.chapterNav .quick{margin-left:auto;color:var(--teal);font-size:13px}
+.article{font-size:var(--fs);line-height:1.94}.block{padding:39px 0 36px;border-bottom:1px solid var(--line)}.block>p,.copy>p{margin:12px 0 0}.article strong{font-weight:660}.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:24px 0 0}.pair>div{border-top:3px solid #a4b1b5;padding-top:14px}.pair .improve{border-color:var(--teal)}.pair p,.reason p,.essay p{margin-top:6px;color:#34494e;font-size:var(--fs);line-height:1.85}.pair b,.reason h4{font-size:15px;color:var(--teal)}.pair>div:first-child b{color:var(--muted)}.steps{display:flex;margin:5px 0 0;align-items:stretch;position:relative;gap:10px}.steps button{flex:1;line-height:1.35;padding:12px 6px;text-align:center;font-weight:600;background:var(--white);font-size:14px;border:1px solid var(--line);border-radius:9px;position:relative}.steps button small{font:12px var(--mono);display:block;margin-bottom:8px}.steps button:not(:last-child):after{content:"›";position:absolute;top:29%;right:-10px;font-size:18px;font-weight:400;color:#7c8c8b}.steps button.sel{background:var(--teal);color:white;border-color:var(--teal)}.steps button.sel small{color:#c3e4dc}.stepbody{padding:21px 23px;margin:13px 0 0;background:#ecf3ef;border-radius:12px}.stepbody p{margin:7px 0 9px}.stepbody .take{font-size:15px;color:#125f5a;font-weight:550}.formula{margin-top:22px;border-left:3px solid #ca7141;padding:2px 0 3px 20px}.formula p{font-size:calc(var(--fs) - 1px);color:#395055;line-height:1.83;margin-top:7px}.formula strong{font-family:var(--serif);font-size:1.13em}.evi{padding:22px 24px}.barrow{gap:12px;margin:11px 0;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}.barrow .label{width:clamp(126px,26%,200px);overflow-wrap:anywhere}.barrow .num{width:66px;text-align:right;font-size:14px}.bar{height:13px;flex:1;border-radius:3px;background:#edf0ed;overflow:hidden}.bar i{display:block;background:#98b1bc;height:100%;border-radius:3px;transition:width .33s}.barrow.best .bar i{background:var(--teal)}.barrow.best{color:var(--teal);font-weight:650}.evi .caption{border-top:1px solid var(--faint);padding-top:13px;margin-top:18px}.reason{margin:22px 0 0}.reason.warn h4{color:var(--amber)}.research{background:#eef2f9;border:1px solid #dce3ec;border-radius:11px;margin-top:19px;padding:20px 23px}.research h4{color:#325580}.choice{display:flex;flex-direction:column;gap:8px;margin:15px 0}.choice button{display:flex;align-items:center;text-align:left;justify-content:flex-start;font-size:calc(var(--fs) - 1px);padding:13px}.letter{font:12px var(--mono);color:var(--muted);margin:0 9px 0 3px}.choice .right{border-color:#77ab93;color:var(--teal);background:#e6f2eb}.choice .wrong{border-color:#d79d79;color:#85431f;background:#fcf1e8}.feedback{font-size:16px;color:var(--teal)}.feedback.miss{color:#8b451c}
+.readmore{margin-top:24px;font-size:15px}.readmore summary{font-weight:640;font-size:16px;padding:6px 0}.readmore p{line-height:1.85;margin:9px 0 12px}.note{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--white);border-radius:9px;resize:vertical;min-height:84px;color:var(--ink)}.pagebuttons{margin-top:24px;gap:14px;justify-content:space-between;flex-wrap:wrap}.nextbox{padding:22px 0}.nextbox p{font-size:18px;font-family:var(--serif);margin:7px 0 14px}.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:17px;font-size:12px;color:var(--muted)}.compact .long{display:none}.compact .block{padding:24px 0}.compact .chapterNav button[data-scroll=logic],.compact .chapterNav button[data-scroll=research]{display:none}
+dialog{border:none;border-radius:18px;background:var(--paper);color:var(--ink);width:min(600px,94vw);padding:0;max-height:86dvh;box-shadow:0 15px 100px #0a293035}dialog::backdrop{background:#0b232959;backdrop-filter:blur(3px)}.dhead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3;background:var(--paper);padding:19px 24px;border-bottom:1px solid var(--line)}.dhead h2{font-size:23px;margin:0}.dbody{padding:11px 25px 25px}.dbody .entry{padding:18px 0;border-bottom:1px solid var(--line)}.dbody p{margin-top:6px;line-height:1.85}.search{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--white);margin-top:8px}.highlight{font-weight:620;color:var(--teal)}#toast{position:fixed;z-index:30;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;font-size:14px;padding:10px 17px;border-radius:9px;box-shadow:0 4px 18px #19343525;display:none;width:max-content;max-width:92%}
+.pushbox,.twofig{display:grid;grid-template-columns:1.27fr 1fr;align-items:center;gap:clamp(18px,3vw,46px)}.pushbox>*,.twofig>*,.chooser>*,.day>*,.pair>*,.cmp>*{min-width:0}.pushbox svg,.twofig svg{width:100%;max-height:259px}.twofig{margin-top:20px;gap:clamp(18px,2.7vw,40px)}.twofig .label{width:89px}.player{display:flex;gap:13px;align-items:center;margin-top:12px}.play{display:grid;place-items:center;font-size:13px;color:white;background:var(--teal);width:33px;height:33px;border-radius:100%;padding-left:2px}.play:hover{color:white;background:#00534d}.player span{font-size:13px;width:44px;color:var(--muted);text-align:right}.pickrow{margin-top:14px}.latent .row:first-child{padding-bottom:13px}.latent .row:first-child strong{font-size:17px}.vector{display:flex;gap:4px;margin:6px 0 11px;height:25px}.vector i{border-radius:3px;flex:1}.distance{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:14px;border-top:1px solid var(--faint);padding-top:11px;margin-top:16px}.distance strong{font:600 24px/1.1 var(--mono);color:var(--teal)}.latent .caption{margin-top:6px}.condition{font-size:14px;color:var(--muted);margin:16px 0}.shortlist{display:grid;grid-template-columns:repeat(63,1fr);gap:4px;margin:24px 0 16px}.shortlist i{height:34px;border-radius:3px;background:#e8eeea}.shortlist .inside{background:var(--teal)}.account{display:flex;align-items:center;justify-content:space-evenly;text-align:center;gap:12px;padding:32px 0 16px;color:var(--muted);font-size:14px}.account b,.gain b,.jumpstat strong{display:block;color:var(--teal);font:600 clamp(30px,3.3vw,46px)/1.1 var(--mono);letter-spacing:-.045em;margin:10px 0}.account>:nth-child(3) b{color:var(--amber)}.account i{font:24px var(--mono);color:#728383}.policykey{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin:10px 0 17px}.policykey b{color:var(--teal)}.policykey b+b{color:var(--blue)}.jumpstat p,.jumpstat span{font-size:14px;line-height:1.9;color:var(--muted)}.jumpstat strong small,.gain small{font-size:15px;letter-spacing:0;color:inherit}.center{text-align:center}.copy h3{margin-top:6px}.copy p{font-size:var(--fs)}.space{margin-top:14px}.engtitle{font:600 19px/1.5 Georgia,serif;margin-top:13px}.note{display:block;line-height:1.7;margin-top:8px}.noteview{white-space:pre-line;overflow-wrap:anywhere}.dbody .link{margin-top:7px}.jump{margin-top:10px;gap:8px 22px;font-size:14px;font-weight:600}.jump a:hover,.foot button:hover{text-decoration:underline}.foot button{padding:4px 0}
+#matrix{margin:13px 0}table{width:100%;border-collapse:collapse;text-align:center}th{font-weight:600;font-size:14px;color:var(--muted)}th:first-child{text-align:left}td,th{padding:11px 4px;border-bottom:1px solid var(--faint)}.cell{padding:7px;width:100%;max-width:123px;font-weight:600;border:1px solid transparent;border-radius:7px}.cell.yes{color:var(--teal);background:#dceee4}.cell.no{color:#814428;background:#fbefe7}.cell:hover{border-color:currentColor}.gain,.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.gain>div{background:#f0f3f1;padding:16px 20px;border-radius:10px}.gain>div:last-child{background:var(--pale)}.gain span,.gain p{font-size:14px;color:var(--muted)}.gain b{font-size:clamp(23px,2.7vw,37px)}.verdict{margin-top:16px;font-weight:550;color:#275554;font-size:var(--fs);line-height:1.8}.researchlines>div{display:flex;gap:22px;padding:19px 0;border-top:1px solid var(--line)}.researchlines>div>b{font:500 29px var(--mono);color:var(--teal);padding-top:1px}.researchlines p{margin-top:6px}.research p{font-size:var(--fs);line-height:1.88;margin:5px 0 0}.chooser{gap:12px;justify-content:space-between;margin:21px 0}.chooser select{display:block;font-size:15px;flex:1;max-width:48%;padding:11px;background-color:var(--white);text-overflow:ellipsis}.chooser .sq{font-size:21px;line-height:1.2}.presets{margin:21px 0 14px}.insight{padding:22px 24px;border-radius:11px;border-left:4px solid var(--teal);background:#e7f1e9;line-height:1.87;margin:17px 0 21px}.insight p{font-size:var(--fs);margin-top:6px;color:#264548}.cmp{display:grid;grid-template-columns:18% 1fr 1fr;border-bottom:1px solid var(--line);line-height:1.72}.cmp:last-child{border-bottom:0}.cmp>*{padding:15px 18px;overflow-wrap:anywhere}.cmp>*+*{border-left:1px solid var(--faint);font-size:calc(var(--fs) - 1px)}.cmp>b{font-size:14px;color:var(--muted);font-weight:600}.cmp.header{background:#ecf2ee;align-items:center;font-weight:650}.references{margin-top:38px}.references .links,.essay .links{margin-top:13px}.flowsteps{margin-top:22px}.loopback{font-size:14px;color:var(--muted);padding:10px 0 0}.triad a{display:flex;flex-direction:column;align-items:flex-start;padding:19px;color:var(--ink);gap:10px}.triad a:hover{border-color:#80ac9c;box-shadow:0 4px 10px #22453c09}.triad b,.triad span{font-size:14px;color:var(--teal)}.triad b{border-bottom:2px solid #b4d2c7;padding-bottom:4px}.triad span{margin-top:auto}.triad p{color:var(--muted);font-size:calc(var(--fs) - 1px);line-height:1.8}.days{margin-top:20px}.day{display:grid;grid-template-columns:100px 1fr auto;align-items:start;border-top:1px solid var(--line);padding:17px 0;gap:18px}.day small{display:block;margin-top:5px}.day h4{font-size:var(--fs);font-weight:550}.day .jump{margin-top:4px}
+#extensions{margin-top:22px}.extensions{margin:25px 0 0;border-top:1px solid var(--line)}.expand{border-bottom:1px solid var(--line)}.expand summary{display:flex;align-items:center;justify-content:space-between;padding:21px 3px;list-style:none;gap:12px}.expand summary::-webkit-details-marker{display:none}.expand summary:after{content:"＋";font-size:24px;color:var(--teal)}.expand[open] summary:after{content:"−"}.expand summary:hover h3{color:var(--teal)}.expand summary h3{font-size:20px;margin-top:6px}.essay{padding:0 3px 25px}.route{padding:13px 18px;border-radius:10px;background:var(--pale);color:#144d49;font-weight:550;margin:15px 0;line-height:1.82}.dbody,.article,.essay{overflow-wrap:anywhere}
+
+@media(min-width:1650px){.bodygrid,.mastin{max-width:1570px}#main{max-width:1150px}}
+@media(max-width:1100px){.mastin{gap:18px;padding:0 23px}#tools{padding-left:15px;gap:12px}#global{gap:19px}.brand{font-size:17px;gap:7px}#main{padding:30px 33px 70px}.pushbox{gap:23px}.chapterNav{gap:20px}.twofig{grid-template-columns:1fr 1fr}.cmp>*{padding:14px}.triad{gap:8px}.triad a{padding:15px}.figcore{padding:18px}.gain>div{padding:15px}}
+@media(max-width:940px){.bodygrid{display:block}.menu{display:inline-block;color:var(--teal);font-size:21px}#side{display:none;position:fixed;background:var(--paper);width:282px;z-index:20;padding:22px 25px 50px;left:0}.menuOpen #side,.menuOpen #mask{display:block}.menuOpen #mask{position:fixed;inset:var(--top) 0 0;background:#14292e60;z-index:19}.menuOpen{overflow:hidden}#main{max-width:880px;padding:28px 4vw 60px}.mastin{gap:12px;padding:0 18px}#global{gap:15px}#global a{font-size:13px}#tools{padding-left:11px;gap:10px}.brand svg{width:28px}}
+@media(max-width:805px){#global{display:none}#tools{margin-left:auto;border:none;gap:15px}.brand{font-size:18px}.byline{gap:5px 12px}.twofig{gap:16px}.barrow .label{width:29%}.account{gap:7px}.gain{gap:7px}.triad{grid-template-columns:1fr}.triad a{gap:5px}.triad b{border-bottom:0}.gain>div{padding:13px}.gain p{font-size:13px}.chooser select{font-size:14px}.chapterNav{gap:18px}.cmp{grid-template-columns:16% 1fr 1fr}.cmp>*{padding:11px 10px}.day{grid-template-columns:74px 1fr auto;gap:12px}}
+@media(max-width:635px){:root{--top:56px}.mastin{gap:12px;padding:0 15px}.brand{font-size:16px;letter-spacing:0;gap:6px}.brand svg{width:24px}.menu{font-size:19px}#tools{font-size:13px;gap:13px;padding:0}#tools .bare b{display:none}#main{padding:22px 17px 60px}.kicker{gap:7px;letter-spacing:.025em}.kicker span,.kicker .meta,.bookbtn{font-size:12px}.bookbtn{gap:3px}.bookbtn svg{width:15px}h1{font-size:clamp(27px,7.1vw,36px);line-height:1.37;margin:16px 0 10px}h2{font-size:25px;line-height:1.5;margin:7px 0 12px}h3{font-size:18px}.lead{font-size:var(--fs);line-height:1.76}.byline{margin:12px 0 17px;font-size:12px}.byline strong{font-size:13px}.byline a{font-size:12px}.figtop{gap:3px 12px;padding:11px 14px}.figcore{padding:14px}.figbottom{font-size:14px;padding:12px 14px}.tag{font-size:11px}.pushbox,.twofig,.pair{grid-template-columns:1fr;gap:17px}.pushbox svg,.twofig svg{max-height:218px}.twofig .label{width:112px}.twofig{gap:11px;margin-top:12px}.latent{display:grid;grid-template-columns:1fr 1fr;column-gap:15px;row-gap:3px;align-items:center}.latent>.row:first-child,.latent .caption{display:none}.latent div:nth-child(2){order:1}.latent>div:nth-child(3){order:3}.latent>div:nth-child(4){order:2}.latent>div:nth-child(5){order:4}.latent .distance{order:5;grid-column:1/-1;margin:2px 0 0;padding:7px 0 0}.vector{height:16px;gap:2px;margin:2px 0 4px}.vector i{border-radius:2px}.distance strong{font-size:19px}.player{margin-top:8px}.play{width:30px;height:30px}.pickrow{margin-top:10px;gap:8px}.pickrow>.mini{display:none}.pills button,.chip{font-size:13px;padding:6px 10px}.shortlist{grid-template-columns:repeat(21,1fr);gap:4px;margin-top:17px}.shortlist i{height:17px}.account{font-size:12px;gap:4px;padding:20px 0 10px}.account b{font-size:26px}.account i{font-size:17px}.account div{flex:1}.condition{margin:12px 0}.barrow{gap:8px;font-size:13px}.barrow .label{width:34%}.barrow .num{width:58px;font-size:13px}.bar{height:11px}.chapterNav{justify-content:space-between;gap:8px;min-height:47px;font-size:13px;margin-top:8px}.chapterNav button{min-height:47px}.chapterNav .quick{margin-left:0;font-size:12px}.block{padding:28px 0}.pair{margin-top:17px}.pair>div{padding-top:9px}.steps{gap:6px}.steps button{font-size:13px;padding:9px 3px;min-width:0}.steps button:not(:last-child):after{right:-7px;font-size:13px;top:38%}.stepbody,.evi,.research,.insight{padding:15px}.formula{padding-left:13px}.article{line-height:1.83}.links{gap:10px 14px}.jump{gap:8px 13px}.link{font-size:13px}.readmore{margin-top:17px}.choice button{padding:12px 10px}.letter{margin-right:5px}.gain{grid-template-columns:1fr 1fr;gap:8px}.gain>div:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:9px}.gain>div:last-child p{display:none}.gain b{margin:6px 0}.gain span,th,.cell,.row .mini{font-size:12px}.gain small{font-size:12px}.gain>div{padding:12px}.range{gap:8px;font-size:13px}.range input{min-width:75px}.cell{padding:8px 2px}th span{display:none}td,th{padding:9px 3px}td.mono{font-size:14px}.researchlines>div{gap:15px}.day{grid-template-columns:55px 1fr;gap:6px 11px}.day>span{grid-column:2}.day>span:empty{display:none}.expand summary h3{font-size:18px}.chooser{gap:6px}.chooser select{padding:9px 6px;max-width:43%;font-size:13px}.chooser .sq{font-size:17px;padding:7px}.cmp{grid-template-columns:1fr 1fr}.cmp b{grid-column:1/3;border-bottom:1px solid var(--faint);padding:7px 11px;background:#f0f4f0;font-size:13px}.cmp>*+*{padding:10px;font-size:calc(var(--fs) - 2px)}.cmp.header b{display:none}.cmp.header{background:var(--pale)}.insight{border-left-width:3px}.dbody{padding:10px 18px 24px}.dhead{padding:12px 18px}.foot{margin-top:17px}.action,.primary{font-size:14px}.primary{max-width:100%}.engtitle{font-size:17px}.researchlines>div>b{font-size:23px}}
+@media(max-width:374px){#main{padding:19px 12px 48px}.mastin{padding:0 12px;gap:8px}#tools{gap:10px}.brand svg{display:none}.kicker .meta,.kicker .sep:last-of-type{display:none}.pills button{font-size:12px;padding:6px 8px}.chapterNav{font-size:12px;gap:6px}.figcore{padding:11px}.steps button{font-size:12px}.gain>div{padding:9px}.gain span{font-size:11px}.action,.primary{padding:8px 11px}.range{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.shortpath{display:none}.compact .shortpath{display:block;margin-top:18px;padding:13px 17px;background:#e8f1eb;border-radius:10px;color:#214b45}.shortpath p{margin-top:6px;font-size:calc(var(--fs) - 1px);font-weight:550}.fair summary{font-size:14px;font-weight:550;color:var(--teal);margin-top:9px}.fair p{font-size:14px;line-height:1.75}.axes{display:inline-block;border-bottom:1px dotted #93b7a8;letter-spacing:.03em}
+@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:1;stroke-dashoffset:0;animation:tracing 1.2s ease-in-out 1}@keyframes tracing{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media(max-width:520px){.kicker .meta,.kicker i.sep:last-of-type{display:none}.latent .caption{display:block;grid-column:1/-1;order:6;font-size:12px;margin:3px 0 0}.kicker{gap:6px}}
+
+.ministep{font-weight:600;border-bottom:1px dotted #79a99c;min-height:32px}.ministep:hover{border-bottom:1px solid var(--teal);color:var(--teal)}
+
+.reader2{max-width:925px;margin:auto}.reader2 h1{font-size:clamp(32px,3.05vw,45px);max-width:22em;line-height:1.4;letter-spacing:.01em;margin:17px 0 14px;text-wrap:balance}.reader2 .lead{max-width:42em;line-height:1.84;color:#314c51}.reader2 .byline{margin-bottom:19px}.reader2 .byline strong{font-weight:650}.essayNav{display:flex;gap:19px;position:sticky;top:var(--top);z-index:10;align-items:center;background:#f8f8f4f8;backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:59px;line-height:1.3}.modeR{flex:none;padding:3px;background:#e6ece7;border-radius:8px;font-size:13px;line-height:1.65;color:#455f60;display:flex}.modeR button{display:inline-block;padding:4px 11px;border-radius:6px}.modeR button[aria-pressed=true]{background:#006962;color:white;font-weight:620}.anchorR{position:relative;display:flex;align-items:center;gap:clamp(14px,1.55vw,26px);min-width:0;flex:1;height:100%;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 calc(100% - 12px),transparent)}.anchorR::-webkit-scrollbar{display:none}.anchorR button{color:var(--muted);white-space:nowrap;height:100%;border-bottom:2.5px solid transparent;padding-top:2px;font-size:14px;flex:none}.anchorR button:last-child{margin-right:14px}.anchorR button:hover,.anchorR button.on{color:var(--teal);border-color:var(--teal);font-weight:570}.jumpnav{min-height:37px;display:grid;place-items:center;width:29px;flex-shrink:0;color:var(--teal)}.story{font-size:var(--fs);line-height:1.99;overflow-wrap:anywhere;letter-spacing:.005em}.longsec,.endpaper{position:relative;padding:40px 0 38px;border-bottom:1px solid var(--line);scroll-margin-top:5px}.longsec:first-child{padding-top:29px}.longsec>p,.endpaper>p,.after p{max-width:43em;margin:15px 0 0;color:#263d41}.longsec>p strong{color:#075b56;font-weight:650}.longsec h2{font-size:clamp(25px,2.12vw,32px);line-height:1.53;letter-spacing:.012em;margin:7px 0 20px;max-width:27em;text-wrap:balance}.rubric{display:flex;gap:10px;align-items:center;letter-spacing:.075em;font-weight:700;color:var(--teal);font-size:13px}.rubric:before{content:"";width:19px;height:2px;background:#408c80}.longsec h3{font-size:1.14em;margin:29px 0 6px}.longsec h3+p{margin-top:7px}.longsec .inlinecite{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 15px;margin-top:21px;color:#627579;font-size:13px;line-height:1.75}.inlinecite .link{font-size:13px}.formulaR{max-width:46em;border-left:3px solid var(--teal);color:#204c49;font-size:1em;line-height:2;font-weight:550;background:#eaf2ed;margin:22px 0;padding:13px 20px;letter-spacing:.02em}.readingNote{border-left:3px solid #c3784d;max-width:45em;margin-top:24px;padding:4px 0 4px 20px;color:#3f5055;line-height:1.9}.longsec [data-lab],.longsec>#demo{margin:24px 0}.longsec #demo:first-child,.longsec h2+[data-lab],.longsec h2+#demo{margin-top:0}.learnFig,.longsec #demo{letter-spacing:0;font-size:15px;line-height:1.7;max-width:880px}.learnFig .figtop{padding:14px 20px}.learnFig .figcore{padding:20px 22px}.learnFig .figbottom{font-size:15px;line-height:1.8}.learnFig .evi{margin-top:10px}.reader2 .evi{margin:21px 0}.learnFig .caption{font-size:13px}.learnFig .explain{font-size:15px;color:var(--muted);line-height:1.82}.explain b{color:var(--ink)}.longsec .twofig h3{margin-top:8px}.story .panel b{letter-spacing:0}.story .panel strong{font-weight:630}.longsec .pills{margin-bottom:14px}.longsec #demo .pickrow .pills{margin:0}.endpaper h3{margin:13px 0}.endpaper{padding:33px 0}.endpaper .rubric{margin:0 0 12px}.endpaper .after{margin:19px 0 0;font-size:calc(var(--fs) - 1px)}.endpaper .after summary{color:var(--teal);font-weight:600}.topiclist button,.crossRead a{width:100%;display:grid;text-align:left;grid-template-columns:115px 1fr 30px;gap:10px;align-items:baseline;padding:15px 3px;color:var(--ink);border-bottom:1px solid var(--line);line-height:1.63}.topiclist button:hover,.crossRead a:hover{color:var(--teal);background:#eef4ee}.topiclist b,.crossRead b{font-size:calc(var(--fs) - 1px);font-weight:550}.topiclist span,.crossRead span{color:var(--teal);font-size:14px}.topiclist i,.crossRead i{font-size:17px;color:var(--teal);font-style:normal;text-align:right}.topiclist button:last-child,.crossRead a:last-child{border-bottom:0}.nextbox{line-height:1.78}
+.rails{display:flex;flex-direction:column;gap:15px;font-size:15px}.story .longsec>.rails{margin:24px 0}.rail{display:flex;align-items:center;gap:18px}.rail>b{width:80px;flex:none;font-size:14px;color:var(--teal)}.rail>div{min-width:0;flex:1;display:flex;align-items:center;gap:8px}.rail i{color:#6d8e86;font-style:normal}.rail span{background:#edf3ef;border:1px solid #d7e5db;font-size:14px;padding:10px 7px;flex:1;text-align:center;line-height:1.52;border-radius:7px;font-weight:550}.rail:nth-child(2) span{background:#f0f4f8;border-color:#dce6ee}.rail:nth-child(2)>b{color:#395f93}.tableR{width:100%;font-size:15px;line-height:1.72}.tableR table{table-layout:fixed}.tableR td,.tableR th{padding:13px 10px;overflow-wrap:break-word;font-size:inherit;line-height:inherit}.tableR thead th{background:#edf4ef;color:#1a534e;font-weight:620}.tableR tbody th{color:#345456;font-weight:500}.tableR tbody tr:last-child>*{border-bottom:none}.tableR tbody tr:hover{background:#f7f8f4}.tableR td+td{border-left:1px solid var(--faint)}.tableR td{font-variant-numeric:tabular-nums}.tableR+p{margin-top:12px}.longsec [data-lab]>.tableR{border-radius:11px;overflow:hidden;background:var(--white);border:1px solid var(--line)}.longsec [data-lab]>.tableR table{text-align:left}.longsec [data-lab]>.tableR table td,.longsec [data-lab]>.tableR table th{padding:13px 17px}.levels,.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}.levels button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;padding:20px 17px;border-radius:11px;border:1px solid var(--line);background:#f9faf6;line-height:1.6;font-size:14px}.levels strong{font:600 clamp(33px,3.6vw,52px)/1 var(--mono);color:#1f4549}.levels button small{color:inherit;font-size:.56em;margin-left:1px}.levels .levsel{background:var(--pale);border-color:#76ab98}.levels button:hover{border-color:#76ab98}.levels .levsel strong,.levels .levsel{color:var(--teal)}
+.ticktrack{display:flex;gap:4px;margin:20px 0 8px}.ticktrack span{flex:1;line-height:2.4;text-align:center;background:#f0f1ee;color:#607270;border-radius:5px}.ticktrack .execute{background:var(--teal);color:white}.ticktrack .imagine{background:#c3e2d4;color:#1f584e}.measure{margin-top:16px;gap:7px}.measure>div{padding:14px;color:var(--muted);background:#f3f6f3;font-size:13px;border-radius:8px}.measure b,.outsize{display:block;font-size:clamp(19px,1.85vw,27px);font-weight:630;color:#095d58;line-height:1.35;margin-bottom:6px;font-variant-numeric:tabular-nums}.outsize{margin-top:12px}.measure.twins{grid-template-columns:1fr 1fr}.projgrid{display:grid;align-items:center;grid-template-columns:minmax(200px,1fr) 1.12fr;gap:6%;margin-top:18px}#pointCloud svg{width:100%;max-height:250px}#shadows svg{max-height:67px}.ministat{display:flex;align-items:center;gap:13px}.ministat b,.rankresult b{font:650 22px var(--mono);color:var(--teal)}.projgrid .range{margin:14px 0}.projgrid .range b{width:45px}.deltaBars{font-variant-numeric:tabular-nums;font-size:14px}.deltaBars>div{display:grid;gap:11px;grid-template-columns:147px 1fr 61px 48px;align-items:center;padding:6px 0;line-height:1.6}.deltaBars .rtrack{height:12px;background:#e8eee9;border-radius:4px}.rtrack i{display:block;height:100%;border-radius:3px;background:#247b70}.deltaBars>div:first-child i{background:#92aab1}.deltaBars b,.deltaBars em{text-align:right}.deltaBars em{font-style:normal;color:var(--teal)}.rankdots{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0}.rankdots i{display:inline-block;background:#edf1f1;color:#475f65;font:13px/27px var(--mono);text-align:center;border-radius:4px;width:27px}.rankdots .bad{background:#ae4a1a;color:white}.rankdots .good{background:var(--teal);color:white}.rankresult{display:flex;gap:12px 37px;flex-wrap:wrap;margin-top:15px;color:var(--muted);font-size:14px}.rankresult>span{display:flex;align-items:center;gap:8px}.rankresult .badtext{font-size:18px;color:#a74e22}
+
+@media(max-width:1150px){.essayNav{gap:13px}.anchorR{gap:17px}.anchorR button{font-size:13px}.levels button{padding:16px 12px}.rail{gap:12px}.rail>b{width:70px}.projgrid{gap:25px}}
+@media(max-width:720px){.learnFig .figcore{padding:16px}.learnFig .figtop{padding:13px 16px}.levels{gap:8px}.levels button{padding:15px 11px}.levels span{font-size:13px}.levels strong{font-size:30px}.reader2 h1{font-size:30px}.modeR button{padding:4px 8px}.rail{display:block}.rail>b{display:block;margin-bottom:7px}.rail span{font-size:13px}.rail>div{gap:5px}.measure>div{padding:12px}.projgrid{grid-template-columns:1fr;gap:15px}.projgrid #pointCloud svg{max-height:186px}.projgrid #shadows svg{max-height:43px}.projgrid .range{margin:7px 0 15px}.rankresult b{font-size:18px}.tableR{font-size:14px}.longsec [data-lab]>.tableR table td,.longsec [data-lab]>.tableR table th{padding:10px}.tableR td,.tableR th{padding:10px 6px}}
+@media(max-width:550px){.reader2 h1{font-size:clamp(26px,6.8vw,31px)}.reader2 .byline{margin-bottom:14px}.essayNav{height:52px;gap:9px}.modeR{font-size:12px}.modeR button{padding:4px 7px}.anchorR{gap:15px}.anchorR button{font-size:13px}.jumpnav{width:23px}.longsec,.endpaper{padding:29px 0}.longsec:first-child{padding-top:23px}.longsec h2{font-size:23px;margin:7px 0 15px}.longsec h3{font-size:1.08em;margin-top:22px}.rubric{font-size:12px}.story{line-height:1.87}.longsec p{margin-top:13px}.learnFig .figcore{padding:12px}.learnFig .figbottom{font-size:14px;padding:11px 13px}.learnFig .figtop{padding:11px 13px}.longsec [data-lab],.longsec>#demo{margin:18px 0}.inlinecite .link{font-size:12px}.longsec .inlinecite{font-size:12px}.levels{gap:6px}.levels button{padding:12px 8px;gap:9px}.levels span{font-size:12px}.levels strong{font-size:27px}.levels button small{font-size:15px}.topiclist button,.crossRead a{grid-template-columns:1fr 20px;gap:3px 6px;padding:12px 0}.topiclist span,.crossRead span{grid-column:1/-1;font-size:13px}.topiclist b,.crossRead b{font-size:15px}.formulaR{padding:12px 14px;font-size:.94em;line-height:1.85}.readingNote{padding:1px 0 1px 14px}.measure{gap:5px}.measure>div{padding:11px 7px;font-size:12px}.measure b{font-size:16px}.rankresult{gap:8px 17px}.rankresult>span{gap:5px}.rankresult b,.rankresult .badtext{font-size:15px}.deltaBars{font-size:12px}.deltaBars>div{grid-template-columns:96px 1fr 45px 35px;gap:5px}.deltaBars .rtrack{height:10px}.rankdots i{width:22px;font:12px/22px var(--mono)}.rankdots{gap:4px}.tableR{font-size:13px}.tableR td,.tableR th{padding:9px 3px}.longsec [data-lab]>.tableR table td,.longsec [data-lab]>.tableR table th{padding:9px 7px}.ticktrack span{font-size:12px}.ticktrack{gap:3px}.rail>div{gap:3px}.rail span{font-size:12px;padding:8px 4px}.rail i{font-size:12px}.learnFig .explain{font-size:14px}.longsec .pills button{padding:6px 9px}.endpaper .row{gap:7px}.endpaper .rubric{margin-bottom:7px}.longsec .figcore .caption{margin-top:8px}.longsec .panel .figtop b{font-size:14px}}
+@media(max-width:360px){.levels strong{font-size:22px}.measure b{font-size:14px}.measure>div{padding:9px 5px}.levels button{padding:10px 6px}.tableR{font-size:12px}.figcore .pills button{font-size:12px;padding:5px 7px}}
+
+</style></head><body>
+<header id="mast"><div class="mastin"><button class="menu bare" data-do="menu" aria-label="打开目录">☰</button><a class="brand" href="#p1"><svg width="38" height="37" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 12 20 3l17 9-17 9Z" fill="#066964"/><path d="M3 19l17 9 17-9M3 26l17 9 17-9" stroke="#066964" stroke-linejoin="round" stroke-width="3.4" fill="none"/><circle r="3.5" cx="20" cy="12" fill="#f4c883"/></svg><span>世界模型研读室</span></a><nav id="global"></nav><div id="tools"><button data-do="dict" class="bare" aria-label="查术语"><b>文</b> <span>术语</span></button><button data-do="larger" class="bare" aria-label="调整正文字号">字<span class="plus">＋</span></button><button class="bare" data-do="notes" aria-label="打开读书笔记">笔记<small id="noteCount"></small></button></div></div></header>
+<div class="bodygrid"><aside id="side" aria-label="论文目录"></aside><div id="mask" data-do="menu"></div><main id="main"></main></div>
+<dialog id="drawer"></dialog><div id="toast" role="status"></div>
+<script>const papers=[
+ {
+  "id": 1,
+  "name": "LeWM",
+  "nav": "预测下一状态",
+  "nameCN": "从像素学习世界模型",
+  "title": "不画出未来，怎么知道往哪推？",
+  "en": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+  "by": "Lucas Maes、Quentin Le Lidec 等",
+  "date": "2026.03 · 6 月修订",
+  "status": "论文与代码",
+  "min": 35,
+  "axis": "B",
+  "day": 1,
+  "gist": "把桌面压成一串数字。给定一段推法，模型猜这串数字会怎样变。让不同推法在想象中走完，挑一个离目标近的。",
+  "ask": "一张照片里什么值得留下？",
+  "prior": "DINO-WM 先借用视觉模型提取特征，再学习它们怎样变化。PLDM 尝试端到端学习，但要同时平衡多项训练目标。",
+  "move": "LeWM 把端到端训练压到两个目标。一个让预测接近真实未来的编码，另一个防止不同画面挤成同一个点。",
+  "scene": "想象你隔着玻璃看人推积木。描述下一秒，可以重画整张桌面，也可以记录圆盘在哪、T 形块怎么转。后者更省，但到底该记什么？LeWM 让预测任务自己塑造这份记录。它学到的坐标没有预先规定的物理含义。",
+  "steps": [
+   [
+    "看图",
+    "当前照片 → 当前表征",
+    "同一套视觉编码器 E 读入桌面照片，输出一个向量 z。发布的 PushT 模型输出 192 个数。目标照片也交给 E，得到目标向量。",
+    "192 维里没有哪个位置被预先命名为“角度”。"
+   ],
+   [
+    "加动作",
+    "状态与推法 → 未来表征",
+    "把连续动作分块编码。预测器同时看最近的状态与动作块，估计下一个向量。在本文常用的 PushT 配置里，5 个二维动作合成一块。",
+    "换一段动作，预测才有理由发生变化。"
+   ],
+   [
+    "对答案",
+    "未来照片 → 训练目标",
+    "训练时录像里已经有下一帧。再用 E 把它压成向量，比较预测值与这个目标。误差会同时影响表征和动力学两部分。",
+    "部署前不能偷看这张真实未来照片。"
+   ],
+   [
+    "防坍塌",
+    "一批向量 → 分布约束",
+    "若 E 把所有照片都写成零，预测器永远答零，误差也很小。SIGReg 检查向量在许多随机方向上的投影，鼓励它们接近标准正态分布。",
+    "把不同局面分开，依旧不保证距离符合控制难度。"
+   ],
+   [
+    "挑动作",
+    "多段想象 → 选一段执行",
+    "部署时冻结模型。CEM 先抽出许多候选，逐块向前预测，保留目标代价较小的一组，再围绕它们重采样。执行一段后读回新画面。",
+    "此时修改的是候选动作，网络权重保持固定。"
+   ]
+  ],
+  "formula": "z = E(照片)　　ẑ′ = F(z, 动作块)",
+  "math": "上面的小帽子表示“猜的”。训练比较 ẑ′ 和真实下一幅图的编码。规划比较最后猜到的向量和目标图的编码。这两次比较在回答不同的问题。",
+  "plot": "同一个 PushT 任务，加上图像重建会更好吗？",
+  "rows": [
+   [
+    "只预测表征",
+    96
+   ],
+   [
+    "再学习重建图像",
+    86
+   ]
+  ],
+  "cite": "附录 G · 表 7　同文消融，PushT 成功率",
+  "read": "作者报告两行分别为 96.0 ± 2.83 和 86.0 ± 7.54。加上重建目标后，平均成功率低了 10 个百分点。它支持“控制可以不依赖画图”，还不足以推断任何重建目标都会有害。",
+  "check": "再看附录表 5。同一组 50 条轨迹、3 个训练种子，LeWM 为 96.0%，PLDM 为 78.0%。这是目标相隔 25 步、最多执行 50 步的设置。记住这两个数，下一篇会故意换难度。",
+  "limit": "能从 z 读出位置，也可能无法凭两向量的直线距离绕过墙。尤其是同一张照片对应不同速度时，单帧可能缺少预测未来需要的状态。",
+  "try": "把相同动作分别喂给拥有一帧和多帧历史的预测器。只有历史版本能区分运动方向，才有理由继续追究时间信息。",
+  "bridge": "现在已经能预演推法了。若机器人直接模仿示范就能成功，花时间搜索到底值不值？",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/html/2603.19312v3"
+   ],
+   [
+    "作者代码",
+    "https://github.com/lucas-maes/le-wm"
+   ],
+   [
+    "模型与数据",
+    "https://huggingface.co/collections/quentinll/lewm"
+   ]
+  ],
+  "where": "正文 §3.1、§3.2 → 图 4 → 附录 G 表 5、7。代码先看 jepa.py 的编码与预测，再看 eval.py 调用规划器。",
+  "rel": [
+   2,
+   3,
+   8
+  ],
+  "quiz": [
+   "所有画面都被编码为同一个向量，哪项指标仍可能很好？",
+   [
+    "下一状态的预测误差",
+    "区分两种推法的能力",
+    "识别目标方向的能力"
+   ],
+   0,
+   "让预测器只输出那个常量，误差可以接近零，动作也就失去了区分度。这解释了为什么还需要分布约束。"
+  ],
+  "cmp": [
+   "预测器与编码器",
+   "图像、动作块",
+   "预测终点到目标的距离",
+   "潜在状态与可执行动作",
+   "训练稳定不等于排序可靠"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "PFI",
+  "nav": "模仿与规划",
+  "nameCN": "从模仿开始规划",
+  "title": "为什么直接模仿，反而比规划更好？",
+  "en": "Planning from Imitation: Slow Features and On-Policy Data for JEPA World Models",
+  "by": "Zihao Ren 等 · 电子科技大学",
+  "date": "2026.12.14",
+  "status": "预印本与代码",
+  "min": 45,
+  "axis": "A · B",
+  "day": 1,
+  "gist": "起点和目标来自同一条示范时，模仿很强。把起点推偏，或者换一张来自其他轨迹的目标图，规划的价值就更容易看清。",
+  "ask": "机器人是真的会选路，还是恰好认得这条路？",
+  "prior": "LeWM 从一批采样动作开始搜索，依赖预测终点和目标向量的直线距离。常用评测又从同一段示范里取起点与目标。",
+  "move": "作者先把任务条件拆开，再逐步改变三件事。让模仿策略提案，让变化慢的特征指路，让模型见到规划器自己会选出的动作。",
+  "scene": "你每天按同一条路回家，背路线就够。假如从隔壁街出发，会读地图的人才有明显优势。论文先换出发条件，再追问一张地图为什么在远处失灵。",
+  "steps": [
+   [
+    "设对照",
+    "同一批示范 → 两种用法",
+    "训练一个小网络，直接从当前和目标表征输出未来 25 步的动作分布。取均值执行就是直接模仿。让模型用它初始化搜索，就能测出额外搜索的价值。",
+    "给两个方法相同的起点、目标和执行预算。"
+   ],
+   [
+    "换起点",
+    "示范内 → 扰动或换目标",
+    "在原始起点先随机动 3 步或 10 步，或把目标换成另一条轨迹里的画面。每种条件都保留独立结果，避免均值掩盖差异。",
+    "扰动步数与正式控制预算分开记。"
+   ],
+   [
+    "换距离",
+    "训练轨迹 → 慢特征坐标",
+    "比较同一段录像里相隔一个动作块的向量，找出相对稳定、变化较慢的方向。先处理各方向尺度，再给慢变化方向更高权重，减少远距离饱和。",
+    "慢是数据里随时间变化慢，不等于操纵速度慢。"
+   ],
+   [
+    "做搜索",
+    "模仿均值 → 反复筛选",
+    "从模仿给出的动作附近取样，使用冻结的预测器想象未来，再以慢特征距离筛选。原配置每轮 300 条，留 30 条，重复 30 轮。",
+    "先验决定从哪找，距离决定喜欢哪条。"
+   ],
+   [
+    "补数据",
+    "实际执行 → 修正预测",
+    "搜索会主动找出模型过分乐观的区域。记录规划器亲自走过的轨迹，用它们微调预测器并更新模仿先验。编码器保持冻结。",
+    "最后这一行额外用了交互数据，不能把全部增益归给换距离。"
+   ]
+  ],
+  "formula": "先验给起点　＋　慢特征给方向　＋　执行结果纠偏",
+  "math": "SFA 可以看成换一把尺子。在变化特别快的坐标上，相隔不远也会显得很不同。降低这类坐标的权重，能让远处的候选重新拉开差距。",
+  "plot": "跨轨迹目标下，把三项改动逐个加进去",
+  "rows": [
+   [
+    "直接模仿",
+    8
+   ],
+   [
+    "原始距离搜索",
+    12.2
+   ],
+   [
+    "只换慢特征",
+    20.6
+   ],
+   [
+    "再加模仿先验",
+    37.6
+   ],
+   [
+    "再用执行数据",
+    59.4
+   ]
+  ],
+  "cite": "表 1 · PushT 跨轨迹目标　10 组 × 50 个评测回合",
+  "read": "从 12.2% 到 20.6% 检查的是换距离。再到 37.6% 加了模仿先验。最后 59.4% 使用了规划器实际执行得到的新数据。三步性质不同。",
+  "check": "§3.4 暂时让仿真器代替预测器，其他条件不动。在同轨迹目标上，慢特征加先验从 60.6% 到 94.4%。这说明即使有很好的候选和尺子，预测偏差仍会卡住规划。",
+  "limit": "同轨迹目标的偏移为 50 步，执行预算 100 步。跨轨迹目标使用 200 步预算。每列内部比较方法最稳妥，跨列差别同时包含任务与预算变化。尤其不要把第一篇的 96% 和这里的 42.8% 当作同场排名。",
+  "try": "把“动作从哪来”“未来怎么预测”“未来怎么打分”分别固定两项，只改变剩下一项。最后再引入后半程由谁执行这个变量。",
+  "bridge": "如果 300 个候选里的大多数都能分清，最靠前的几条会不会反而最难选？",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/html/2612.22322v1"
+   ],
+   [
+    "作者代码",
+    "https://github.com/rzh-98/planning-from-imitation"
+   ],
+   [
+    "仿真回放代码",
+    "https://github.com/rzh-98/planning-from-imitation/blob/main/pfi/sim_pusht.py"
+   ]
+  ],
+  "where": "图 2 → 表 1 → §3.4 → 图 5 → 附录表 6。按 evaluate.py、prior.py、sfa.py、sim_pusht.py 的顺序阅读。",
+  "rel": [
+   1,
+   3,
+   8
+  ],
+  "quiz": [
+   "哪组对照最适合单独衡量“从模仿出发搜索”这项改动？",
+   [
+    "8.0% 和 59.4%",
+    "20.6% 和 37.6%",
+    "12.2% 和 59.4%"
+   ],
+   1,
+   "两行共享慢特征距离和同一个预测器，只改变搜索的初始化。比较首尾会把其他变化一起算进去。"
+  ],
+  "cmp": [
+   "候选来源、距离、训练数据",
+   "当前与目标表征、示范",
+   "慢特征距离",
+   "一段动作，执行后重规划",
+   "评测起点和数据预算会改变结论"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "D-JEPA",
+  "nav": "给动作排序",
+  "nameCN": "面向决策的潜在世界模型",
+  "title": "预测大体准确，为什么还会选错第一名？",
+  "en": "D-JEPA: A Decision-Aligned Latent World Model",
+  "by": "Shuaijun Liu 等 · 港科大（广州）、波士顿大学、上海交大",
+  "date": "2026.09.21",
+  "status": "代码与权重",
+  "min": 35,
+  "axis": "A · B",
+  "day": 2,
+  "gist": "一个模型能轻松淘汰 59 个糟糕动作，却可能分不清最后 4 个谁更好。D-JEPA 专门学习这些候选之间的相对关系。",
+  "ask": "谁在决定最后那次选择？",
+  "prior": "普通目标距离让每个动作单独和目标比。所有候选都排得大致合理，也可能恰好在最接近执行的地方排错。",
+  "move": "利用同一局面下多条候选的真实执行结果，让模型同时看候选间的差异，在原排序上做有限度的修正。",
+  "scene": "看一场短跑。判断业余选手跑不过专业选手很容易，判断两位冲线时只差半个身位的选手谁赢很难。机器人最终只执行一个动作，所以最后这几名的误差最昂贵。",
+  "steps": [
+   [
+    "锁候选",
+    "同一起点 → 相同备选集合",
+    "先固定每组候选的身份和动作。不同打分器只能在同一组里选，避免“换算法时恰好抽到了更好的动作”。",
+    "候选集合里没有解时，排序再好也无能为力。"
+   ],
+   [
+    "看未来",
+    "每条候选 → 预测与目标之差",
+    "提取多个世界模型对未来的描述，以及它们与目标的偏差、原始代价和组内排名。不同模型可能在不同候选上出错。",
+    "一个排第 2、另一个排第 20 的候选值得关注。"
+   ],
+   [
+    "看关系",
+    "整组候选 → 有界修正",
+    "让一个关系网络同时处理候选集合，学习谁相对更值得执行。修正幅度受限，候选换顺序时，输出也应随相同的候选一起移动。",
+    "把候选名牌互换，结论不能跟着位置走。"
+   ],
+   [
+    "校准",
+    "执行结果 → 排序监督",
+    "在训练样本中用真实执行结果学习何时修正。部分路径还会微调预测器、融合多种表征证据。正式评测只用执行前能获得的输入。",
+    "成功标签只在训练和事后评测中出现。"
+   ],
+   [
+    "选一个",
+    "修正后的顺序 → 执行动作",
+    "可直接按更新后的分数选动作，也可把顺序写回未来表征，让原本只认目标距离的规划接口读出同样的决策。",
+    "能复现排名，仍不等于恢复了真实物理轨迹。"
+   ]
+  ],
+  "formula": "最终分数 = 原始依据 + 有限度的组内修正",
+  "math": "这是理解关系模块的简化写法。它利用整组候选来判断修正方向。正式模型还包含多来源融合、校准和预测器适配，不能把总增益都归到这一项。",
+  "plot": "同一组候选，换谁来选？",
+  "rows": [
+   [
+    "TD-JEPA",
+    76.95
+   ],
+   [
+    "LeWM",
+    83.59
+   ],
+   [
+    "JEPA-WM",
+    85.16
+   ],
+   [
+    "D-JEPA 组合",
+    87.89
+   ]
+  ],
+  "cite": "表 1 与表 8 · PushT 独立确认集　256 个起点",
+  "read": "和 LeWM 一对一比较，19 个原本失败的起点变成功，8 个原本成功的起点变失败。净多 11 个，11 ÷ 256 约为 4.30 个百分点。",
+  "check": "附录表 11 用另外 96 个起点做局部排序诊断。对比的是预测代价和真实结果编码后的代价。相关系数与最终任务成功率是两种量，别把 0.108 读成 10.8% 的成功率。",
+  "limit": "公开 PushT 决策测试执行固定的 25 个控制动作。它回答一段动作选得好不好。后续换人、碰到扰动后再规划，仍需新的闭环证据。",
+  "try": "把同一批动作按“25 步成功”和“交给控制器继续走后成功”分别排序。若赢家变了，检查是时间预算变了，还是后半程控制方式真的起作用。",
+  "bridge": "为什么同一个终点，对不同的机器人可能意味着不同机会？下一篇直接用技能的能力来描述状态。",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/html/2609.24749v1"
+   ],
+   [
+    "作者代码",
+    "https://github.com/NEBULIS-Lab/D-JEPA"
+   ],
+   [
+    "评测说明",
+    "https://github.com/NEBULIS-Lab/D-JEPA/blob/main/docs/PROTOCOLS.md"
+   ],
+   [
+    "模型权重",
+    "https://huggingface.co/Shuaijun/D-JEPA"
+   ]
+  ],
+  "where": "图 2 → §4.1 → 表 1 → 附录表 8、11。代码先看 docs/PROTOCOLS.md，再看 src/djepa/models/relational.py。",
+  "rel": [
+   2,
+   4,
+   5
+  ],
+  "quiz": [
+   "63 个候选总体相关性很高，已经能确定什么？",
+   [
+    "第一名一定正确",
+    "整体排序有信息，前几名还要单独看",
+    "任务一定能完成"
+   ],
+   1,
+   "大部分明显的差距能把整体相关性推高。前四名的局部判断需要单独验证。"
+  ],
+  "cmp": [
+   "候选间的相对关系",
+   "同一起点的一组预测未来",
+   "以执行监督校准的相对顺序",
+   "选中一条动作段",
+   "局部排序不等于长时闭环成功"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "VFS",
+  "nav": "用技能描述状态",
+  "nameCN": "由技能价值构成的状态空间",
+  "title": "如果状态是一张能力清单呢？",
+  "en": "Value Function Spaces: Skill-Centric State Abstractions for Long-Horizon Reasoning",
+  "by": "Dhruv Shah 等 · Google Research 收录",
+  "date": "ICLR 2022",
+  "status": "正式发表",
+  "min": 35,
+  "axis": "B · C",
+  "day": 3,
+  "gist": "用“在这里，已有的每个技能能做得多好”描述一个局面。高层决策就能直接看懂哪些事情有希望做成。",
+  "ask": "表征应该依赖眼前的事物，还是自己的能力？",
+  "prior": "高层策略常收到整张图像或通用压缩向量，再自己摸索哪些细节关系到技能调用。图像相似与行动机会相似之间没有保证。",
+  "move": "把各低层技能对应的价值函数排成向量，作为高层策略的输入。每一维都有行动含义，抽象来自现有的技能库。",
+  "scene": "两扇门长得完全一样。一扇已经解锁，一扇还要钥匙。对“推门”这个技能，它们相差很大。反过来，门的颜色完全不同，若开门和穿过的机会一样，高层规划或许可以把它们看成一类。",
+  "steps": [
+   [
+    "列技能",
+    "已有技能 → 一组问题",
+    "先准备一组低层技能。示意中可以是靠近、抓取、倒水。每个技能有自己的目标、执行规则和终止条件。",
+    "先说清每种能力的目标，数字才有意义。"
+   ],
+   [
+    "估价值",
+    "当前状态 → 各技能的预期回报",
+    "如果技能已经有价值函数，直接评估。也可根据执行回报学习估值。价值可以包含折扣、时间和奖励设计，未必是成功概率。",
+    "给同一局面换一个能力更强的抓取器，估值可能变化。"
+   ],
+   [
+    "拼向量",
+    "多个价值 → 一种新坐标",
+    "对同一个状态逐一求值，再按固定技能顺序拼接。技能关心的要素进入表示，其他信息可能自然被略去。",
+    "同一维在不同场景里应对应同一项技能。"
+   ],
+   [
+    "做选择",
+    "能力向量 → 高层策略",
+    "高层还要考虑最终任务。若最终想把水倒入杯子，当前最容易执行的“靠近”可能只是重复动作，高层需要学习顺序。",
+    "价值向量提供信息。选哪个仍由高层任务决定。"
+   ],
+   [
+    "重新观察",
+    "执行技能 → 更新能力",
+    "一个技能改变局面后，重新评估所有技能的价值。高层便能根据新机会继续选择，直到目标完成。",
+    "技能结束是下一次判断的起点。"
+   ]
+  ],
+  "formula": "φ(s) = [ V₁(s), V₂(s), …, Vₖ(s) ]",
+  "math": "把状态 s 拿给每个技能做一次估值。若两个场景的向量接近，就说明现有技能看待它们的价值相近。换一套技能，原先被合并的两个场景可能要重新区分。",
+  "plot": "把迷宫扩展到 10 个房间",
+  "rows": [
+   [
+    "原始观测",
+    29
+   ],
+   [
+    "自编码器",
+    34
+   ],
+   [
+    "CURL",
+    43
+   ],
+   [
+    "技能价值向量",
+    77
+   ]
+  ],
+  "cite": "表 1 · MultiRoom，10 个房间　高层任务成功率",
+  "read": "在另一个任务 KeyCorridor 的 7 房间设置，VFS 为 68%，CURL 为 54%，原始观测为 32%。把技能价值直接交给高层，在这些长任务上很有帮助。",
+  "check": "同一张表里，KeyCorridor 的 3 房间设置 CURL 为 83%，VFS 为 82%。展示强项时也看这个边界，别把结论扩成“任何环境都更好”。",
+  "limit": "如果技能库里没有一项技能关心易碎程度，玻璃杯与塑料杯可能被映成相似的向量。以后加入“用力堆叠”这项技能时，原来的压缩可能丢掉了关键差异。",
+  "try": "对同一对场景，先用两个技能估值，再加入一个对抓取方向敏感的技能。观察原本难以区分的状态是否分开。这个测试能让“什么是充分表征”变得具体。",
+  "bridge": "如果我已经知道某一位控制器从哪些地方更容易做成，能不能在它快失败时帮它一把？",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/abs/2111.03189"
+   ],
+   [
+    "机构收录",
+    "https://research.google/pubs/value-function-spaces-skill-centric-state-abstractions-for-long-horizon-reasoning/"
+   ],
+   [
+    "会议页面",
+    "https://openreview.net/forum?id=vgqS1vkkCbE"
+   ]
+  ],
+  "where": "先读图 1 与价值向量的定义，再看表 1 和图 2。接着读 §6.1 图 4 与表 3，看技能价值向量怎样成为世界模型的状态。",
+  "rel": [
+   1,
+   5,
+   7
+  ],
+  "quiz": [
+   "两个局面的技能价值向量完全一样，能推断什么？",
+   [
+    "所有未来任务都可以互换",
+    "两幅图像一定相同",
+    "现有技能的估值相同，新技能可能区分它们"
+   ],
+   2,
+   "这是一种依赖技能库的抽象。价值估计还可能不准，因此连当前技能的真实表现也要用执行来核验。"
+  ],
+  "cmp": [
+   "高层看到的状态表示",
+   "一组低层技能的价值函数",
+   "高层策略根据能力与任务决策",
+   "可供高层使用的向量",
+   "技能库缺什么，表征就可能漏什么"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Back on Track",
+  "nav": "在失败前接管",
+  "nameCN": "用世界模型帮原策略脱困",
+  "title": "机器人快走偏了，什么时候该插手？",
+  "en": "Back on Track: Deployment-time Policy Improvement via World Model Planning",
+  "by": "Colton Crosby 等 · 斯坦福大学",
+  "date": "2026.10.14",
+  "status": "团队预印本",
+  "min": 40,
+  "axis": "A · C",
+  "day": 4,
+  "gist": "先学会判断原策略还能不能自己完成。发现它越走越偏时，让世界模型找一小段纠偏动作，再把控制权还回去。",
+  "ask": "帮了一次忙，怎样知道真的有用？",
+  "prior": "已有策略大部分时间能正常做事。每步都重新规划既花时间，也会打断一些原本顺利的动作。只识别“失败”又无法告诉机器人如何回来。",
+  "move": "让同一个与原策略有关的进度信号兼做报警器和规划目标。它提供两条信息，什么时候介入，以及介入时应该把机器人带向哪里。",
+  "scene": "任务是打开中间抽屉。手靠近柜子，看起来离目标越来越近，却正伸向顶层把手。若模型知道原策略从哪里容易成功，就可以先把手带回中间，再让原策略拉开抽屉。",
+  "steps": [
+   [
+    "看回放",
+    "原策略轨迹 → 成败标签",
+    "收集原策略在扰动条件下的成功与失败轨迹，用结果训练一组进度估计器。世界模型还会看到额外的自由操作数据。",
+    "要估计的是这一位原策略的前景。"
+   ],
+   [
+    "判趋势",
+    "多个估计 → 平滑风险",
+    "对估计器取平均，再对最近三个时刻平滑。论文的数值越高越危险。随时间降低干预门槛，让开始时多一点自由。",
+    "单帧的跳动不一定值得接管。"
+   ],
+   [
+    "想纠偏",
+    "原动作附近 → 多条候选",
+    "触发后，从原策略本来想做的动作附近搜索。用已有动作块的协方差生成连贯扰动，避免让相邻动作彼此打架。",
+    "这需要原策略输出动作，训练时还需要额外的执行轨迹。"
+   ],
+   [
+    "沿途打分",
+    "整段预测 → 累计代价",
+    "小型动力学模型预演每条动作，把沿途各时刻的进度代价相加。CEM 寻找让这段累计值更低的方案。",
+    "中途有没有持续改善也算数。"
+   ],
+   [
+    "归还控制",
+    "执行前几步 → 再观察",
+    "执行选中动作段的一部分，再交给监控器。若还未脱困可以再次介入。用相同初始条件比较有无干预。",
+    "记下救回的失败，也要记下干预导致的新失败。"
+   ]
+  ],
+  "formula": "净多成功的次数 = 救回次数 − 误伤次数",
+  "math": "同一个起点各跑一次。原本失败、后来成功算救回，原本成功、后来失败算误伤。两边都成功或都失败对净差贡献为零。这种配对读法同样适用于 D-JEPA。",
+  "plot": "加入起点和物体扰动后，纠偏有多大帮助？",
+  "rows": [
+   [
+    "原策略",
+    72.6
+   ],
+   [
+    "加入纠偏",
+    81.5
+   ]
+  ],
+  "cite": "表 I · 扰动版 LIBERO-Goal　10 项任务，每项 300 对",
+  "read": "3000 对中救回 369 次、误伤 102 次，净多 267 次成功，刚好是 8.9 个百分点。任务 0 提升很大，任务 2 却下降了 1 个百分点。",
+  "check": "原策略在默认套件接近饱和，作者为不同任务设置了不同扰动强度。比较的是相同扰动下有无干预。不要拿 81.5% 去排默认 LIBERO 的名次。",
+  "limit": "知道一位原策略的恢复区域，不能自动推断另一位策略从哪里也能成功。部署时还要付出监控与纠偏成本。可查原文与实验室记录，完整开源实现尚未核实。",
+  "try": "固定同一组纠偏候选，把后续策略换掉。如果另一位控制器会自己绕开错误把手，原来这次干预还值得吗？把“谁接手”和“何时接手”分开。",
+  "bridge": "当可用的不止一个熟练策略，谁更适合完成眼前这段动作？",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/html/2610.19579v1"
+   ],
+   [
+    "斯坦福实验室",
+    "https://smlbansal.github.io/sia-lab/publications.html"
+   ],
+   [
+    "项目演示",
+    "https://policy-improvement-wm.pages.dev/"
+   ]
+  ],
+  "where": "图 1 看控制权流转 → §IV-A 看监控器 → 式 3 看规划目标 → 表 I 核对救回和误伤。",
+  "rel": [
+   3,
+   4,
+   6
+  ],
+  "quiz": [
+   "同一批 300 个起点里，原本失败的救回 9 次，原本成功的误伤 12 次。结果如何？",
+   [
+    "提高 3 个百分点",
+    "下降 1 个百分点",
+    "没有变化"
+   ],
+   1,
+   "净成功数为 9 − 12 = −3，除以 300 就是 −1 个百分点。这正是表 I 的任务 2。"
+  ],
+  "cmp": [
+   "干预时机与纠偏动作",
+   "原策略轨迹、当前状态、目标",
+   "原策略沿途的进度代价",
+   "短暂接管后归还",
+   "干预也可能打断成功动作"
+  ]
+ },
+ {
+  "id": 6,
+  "name": "WMPA",
+  "nav": "选择当前策略",
+  "nameCN": "用世界模型选择策略",
+  "title": "六套策略都想出手，该听谁的？",
+  "en": "World-Model Policy Arbiter for Goal-Conditioned Reinforcement Learning",
+  "by": "Junwei Quan 等 · 多伦多大学、Vector 研究所",
+  "date": "2026.10.07",
+  "status": "论文与代码",
+  "min": 35,
+  "axis": "A · C",
+  "day": 5,
+  "gist": "让六套现成策略在同一个世界模型里各走一段。用统一的价值函数审视想象轨迹，挑一位先上场，过一会儿再选。",
+  "ask": "为什么全场最强的策略，可能不是眼前最好的策略？",
+  "prior": "选一套平均最强的策略跑到底，会浪费其他策略擅长的阶段。直接比较各自的自评分又很危险，它们的奖励尺度甚至训练方式可能完全不同。",
+  "move": "保留各个策略原有的行为，另学一套共享的动力学和评价标准。比较它们各自会把任务带到什么局面。",
+  "scene": "要摆好两块积木。甲擅长快速把第一块移走，乙擅长绕开已放好的那块。只看两位各自独立完成整局的成功率，看不到它们在不同阶段的互补性。",
+  "steps": [
+   [
+    "建策略库",
+    "同一数据 → 六套固定策略",
+    "作者用六种离线目标控制方法训练策略，包括模仿、价值学习和分层策略。规划时冻结它们。",
+    "候选的单位是一套能看状态继续做决定的规则。"
+   ],
+   [
+    "让它们试演",
+    "当前状态 → 多条闭环未来",
+    "在每个想象时刻，策略根据自己刚到的想象状态继续给动作。三个动力学成员分别推演，降低单一模型偶然偏差的影响。",
+    "预先写好整串动作与逐步看状态反应有本质差别。"
+   ],
+   [
+    "用同一把尺",
+    "未来状态 → 共享目标价值",
+    "对于一个时刻，把各模型预测状态的价值取平均。用同一套评估框架看所有策略，有的原策略甚至不需要自己的价值函数。",
+    "先沿模型维度平均。"
+   ],
+   [
+    "沿时间取峰值",
+    "价值轨迹 → 每位一个分数",
+    "再找每条轨迹的最高平均价值。若策略中途已到达目标，最后一步又离开，最高值仍会给它记功。",
+    "适合曾经到达即可的任务。持续保持需要另一种标准。"
+   ],
+   [
+    "短暂承诺",
+    "选定策略 → 执行一段再选",
+    "选得分最高的策略，真实执行约定步数，再读取新状态重新比较。过于频繁地换人会增加计算，也可能破坏连贯性。",
+    "想象长度 k 与实际承诺步数 c 是两个量。"
+   ]
+  ],
+  "formula": "每位策略的分数 = 各时刻平均价值中的最大值",
+  "math": "原文式 11 的顺序很重要。先让不同模型对同一个时刻投出平均分，再选表现最好的时刻。若先让每个模型挑自己的最佳时刻，可能把彼此矛盾的预测拼成虚高分数。",
+  "plot": "18 个 OGBench 数据集，换人本身有用吗？",
+  "rows": [
+   [
+    "随机切换",
+    39
+   ],
+   [
+    "每个数据集选最佳单策略",
+    44
+   ],
+   [
+    "世界模型仲裁",
+    58
+   ]
+  ],
+  "cite": "表 1 及正文 §4 · 状态输入的 OGBench，宏平均成功率",
+  "read": "按相同间隔随机换人只有 39%。知道怎样挑选才重要。在 cube-double-play 上，最佳固定策略为 36%，仲裁为 69%。",
+  "check": "论文还给了增加模型调用的动作空间 MPC 对照，宏平均约 53%。把计算用在搜单步动作还是比较现成策略，是两个不同选择。",
+  "limit": "论文主要实验输入是环境状态，不能直接外推到单帧视觉 JEPA。公开仓库提供规划器与评测代码，完整复现还需统一策略、世界模型和权重条件。",
+  "try": "把时间轴切开。本文问“现在谁上场”，我们的读书问题问“下一棒已经指定，我现在怎么做”。前者允许换人，后者固定人选，两者需要分别比较。",
+  "bridge": "如果先让甲来做、再让乙来做，能不能一次就比较这整段组合？",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/html/2610.10932v1"
+   ],
+   [
+    "作者代码",
+    "https://github.com/junwei0102/World-Model-Policy-Arbiter"
+   ],
+   [
+    "策略规划器",
+    "https://github.com/junwei0102/World-Model-Policy-Arbiter/blob/main/planners/portfolio.py"
+   ]
+  ],
+  "where": "先用图 3 区分开局选择和中途切换，再读 §3 式 8–11 → 表 1 → 附录表 3、9、11。代码看 interfaces/policy_bank.py、planners/portfolio.py、evaluation/paired_eval.py。",
+  "rel": [
+   4,
+   5,
+   7
+  ],
+  "quiz": [
+   "甲中途到过目标，最后离开。论文为什么沿时间取最高价值？",
+   [
+    "保留中途到达的证据",
+    "保证最后一直停在目标",
+    "让每位策略用自己的评分"
+   ],
+   0,
+   "这与“预算内曾达到目标”的任务契合。如果要求持续稳定，单次峰值就不充分了。"
+  ],
+  "cmp": [
+   "当前由哪套策略控制",
+   "环境状态、目标、固定策略库",
+   "共享价值，先平均再取峰值",
+   "当前策略与短期执行权",
+   "输入是状态，允许动态切换"
+  ]
+ },
+ {
+  "id": 7,
+  "name": "CompPlan",
+  "nav": "组合多段策略",
+  "nameCN": "用跨步世界模型规划策略组合",
+  "title": "把一串动作，换成一串策略",
+  "en": "Compositional Planning with Jumpy World Models",
+  "by": "Jesse Farebrother 等 · Mila、麦吉尔大学、Meta FAIR",
+  "date": "ICML 2026",
+  "status": "正式发表",
+  "min": 40,
+  "axis": "B · C",
+  "day": 6,
+  "gist": "预测“按这套策略走一段，大概会出现在哪些地方”。再把这些未来分布接起来，就能按预设的切换概率，比较不同策略序列。",
+  "ask": "世界模型每次一定只能向前走一步吗？",
+  "prior": "一步一步向前推，长链条会积累偏差。只用一种固定跨度又很难同时描述短暂调整和长距离移动。上一章擅长选眼前的策略，还留下了多段组合的问题。",
+  "move": "用可调时间尺度的模型学习执行某策略时未来可能访问的状态分布。再把不同策略与时间尺度组合起来，估计整条序列的回报。",
+  "scene": "你想让机器人先走到门口，再穿门，最后绕过桌子。与其想象每一帧像素，不妨先问“按靠近门口的策略走一段，通常会落在哪里”。门口附近是一片可能的位置，接下来的动作从这片分布继续。",
+  "steps": [
+   [
+    "指定行为",
+    "起点、策略 → 执行规则",
+    "一段由策略决定。它会根据走到的状态持续反馈。规划器在预设的切换概率下搜索首个动作与策略序列。",
+    "这与一次生成固定长度动作块有区别。"
+   ],
+   [
+    "指定尺度",
+    "切换概率 → 时长分布",
+    "用几何分布描述什么时候换到下一项策略。每步都以给定概率切换，概率小就更可能持续很久。序列最后一项策略持续执行。",
+    "一个时间尺度对应很多可能的停止时刻。"
+   ],
+   [
+    "跨步预测",
+    "策略与时间尺度 → 未来状态分布",
+    "几何时间跨度模型学习在某一策略下随机向前看时会访问哪些状态。对不同的折扣设置同时建模，支持近处与远处的预测。",
+    "随机切换的概率与预测分布的折扣参数有关联，二者不能直接画等号。"
+   ],
+   [
+    "连接策略",
+    "上一段未来 → 下一段起点",
+    "对上一个策略可能到达的多个状态取样，再从这些样本评估后续策略。在不同时间尺度上组合，估计整段可能获得的回报。",
+    "直接把平均位置接上去，可能制造一条穿墙路线。"
+   ],
+   [
+    "比较组合",
+    "候选策略序列 → 选择并行动",
+    "比较组合策略的回报，在测试时利用已有行为完成更复杂的目标。跨尺度一致性约束让直接预测和分段预测相互校验。",
+    "长时预测更准，还要看规划器是否真的用到了那段跨度。"
+   ]
+  ],
+  "formula": "每步切换概率 α　→　平均持续步数 1 / α",
+  "math": "这里采用至少持续一步的几何分布。若每步有 20% 的机会切换，平均持续 5 步。真实时长可能是 1 步，也可能超过 10 步。这个直觉解释了多个时间尺度为何需要同时建模。",
+  "plot": "四个方块的任务里，组合能带来什么？",
+  "rows": [
+   [
+    "HIQL",
+    0
+   ],
+   [
+    "SHARSA",
+    9
+   ],
+   [
+    "单独使用 HFBC",
+    34
+   ],
+   [
+    "HFBC 加组合规划",
+    67
+   ]
+  ],
+  "cite": "论文表 2 · OGBench cube-4　成功率，3 个种子",
+  "read": "最有可比性的是同一种基础策略从 34% 到 67%。同表 antmaze-medium 上 HFBC 与组合规划均为 94%，组合在容易的任务上未必占优。",
+  "check": "表 3 与表 9 对读。跨时间尺度一致性使很远的未来分布更准，但平均规划收益相对仅约 5%。作者指出实际搜索用到的时间尺度更短，精度改善没有完全转化成决策改善。",
+  "limit": "文章使用有基础策略和离线数据的目标控制设定。技能库覆盖不到的行为无法靠重排自动出现。论文中的“跨步”描述未来分布，不代表机器人在现实里省略了中间动作。",
+  "try": "固定前半程与目标，只改变策略交接时间。比较“哪个策略接手”和“什么时候接手”各自能解释多少选择变化。",
+  "bridge": "时间已经可以跨过去，空间里却有墙。若把距离也直接算成一条直线，规划器会被带去哪里？",
+  "links": [
+   [
+    "ICML 正式论文",
+    "https://proceedings.mlr.press/v306/farebrother26a.html"
+   ],
+   [
+    "全文与公式",
+    "https://arxiv.org/html/2602.19634"
+   ],
+   [
+    "预印本",
+    "https://arxiv.org/abs/2602.19634"
+   ]
+  ],
+  "where": "先读 §2 式 1 → §3.1 几何切换 → §3.2 跨时间尺度预测 → §3.3 式 6 → 表 2、3、9。第一遍只抓住“未来是一个分布”，推导可以后读。",
+  "rel": [
+   4,
+   6,
+   8
+  ],
+  "quiz": [
+   "每步切换概率从 0.25 降到 0.10，平均持续时间怎样变化？",
+   [
+    "从 4 步变成 10 步",
+    "从 10 步变成 4 步",
+    "每段必定执行 10 步"
+   ],
+   0,
+   "平均时长是切换概率的倒数，单次时长仍然随机。策略执行到的地点也随之变成一个分布。"
+  ],
+  "cmp": [
+   "首个动作和策略序列",
+   "起始状态、策略与跨度",
+   "组合后的期望回报",
+   "多段策略组合",
+   "跨步输出是状态分布"
+  ]
+ },
+ {
+  "id": 8,
+  "name": "NGC",
+  "nav": "沿可行路径量距离",
+  "nameCN": "沿潜空间流形规划",
+  "title": "只隔一堵墙，为什么目标还很远？",
+  "en": "Latent World Models Should Plan with Distances Along the Latent Manifold",
+  "by": "Zunzhi You 等 · 悉尼大学",
+  "date": "2026.10.18",
+  "status": "代码与权重",
+  "min": 30,
+  "axis": "A · B",
+  "day": 7,
+  "gist": "把训练见过的状态连成一张邻居图。评价动作时，看看它的预测终点沿图走到目标还有多远。世界模型本身保持冻结。",
+  "ask": "两幅图很像，就代表一步能到吗？",
+  "prior": "很多视觉规划器用终点向量到目标向量的欧氏距离来打分。表征即使精确编码位置，直线也可能穿过障碍，甚至抄近路穿过从未出现的状态。",
+  "move": "只修改终点代价。用训练样本的局部邻接关系近似状态空间的弯曲形状，比较沿着这张图走的路径长度。",
+  "scene": "隔壁房间的目标离你只有一米，门却在走廊尽头。朝门走的第一步可能让你离目标更远。单看直线距离就会觉得这一步走错了。",
+  "steps": [
+   [
+    "放路标",
+    "训练观测 → 状态节点",
+    "用冻结的编码器提取训练图像向量。作者为每个近邻图选了 5000 个节点，建图时排除相应的评测轨迹。",
+    "这些节点代表见过的局面，不是人工给出的房间地图。"
+   ],
+   [
+    "连近邻",
+    "相互接近 → 局部图",
+    "两点互相进入最近邻名单才连边。作者配置使用 15 个近邻，再连接分离的图分量。边长由表征距离给出。",
+    "相邻只是一种近似，数据稀疏时也可能误接。"
+   ],
+   [
+    "算路程",
+    "沿边行走 → 节点间距离",
+    "预先计算图上节点之间的最短路。弯曲结构上的长距离变成许多局部小距离的累加。",
+    "图里没有自动包含方向、摩擦或控制器限制。"
+   ],
+   [
+    "接入新点",
+    "预测终点与目标 → 邻近锚点",
+    "新点不一定恰好落在节点上。用多个近邻做接口，把进入图、沿图行进、离开图三段距离加起来。非常近时保留局部直线距离。",
+    "离训练数据太远的候选，也会承担较大的接入距离。"
+   ],
+   [
+    "仍用原搜索",
+    "新代价 → 选择动作",
+    "预测器和搜索算法保持原样，每个候选仍由世界模型预演。图给出的是打分依据，最终执行的还是规划器选出的动作。",
+    "把图中间那段改回直线，就能独立检验绕路信息的作用。"
+   ]
+  ],
+  "formula": "总代价 ≈ 接入图的距离 + 图上最短路 + 离开图的距离",
+  "math": "实际会在多个锚点组合里选总代价最小的一组。图近似的是已见状态的几何关系。它没有直接学会某个具体控制器在剩余时间里能否抵达。",
+  "plot": "隔墙的远目标，究竟是哪一段距离起作用？",
+  "rows": [
+   [
+    "原始直线距离",
+    27.3
+   ],
+   [
+    "保留锚点，中间走直线",
+    41.3
+   ],
+   [
+    "完整图上最短路",
+    94.6
+   ]
+  ],
+  "cite": "表 1 · TwoRoom，目标偏移 75 步　成功率",
+  "read": "关键对照是 41.3% 到 94.6%。两种方法都让预测终点靠近训练节点，只有后者对中间路径绕路。作者逐对计算的平均差为 53.2 个百分点，95% 自助法置信区间为 48.0 至 58.3 个百分点。表中均值各自经过舍入。",
+  "check": "换到 PushT，偏移 25 步时原始距离与 NGC 分别为 90.6% 和 91.2%。偏移 100 步时是 12.8% 和 27.9%。更好的尺子能帮忙，远目标仍很难。",
+  "limit": "图只反映数据覆盖过的邻接关系。走廊单向通行、夹爪必须从特定方向靠近，或控制器根本不会绕路时，图上近未必实际可达。",
+  "try": "把几何距离和后续技能的成功机会放在一起。如果图上的近路只对会绕行的控制器有用，就能具体说清几何信息之外还需要什么。",
+  "bridge": "八篇读到这里，可以把表征、候选、距离与接手者放回同一张图，检查哪一个变量真的改变决策。",
+  "links": [
+   [
+    "论文原文",
+    "https://arxiv.org/html/2610.25013v1"
+   ],
+   [
+    "作者代码",
+    "https://github.com/youzunzhi/ngc-latent-manifold"
+   ],
+   [
+    "模型权重",
+    "https://huggingface.co/Zunzhi/ngc-checkpoints"
+   ]
+  ],
+  "where": "图 2 看隔墙现象 → 式 2 看三段代价 → 表 1 看锚点消融 → 表 2 分离预测与代价。代码从 build_graph、NGCCost 和 REPRODUCING.md 进入。",
+  "rel": [
+   1,
+   2,
+   7
+  ],
+  "quiz": [
+   "想知道增益来自图上绕路还是只因靠近训练样本，应该怎么比？",
+   [
+    "换更大的编码器",
+    "去掉所有节点",
+    "保留相同锚点，只替换节点间的距离"
+   ],
+   2,
+   "保留锚点可以让两种方法都受到偏离训练数据的惩罚。中间这段路径的区别才被隔离出来。"
+  ],
+  "cmp": [
+   "规划时的终点距离",
+   "训练向量、预测终点、目标",
+   "局部接入加图上最短路径",
+   "更新候选动作排序",
+   "邻近关系无法保证可执行性"
+  ]
+ }
+];
+
+const lessons=["如果答案也是自己写的，预测正确还意味着什么？\n你熟悉“状态加动作，预测下一状态”。LeWM 把其中最值得怀疑的地方暴露了出来。连“什么叫状态”都由模型决定，它会不会发明一套极其好猜、却毫无用处的描述？\n::预测的对象|同一个推法，试着用三种语言描述\n想象你隔着玻璃教朋友推一块 T 形积木。你们可以传下一张照片，也可以只报积木中心和角度。第三种选择更大胆，你们约定发一串数字，只要求朋友能根据这串数字和你即将做的动作，猜出下一串数字。没有谁提前规定第 17 个数必须表示角度。\n@demo\n先看“擦肩而过”。推杆确实移动了，积木仍在原地。假如一套编码只记录推杆位置，模型可能把下一步预测得很准，仍然不知道任务有没有进展。反过来，只记积木位置也不够。下一次同样向右推，推杆在积木左侧和右侧，后果完全不同。\n**一个有用的状态必须保留足以区分未来后果的过去信息。** 到这里，“足以”还缺两个限定词。对哪些动作？对多远的未来？这两个问题会一直跟到后面的技能组合。\n~图 1、图 4 · 先分清模型预测的东西与人的目标\n::训练回路|同一张未来照片，在训练和使用时扮演不同角色\n训练材料是一段段已经录好的画面和动作。没有哪一步必须附上得分，也没有人为每张图片标出位置。把一小段录像停在中间，先让模型猜，再把录像往后放一格。\n@teach\n沿上面那条路看。视觉编码器 E 把当前图像压成向量 z，在文中的 PushT 示例里，整幅画面只剩 192 个数。动作会在预测器的多层中调节它处理特征的方式。预测器还可以读最近几帧的表示，因果遮罩让它看不到未来的输入。正文把这些历史简写成 z。\n沿下面那条路看。下一张真实照片用**同一个 E** 编成目标。上面猜出来的向量记作 ẑ′，帽子表示预测。把两边对应数字的差各自平方，再加在一起，就得到预测损失。\n=训练时，比较 ẑ′ 与 E（真实的下一帧）。<br>规划时，比较 ẑᴴ 与 E（希望最终到达的画面）。\n训练时，预测器和编码器都随误差一起变。部署时，真实未来还没发生，只能让预测器接着刚猜出的向量往前滚动。模型参数不再改变，可以改变的是推法。一条短期预测很准的模型，在自己的小错误上连续推演后，可能越走越偏。\n!先学视觉，再学变化，会省掉什么麻烦？\nDINO-WM 借用事先学好的特征，预测目标相对稳定。LeWM 让表示也跟着动力学任务调整，省去了依赖外部视觉预训练的前提，同时失去了这个固定参照。PLDM 也走端到端路线，使用多项损失稳住训练。LeWM 最关键的贡献正是把这件事简化。\n~§3.1 式 1 与 §3.2 式 4–5\n::坍塌|一个完美的作弊解，和一个更隐蔽的作弊解\n令 E 无论看见什么都输出 [0, 0]，预测器也永远回答 [0, 0]。录像里无论积木飞出去还是纹丝不动，两个向量的差都为零。继续奖励“预测准确”没有理由让它离开这里。\n那就要求每一维都有变化。现在让第二维永远等于第一维，例如 [−2, −2]、[0, 0]、[2, 2]。单独看横轴、纵轴，都有起伏。沿斜线的垂直方向看，所有点又挤在了零上。模型拿两列数字只说了一件事。\n@projection\nLeWM 采用 SIGReg。想象把一大团高维向量照到一根轴上，观察所有投影值的分布。然后转动这根轴，反复检查。目标是让不同方向上都接近均值为零、方差为一的正态分布。正态分布像中间高、两侧低的钟形。只对齐均值和宽度，仍可能让一堆点堆成两个尖峰，所以作者还要检查分布形状。\n=总损失 ＝ 预测误差 ＋ λ × 多个方向的平均分布偏差\n论文默认采 1,024 个随机方向，λ 取 0.1。用有限批样本和有限方向，是在近似检验。上图让你看投影被压扁的现象，只显示宽度。原文用 Epps–Pulley 统计量度量整条分布与目标形状的差异。\n这项约束包含一个漂亮的分工。预测项让表示保留能顺着动作往前推的信息，分布项让模型难以把不同场景写成同一句话。但假如训练视频里的背景颜色一直跟着时间稳定变化，它也可能是容易预测的变量。**避免坍塌之后，哪些变量对行动真正有用，依旧是开放问题。**\n~§3.1 式 2–3、附录 A 和 G · 随机投影与消融\n::行动|模型没有输出动作，动作究竟从哪来？\n用 PushT 的一个常用设置想象这段过程。一次动作包含两个数，把连续 5 次操作打成一块。想预演 25 步，可以让预测器接着自己的答案走 5 块。每条候选都从相同的观测出发，区别在于准备怎样推。\n规划器先抽一批动作串，让每一条都在模型里走到终点。只保留终点向量与目标向量较近的部分，按这些优胜者各时刻动作的均值和波动范围再抽下一批。反复缩小搜索范围，这就是交叉熵方法 CEM。\n机器人只照着最后的答案执行一段，再看真实照片并重新规划。这个纠正想象偏差的循环叫 MPC。两者可以分开换。CEM 解决“本轮怎样找”，MPC 解决“多久看一次现实”。\n>再试一下上方的“推过了头”。两条推法中途都能触及目标，若只给终点打分，它们就会得到不同结果。第六篇会把评价沿时间取峰值。即便预测器完全一样，任务规定何时算成功，也可能改变最好的动作。\n~§3.2、图 4 与附录 D · 块长是配置，原理不依赖固定步数\n::什么算理解|从编码里能读出角度，和机器人会把积木转正，相隔多远？\n作者冻结编码器，另训一个小模型从向量里猜积木角度，这个小模型叫探针。表 1 里，LeWM 的线性探针相关系数是 0.902，换成能拟合非线性关系的小网络后是 0.990。它们读取的是同一份编码。改变解读工具，能取出的信息就不同。\n这里至少有三层要求。第一，真实画面的编码里有角度信息。第二，做一次动作后，预测器仍能把角度变化传到未来。第三，比较两个向量时，角度上的差别恰好足以影响动作的排序。探针只直接检验第一层。\n@evidence\n把一个解码器接在冻结的表示上，看看它能还原什么，是在观察已学到的内容。让画图的误差反过来更新表征，训练时就必须为更多像素细节付出代价。上图比较的是后一个选择。表 7 的两行分别是 96.0 ± 2.83 和 86.0 ± 7.54，均值相差 10 个百分点。训练本身仍有波动，不能推导出任何重建辅助都应当去掉。\n另一个反例藏在图 6。更简单的 TwoRoom 上，DINO-WM 和 PLDM 都优于 LeWM。作者提出，低维任务本身可能和高维高斯分布的要求不匹配。这是一个解释假设。换个角度，也可以固定编码器，单独检查两间房之间的距离有没有量对。第八篇就做了这样的分离。\n~正文表 1、图 6–7、附录表 5 与 7\n", "花大力气搜索，为什么还输给照着做？\n同一套 PushT 评测里，模仿直接出手能赢 70.2%，让世界模型反复搜索只有 42.8%。先别急着改模型。作者把这场比较拆成了三件可以分别查验的事。\n::出发条件|先替模仿策略想想，它凭什么这么强？\n假设你练了很多次从宿舍到实验室。考官先指定路线上一个路口，再给你看沿路往前走五分钟的照片。你未必理解全城地图，只要认出这两处在练过的路线上的关系，就能做对。换到同一片城区另一条街起步，能力的差别才暴露出来。\n模仿策略学的就是这种对应。作者从一段旧轨迹中挑一个时刻，把后来出现的照片拿来当目标，监督小网络预测接下来的动作。一次示范可以切成许多“从这里去那里”的训练样本。所谓事后目标，就是把已经发生的未来倒过来当作原本想要的结果。\n@demo\n换到跨轨迹一列，当前画面和目标画面可能各自都很熟悉，**从这一个走到那一个的组合**却不熟悉。这里区分了“见过两张图”和“见过两张图之间的路”。扰动起点和更换目标是两种独立改法，靠近目标也不等于靠近一条示范。\n如果你从上一篇带着 96% 过来，先对齐尺子。LeWM 附录的目标距起点 25 步，最多执行 50 步。这里的同轨迹列把目标放到 50 步后，最多执行 100 步。PFI 自己也给出 25 步目标的补充结果，原始距离、慢特征、模仿都在 81% 到 83% 附近。即使把目标跨度改回去，不同文章的取样、实现和评测集也不会自动相同。\n~图 2、§3.1–3.2、表 1 与 §5.1 的 PushT 段落\n::距离失灵|读得出坐标，为什么量不准路程？\n论文在 TwoRoom 做了一个漂亮的交叉检查。用简单的线性映射从表示里读位置，拟合优度 R² 达到 0.992。可把表示之间的直线距离拿来代表真实路程，间隔约 10 像素时已经达到最大值的 50%，约 30 像素就接近 90%。\n想象你在离门很远的房间里，每次只够向前试几步。所有候选的终点都还很远。一个终点向门靠近了，另一个往反方向走了，模型预测的位置可能都对，但尺子在远处已经快用完刻度，两条路得到近乎一样的分数。搜索程序只负责放大分数差异，此时它放大的就可能是噪声。\n!为什么会饱和？\n拿一个方向上的特征举例。它在长录像里有时正、有时负。相隔很近的两帧，这个数还相似。间隔一旦大到两次取值几乎互不相关，继续把两帧拉远，平均平方差就几乎不再增大。变化很快的坐标很早就进入这个阶段。大量这样的坐标一起计算，缓慢变化的那一点有用差别容易被淹没。\n作者从两万帧里估计每个方向的两种变化。把整份数据的变化幅度先拉到同一尺度，再问隔一个动作块变了多少，得到相对变化量 λ。λ 越小，方向越慢。估计时还会寻找原有维度的线性组合，绝非逐列挑几个数删掉。\n=某方向对总代价的贡献 ＝ 该方向的目标差平方 ÷ λ<sup>β</sup>\n@slow\n这个计算解释了为什么换一把尺子就能改变动作。β 等于零对应尺度统一后的距离，不能偷换成论文里原始的 L₂ 基线。作者在 TwoRoom 的分析上选定 β 为 2，再用于其余任务。慢变量不一定重要，若背景缓慢变化而抓取依赖瞬间接触，代价的偏好就需要重新检查。\n~图 3、§3.3、§4.2 式 2–3\n::最优者偏差|搜索越认真，为什么越容易挑到模型最有把握的错？\n来做一个只需要三个数的思想实验。三条推法的真实代价都是 1，模型分别报 1.2、1.0、0.8。平均预测没有偏差。可只执行最低的那个，预测就永远比真实情况乐观了 0.2。候选越多，遇到一个异常乐观估计的机会也可能越多。\n论文图 4 专门追踪搜索最终选出的 1,350 个计划。预测代价的中位数是 0.29，真实执行所得代价的中位数为 1.01。两者相差约 3.5 倍。这里比较的是两个中位数，不能理解成每条动作都错了同一个比例。\n作者随后做了一次很贵但解释力很强的替换。保留提出动作的方式和目标尺子，让仿真器从真实起点分别执行每条候选，再把真实终点画面交回原编码器。这样，未来来自仿真，打分仍由原来的特征距离完成。同轨迹条件下，从模仿出发的慢特征搜索由 60.6% 提高到 94.4%。\n>这个对照把“预测器还在拖后腿”从猜想变成了有依据的判断。它没有解锁所有任务的上限，也不能在普通部署时偷偷调用真实未来。\n~§3.4、图 4 · 先看被选中的样本，再看替换预测器\n::拆开增益|把同一个模仿答案用两次\n小网络读当前图和目标图的编码，报出未来 25 步动作的均值和标准差。直接模仿会照着均值做。规划器只取这个均值，作为第一轮搜索的中心，初始方差仍沿用默认值。之后每轮试 300 条、留 30 条，反复 30 轮。模仿只回答“从哪里开始找”，没有否决权。\n实际执行这些被选中的计划，正好能收集模型最容易犯错的地方。作者冻结视觉编码器，从原始预测器出发微调，每批混合 75% 旧轨迹片段和 25% 本轮相关的执行数据，尽量保留原有能力。PushT 前三轮保持先验不变，从第四轮起还会重新训练先验。\n@rounds\n先看跨轨迹一列，从 20.6% 到 37.6%，两行之间只加了模仿初始化。这是问“给搜索一个好起点有用吗”最干净的对照之一。接着从 37.6% 到 46.2%，先验还没换，规划器采回来的执行数据已经起作用。第四轮以后多个部分可能同时变化，别把最后所有提高都记在同一个零件名下。\n更妙的是表尾。九轮后的新先验拿来直接执行，跨轨迹仅 6.6%，初始先验本来还有 8.0%。把它交给整套规划系统，却是 59.4%。**提供一个值得继续改进的起点，和直接给出最终答案，对策略的要求不同。**\n九轮共用了约 91 万个环境步。第四轮到第九轮跨轨迹从 58.0% 到 59.4%，作者未发现这一阶段相对第四轮的显著提高。换到 Cube 的同轨迹、跨轨迹与远目标，直接模仿依然更强。看到最终成绩时，顺手追问最后几轮值多少钱、结论在哪个任务会倒过来。\n~图 5、§4.1、§4.3、§5.1–5.2 与表 2\n", "全部名次几乎都对，偏偏第一名错了\n给你一张排序表。第二名其实最能完成任务，第一名会失败，后面的人全都排对。现在可以给名单加上更多明显更差的动作。你觉得模型的评价分数该变好吗？\n::一个反例|把最后一名加到第 63 名，机器人仍然选错\n@swaprank\n你刚才做的是给同一处错误稀释权重。只有前两名交换了顺序，名次差的平方和一直是 1² ＋ 1² ＝ 2。没有并列时，斯皮尔曼秩相关用所有名次的尺度来归一化这个错误，分母随名单变长迅速放大。\n=只交换前两名时，秩相关 ρ ＝ 1 − 12 ÷ [N × (N² − 1)]\n这个反例让我们警惕一个常见推断。“整体相关很高”只说明名次表大部分地方对得上。如果机器人真正执行的只有一条动作，靠后的名次排得多漂亮都挽救不了这次选择。\n~附录的排序反例与式 12 · 上图是按公式计算的构造例\n::回到真实数据|在 96 个真实评测起点上，作者究竟比较了哪两份名次？\n在每个起点，先让世界模型想象每条动作的结果。把想象终点到目标的距离排一次序。然后把相同动作在仿真环境里实际执行，把拍到的真实终点也交给同一个编码器，用同一种距离再排一次。这样尽可能隔开“未来猜错”和“评分标准不合适”。\n@demo\n先按各自的预测代价取前几名，再在保留下来的小集合里比较顺序。每个起点各算一次相关，最后平均 96 个数。把所有起点混起来算会混入题目难度差异。一个模型可能很懂哪道题难，却看不出同一道题里哪个答案更好。\n只剩四条时，差距通常更小，名次更容易被噪声翻转，相关系数本身也更不稳定。这里的 0.108 描述的是两种表征代价的排序一致性。要声称机器人选得更好，下一步必须直接查执行成功率。\n!如果有精确的未来照片，问题就结束了吗？\n还差一层。就算两份距离排序完全一致，目标照片里也可能刚好有一只机械臂挡住了关键区域。模仿遮挡可以很像目标画面，物体却没放对。为此作者还把成功和失败的候选配成对，直接看失败项有没有被排在成功项前面。这个检验才把任务判据引入排序。\n~图 2、附录 A.5、C.1 与表 11\n::关系网络|单独给甲打分，漏掉了乙提供的证据\n想象甲在两个模型里都排第 3，乙在一个模型里排第 1、另一个排第 30。你会想知道，这是不是某个模型被一个很奇怪的动作骗了？附近是否还有几条动作得到相近的评价？逐条独立打分时，这些线索很难同时进来。\nD-JEPA 先保留候选的身份。每个动作有两种记录。一种是模型预测的终点向量减目标向量，经归一化后还保留偏差的方向。另一种是它在这个模型眼里的相对名次，第一名写成 0，最后一名写成 1。不同世界模型的原始距离可能差几个数量级，名次给了它们一把可以互相对照的尺子。\n在双模型这条路径里，先把 LeWM 与 TD-JEPA 的归一化名次加权平均，得到一个初始代价。然后把整组候选一起送进两层能互相查看信息的网络，每条动作得到一项有范围限制的修正。交换候选输入的位置，输出也随相应动作移动。由此避免把“数组第一格”误学成可靠特征。\n@bound\n为什么保留这道限制？世界模型已经很会排除明显糟糕的动作，少量执行标签应该优先解决相近选择的分歧。代价是，如果所有模型把唯一的可行动作都排到很后面，受限修正救不回来。对这种失败，先回去检查候选和预测依据会更有效。\n~§4.1 式 1、命题 2 · 修正上限对应这一条关系分支\n::监督与组合|如果十条动作都能成功，为什么只教它第一条？\n训练时已经有候选实际执行的成败标签。把每条候选的代价变成被选中的概率，越便宜越容易被选。假定有两条成功动作，一条分到 40%，另一条分到 45%，那就有 85% 的选择概率落在成功集合中。论文第一项损失奖励的就是这个总和。逼模型把概率全部压在其中随意指定的一条上，反而会把另一条正确答案当成敌人。\n但总量还不够。第一名即使只有 15% 的概率也可能是失败项，只要许多成功项各自更低。因此还要在目前有机会赢的候选之间，要求成功项代价比失败项低。最后再惩罚不必要的大修正。这三部分分别回答“支持多少好答案”“最靠前的是谁”和“改动是否过头”。\n另一条路径只微调预测器末尾和输出投影，尽量保留原预测关系。最终组合用单独的校准数据决定何时采纳另一条路径的提案。校准好比在正式考试之前练习确定拒绝门槛，考试的 256 个起点不能再拿回来定规则。\n!还有一层容易被标题掩盖的技术\n有的规划程序只接受未来向量，内部固定按到目标的距离选。论文展示了怎样把已学到的顺序写进几何关系，使这种旧接口也能选回同一个动作。试想给目标周围画一圈圈不同的半径，按排名把动作依次放上去。可以精确恢复顺序，至于那些点是否忠实还原真实运动，仍要单独验证。这个圆圈例子只解释接口原理。\n~§4 式 2、图 3–5、附录 A.2–A.3 与 D\n::多赢的 11 局|从 214 到 225，哪一部分最值得学？\n@modules\n把关系分支单独拿出来，已经成功 223 次。组合多得到 2 次成功，单独微调预测器却只有 204 次，低于原始 LeWM 的 214 次。一个单独使用时不占优的组件，仍可能在少数局面补足另一个组件。仅凭净增两局，不能确定这个复杂组合在新样本上稳定更好。\n再逐对比较完整系统和 LeWM。原先失败后来成功有 19 局，原先成功后来失败有 8 局，净多 11 局。除以全部 256 局，得到 4.30 个百分点，作者的配对 95% 区间为 0.39 至 8.20。分母仍包含双方都赢和都输的局面。前面检查排序的 96 个起点另有用途。\n这篇留下一个特别适合做研究的接口。把每条候选的标签从“25 步执行完成后有没有成功”改成两列，“再给甲一段时间能否完成”和“再给乙同样长的时间能否完成”。整组候选可以保持不变，关键改变发生在**什么才算正确答案**。同时还要加入统一接手者、统一额外时长的对照，才能排除单纯多给时间带来的提升。\n~表 1、附录表 8–9 · 最后一段为延伸问题\n", "两个世界什么时候可以看成同一个状态？\n如果只准给机器人留下十个数字，你愿意告诉它杯子的位置、角度、颜色，还是告诉它从这里能完成哪十件事？VFS 给出了后一种状态定义。读到第六节，还可以用这种定义直接构建世界模型。\n::能力坐标|先让机器人自己定义“相似”\n@demo\n人描述杯子，往往先说颜色和形状。机械臂也许更关心“从左侧能勾到吗”“从右侧会碰到墙吗”。假设它的技能库里恰好有这两种勾法，改变杯柄朝向会同时改变两个估值。桌布换个颜色，理想情况下两项估值都不动。\n这句话里最重要的限定是“恰好有”。如果机械臂只有从上方吸起杯子这一项本领，转动杯柄可能不再有区别。只要换掉机器人或给它一件新工具，**哪些局面可以合并**就可能改变。抽象状态因此与一个行动者能做什么有关。\n=Z(s) ＝ [ 从 s 执行技能 1 的价值，…，从 s 执行技能 k 的价值 ]\n每一项 V 都在回答指定技能自己的问题。只在成功时记一分、没有折扣等简单设定下，它才等于成功概率。若拖得越久奖励折得越多，同样能做成，动作更慢的局面也可以得分更低。估值还可能因训练数据覆盖不足而出错。\n~§4、图 1 · 原文用抽屉与桌面，杯子是延伸示例\n::一张表两种用法|手边的事很好做，为什么还要绕路去拿钥匙？\n想象你站在一扇上锁的门前，目标在门后。现在“走到门口”轻而易举，“拿到钥匙”需要绕远。若直接选择清单里数值最大的技能，你可能反复走到门口。它每次都成功，任务却毫无进展。\n低层 V 在估计“这项技能能做多好”。高层还需要另一个量 Q，回答“从这张能力清单出发，先做这项技能，再继续想办法，整个任务有多大回报”。钥匙的长期价值来自它会改变下一个状态里开门的可能性。\n@keydoor\n论文第 5 节用的是第一条路线。保留已经会走、拿、放和开门的底层技能，把各自的价值拼成输入，再用 Double DQN 学高层的选择。训练时记一条高层经验，用的是调用前的清单、选了哪项技能、由此获得的任务奖励和调用后的清单。底层权重不跟着改。\n第 6 节把同一张清单拿来做另一件事。让模型直接预测调用后清单会变成什么样。这条路线更接近我们关心的世界模型。它允许在真的拿钥匙之前，比较“先拿”和“先走到门口”两条分支。\n~§5.1、§6.1 与图 4 · 钥匙例子用来区分局部和长期价值\n::能力的动力学|把 LeWM 的等式往上提一层\n@vfcompare\n第四个格子最容易被忽略。VFS 的一次高层转移可能包含十几次低层动作。机械臂可以根据中间发生的接触自己调整。预测器学的是调用结束时的结果，未必需要知道每个关节中途怎样动。\n训练一条这样的记录，可以先在起始画面算一次所有技能的价值，再真的运行一个技能，直到完成或达到时限。用最后的画面重算整张清单。让模型从前一张清单和调用的技能，预测后一张清单。**这次只执行一项，监督目标却有很多维**，因为它改变的可能是别的技能以后能不能做。\n部署时，把目标局面也变成一张清单。随机生成许多技能序列，在模型中逐项推演，按预测的终点清单与目标清单之间的差打分。执行最好序列的第一项，重新观察，再重新排。这与第一篇里执行一小段后再规划的思想完全相通。\n!90 个技能从哪来？\n论文里的机械臂任务有 10 种物品。给定物品甲，有 9 种不同物品乙可以作为“放到它旁边”的参照。甲和乙的角色不同，因此是 10 × 9 ＝ 90 项调用。技能由多任务策略实现。它们平均约走 14 个低层步，单次平均成功率约 94%。这已经是一套成熟的底层能力，不能漏算构建它的代价。\n~§6.1 式 1、§6.2 · 重点看高层一步对应低层多久\n::两种证据|先看换环境，再看真的能否预测\n@vfsresults\n切到“跨环境”。高层只在 KeyCorridor 练过，拿到布局不同的 MultiRoom 时保持冻结。作者忽略目标环境里的无效动作。VFS 在十房间上从目标环境内训练的 77% 变成迁移后的 67%。这支持复用已有技能语义，也明确依赖两种环境共享相应的技能。它没有测试凭空增加一项从未见过的本领。\n再看“模拟机械臂”。十物品设置中，能力清单和仿真器完整状态只差 5 个百分点。论文每种设置只测了 20 次，换算后是 16 次和 17 次成功。只差一次就能得到这道差距。可以把它读成这组任务里非常有希望的结果，别把它读成两种状态等价的证明。\n~§5 表 1–2、§6 表 3 · 两种任务与三种测试口径\n::反例|两张能力清单一样，能保证下一张也一样吗？\n构造两个箱子。位置相同，重量相同，机械臂现在都能提起、平移和放下。但一个箱子里的玻璃瓶固定好了，另一个没有。现有技能只按箱子是否到位计分，因而三项估值可以完全相同。\n假设都执行“移到台边”。一个箱子里的瓶子稳稳站着，另一个倒下了。新增一项“从上面夹住瓶口”的技能后，两张清单立刻能看出区别。但如果没有存下之前的固定状态，单靠旧清单和相同的平移动作，就无法在事前分别预测这两个结果。\n这揭示了一个比压缩率更关键的条件。若把两个局面合并，至少需要检查同一项允许的技能执行后，任务奖励和后续抽象状态的分布是否仍相同。只看当前已有技能的几个期望值，很难保证这一点。\n>沿着这个反例，可以把“技能帮我们定义状态”反过来用。“哪位接手者最能区分两个看似相同的局面？”它能指出世界模型可能漏掉了什么。随后还要确认分歧来自真实执行，排除价值估计器自己不准的情况。\n~以上为教学反例与研究推论 · 可对读原文 §7 的局限\n", "机器人把手伸向了错误的抽屉。现在就拦它吗？\n监控器看见一次走偏，有两种代价要权衡。放任它继续，可能错过最后的纠偏机会。现在就接管，也可能打断一个原本会自己绕回来的动作。Back on Track 把这道判断和接管后该往哪走连在了一起。\n::一条失败录像|离把手更近，离成功却更远\n目标是拉开中间抽屉。机械臂从倾斜的腕部相机里看见了上面的把手，正在向它靠近。整个过程可能很平稳，夹爪也越来越接近一个把手。单看速度、动作平滑程度，甚至“离最近的物体有多远”，都难以指出它走错了。\n再想一种情况。机械臂暂时离开正确把手，因为它正准备从侧面绕过去。此刻朝向目标的直线距离变大了，你却希望它继续。**要不要救它，取决于如果放手让这套策略自己往下做，接下来会发生什么。**\n论文选定一个已经训练好的原策略 π₀.₅，把它当作平时的执行者。图 2 展示了上层抽屉与中间抽屉的实际错位。上面绕路的反例则是用来提醒我们，眼前靠近并不等于后面有戏。\n@handover\n原策略只需要能交出它本来想做的动作。监控和纠偏都在外围工作。这里的黑盒访问仍有前提，作者可以收集它的运行录像与成败，并读取图像和机器人自身状态。拿到随便一张照片并不足够。\n~图 1–2、§IV 开头与 §V-A\n::何时插手|整段录像只有最后一个成败标签，怎么知道中途出了问题？\n把一条成功录像倒过来看。最后一帧确认目标已达成，先给它一个很低的目标标记 −1。其他画面先标 +1。训练时让前一帧参考后面一帧已经学到的值，这样成功的信号就能从结尾一格一格向前传播。\n=V(当前) ＝ (1 − γ) ＋ γ × min［当前目标标记，V(后继)］\n这里小值更好。若后面仍然是 +1，而当前也没成功，代入结果还是 +1。假设后继估计为 −0.8、当前未完成、γ 取教学值 0.9，那么当前就是 0.1 ＋ 0.9 × (−0.8) ＝ −0.62。靠近有希望的后继，前一刻也变得有希望。沿原策略采集的轨迹传播，使这个值带上了原策略的能力边界。\n论文把多个估计器的意见平均，再把最近三帧平滑。开局时机械臂还没靠近桌面，贸然判断很容易误报，所以报警门槛先高后低。同一段信号出现在不同时间，判断也会变。\n@alarm\n这个信号有两种用途，千万别把它们混成一次平均。**报警**平均的是过去三帧，问眼下要不要介入。**纠偏**累加的是多个未来时刻，问执行哪一段动作能把局面送回去。一个回头看，一个往前看。\n~§IV-A 式 1–2、§IV-B 式 3 · 数值越小越有利\n::怎样救|要送回一个原策略能接住的局面\n触发时，先问原策略本来准备做什么。围绕这段动作加上不同的小改动。独立地给每个时刻加噪声很容易让手腕左右抖动，世界模型也很少见过这样的动作。作者把整段轨迹摊成一行数字，统计哪些关节和时刻通常一起变化，沿着这些常见变化方向改动作。\nLIBERO 的例子里，10 步、每步 6 个连续控制量，总共 60 个数。只用 13 个主要方向就覆盖了样本中 98% 的变化量。开合夹爪接近二值，不跟着连续噪声随意扰动。这个选择牺牲了一些搜索自由，换取更接近真实执行分布的动作。\n接着，用紧凑状态上的世界模型分别预演每条候选。它的状态由图像特征与机器人自身状态拼起来。沿着每条预演，把原策略的进度代价相加，选总和更低的。默认先执行其中 5 步，之后交回监控器。若还没好转，它可以再次介入。\n@accumulate\n有些任务偏偏需要先退几步再绕开障碍。累加代价可能把这种必要的暂时退让也算成坏消息。比较不同打分法时，应该先想清楚任务是到过一次、最后保持，还是全程都要稳步改善。\n~§IV-B 式 3–4、§V-D · 与 WMPA 的峰值规则对读\n::算一笔账|药有没有用，得把误伤算进去\n@demo\n这里的 3,000 对来自十项任务，每项 300 个成对起点。每一对使用相同初始条件，并固定原策略采样的随机种子。没有触发干预时，两条轨迹会保持一致。这样才可以逐对谈“救回”和“误伤”。两个独立测试集只给均值，无法恢复这两项计数。\n原策略在默认配置下已经接近满分。作者有意扰动手臂、腕部相机视角和物体位置，使其在这组条件下降到 72.6%，干预后升到 81.5%。每项任务收集 200 条原策略轨迹，动力学模型还使用了约 53 分钟的遥操作示范。训练与测试采用同类扰动设定。**研究的是已知部署条件下的纠偏能力。**\n!最值得回看的是同一只酒瓶\n任务 2 要把酒瓶放到柜顶。论文报告，动力学模型有时会把对细瓶的失败抓取想象成已经抓稳，导致后续动作碰倒瓶子。9 次救回抵不过 12 次误伤。任务 9 换成把酒瓶放到架子上，救回 88 次、误伤 26 次，反而提高约 20.7 个百分点。物品名字没变，失败的可逆程度和接下来的动作要求却变了。\n@monitorAblate\n这几个改动里，换成固定门槛和只用一个价值网络都损失了约 8 个百分点。对这个子集而言，监控器值得和规划器同样认真地研究。再向我们的选题走一步，若交还控制权的对象从甲变成乙，同一条纠偏路线还应该获得同样的分数吗？\n~表 I、表 IV、§V-B 与 §V-D · 论文报告与失败案例\n", "开局就知道谁能赢，为什么还会输给临场换人？\n先看一个看似矛盾的数字。允许你在赛后挑出最合适的选手，最多赢 57%。只让一个有误差的世界模型临场指挥，却赢了 69%。秘密藏在“什么时候还能改主意”。\n::上限之谜|57% 这条上限，究竟卡住了谁？\n@oracle\n先把机器人想成一只手，任务是把两块积木都放好。甲很会把第一块送到位，转向第二块时总把第一块撞歪。乙不擅长从混乱的初始布局开工，桌面一旦整理好，它却能稳稳收尾。两位单独上场都可能得零分。\n现在给你一段完整录像，允许反悔一次。你可以看完六位选手各自做完整场的录像，从中挑最成功的一条。如果六条里没有一条做成，这一局仍然是零。这就是论文图 3 里逐回合事后最优选择的含义。它拥有未来信息，**没有把两段表现接在一起的权力**。\n相反，仲裁器只能看到当前状态，但几步后可以改选别人。它有机会把第一块摆好后的局面交给乙。这个局面可能从来没有出现在乙从起点独立执行的录像里。让乙从这里接手，相当于获得一条新的完整轨迹。\n>积木的故事是教学假设。论文从 18 个数据集里找到 7 个，仲裁显著超过逐回合事后最优单策略。这能排除“收益全部来自开局挑得更准”，不能据此断言每次切换都有益。\n~图 1、图 3 与 §4.3 · 三种决策权限\n::闭环预演|没上场的那五位，怎么知道他们会做什么？\n关键困难出现在第二步。第一步可以直接把同一局面给所有策略，问各自想怎么动。第二步开始，每位选手已经把积木推到了不同地方。假如继续用原画面问它们，想象出来的整段行为就失真了。\n@branches\n假设甲第一下把手伸向红块。动力学模型一预测它已接触，于是甲下一次向上提。模型二预测它还差一点，于是**同一套甲策略**会继续向前。第二次动作也要各算一次。取一串预先录好的动作塞进三个模型，会漏掉这种由反馈引起的分叉。\n论文给每个环境学习三个独立的动力学模型。输入是环境给出的状态向量与动作，模型估计这一步状态会变多少，再加回去。训练时让模型接着自己的预测滚动，拿后续多个真实状态校验。这样训练，正是因为使用时第二步的输入已经可能有误差。\n六位选手来自六种离线目标控制算法，其中既有根据示范直接行动的 GCBC，也有将目标分解成中间路标的 HIQL。训练结束后权重保持不变。问“能做什么”靠它们，问“做完会怎样”靠动力学模型。这个拆分允许把新策略接入同一套动力学接口，但输入和动作单位必须兼容。\n!为什么这里先用环境状态？\n想象中的状态可以原样交还给每套策略，回答“看到这个局面你会怎么做”。如果换成视觉 JEPA，预测器交出来的是潜在向量，现成策略可能只吃相机画面。光把预测器换掉，第二步就可能接不上。读视觉世界模型论文时，先去找这条回路怎样闭合。\n~§3.1、§3.3 式 8–10、§4 的策略库\n::共同评分|为什么六位选手不能各报一个分？\n假设甲总给自己打 90 分，乙最有把握时只报 60 分。两个人都可能非常善于给自己的方案排序，可只要整体平移甲的分数，跨人的赢家就会改变。更麻烦的是，纯模仿策略甚至没有可以查询的价值函数。\nWMPA 让各位选手产生未来状态，再对所有人使用同一种目标价值标准。它在估计“到了这里，离解决任务还有多大希望”。**这和估计指定的甲从这里继续做，最终有几成把握，是两个问题。** 后者额外绑定了一个执行者。\n作者在这里没有强行用一种距离包打天下。迷宫和方块任务里，状态与目标走不同编码器，再用负距离打分。交换起点和目标，分数可能不同，这给单向可达性留出了空间。按钮谜题里，按一下会连带翻转邻居，图案看起来更像目标，所需的按钮数却可能更多。作者直接让网络读状态和目标，复用策略库里 GCIQL 的价值函数给所有人评分。\n>表 9 只留下三套都有可比价值定义的策略。即便缩小到这个范围，让各自的价值函数给自己打分，在 18 个数据集中的 14 个上仍显著落后于共享打分。换言之，预测相同的量也不保证分数校准到了一起。\n~§3.2 式 4–7、§4.2 与附录表 9\n::两次取舍|先平均，还是先挑最好的那一刻？\n每位选手留下三条想象轨迹，每条轨迹上又有好几个时间点。一张表同时有模型和时间两个方向。原文式 11 可以用两个动作读完。\n=同一时刻，让三个模型报分并取平均。<br>沿着时间，取这些平均分里的最高值。\n做个小算术。三个模型对甲前两步的打分依次是 [1, 0]、[0, 1]、[1, 0]。先按时刻平均，得到 [⅔, ⅓]，最高只有 ⅔。如果各模型先挑自己最得意的一刻，再平均，就得到 1。乙每一步都是 0.8。两种算法会选出不同的人。\n这里有两件容易混淆的事。上面的例子解释跨模型怎样合并分歧。下面的曲线已经合并好了，只改时间上的规则，观察一次短暂触达会不会被计入。\n@demo\n峰值有直觉依据。只要曾经到达就算成功，最后一步离开目标不该抹掉中途的好机会。但价值的高点也可能只是一次高估。翻到表 11，双块 play 这一行，默认峰值规则得到 69 ± 3，末步为 71 ± 4，时间平均为 66 ± 4。只看这些区间和均值，无法给三者排出可靠的普遍优劣。\n~式 11 与附录表 11 · 主张和消融分开读\n::切换成本|多想五步，为什么每步反而能更便宜？\n把想象长度记作 k，选中后承诺真实执行的长度记作 c。选一次，要让 6 套策略在 3 个模型里各走 k 步。总共需要 18k 次动力学计算，另有相应的价值计算。平摊到一个真实步，动力学计算次数是 18k/c。\n@commit\n沿着 k 和 c 相等的选项看，1/1、5/5、10/10 的平均计算次数相同。它们对环境的反应速度却完全不同。再固定 k 为 10，只改 c，就能看到每步都反悔会付出多大开销。切换次数还取决于是否真的换了人，仲裁一次也可能继续选原来的策略。\n这就是为什么“给世界模型多一点思考时间”还不够具体。到底是每次预演更长，还是更频繁地重新判断？对同一个系统，这两个旋钮甚至可能向相反方向改变成本。\n~表 2、表 3 · 具体延迟依赖作者硬件\n::回到选题|什么时候要把决定权拆开？\n@evidence\n主实验使用 OGBench 的环境状态输入。作者在每个数据集上测试 5 个目标、每个目标 50 局，并用 3 组不同的策略库训练种子重复评测。相对每个数据集表现最好的固定策略，12 个数据集显著提高，5 个没有显著差异，1 个显著降低。\n18 个数据集的平均值容易给人一种错觉，好像只要有足够多策略，切换就能解决问题。单看三块积木的 cube-triple-play，表现最好的固定策略有 5%，仲裁只有 1%。如果没有一位成员擅长收尾，仲裁也找不到可靠的最后一棒。仅凭这行数据还区分不了能力不足、预测走偏和打分失误。\n原文还比较了仅给第一步动作打分的选择方法。在都要承诺一段时间的条件下，使用直接价值函数的 WMPA 平均高约 7 个百分点。这个对照更接近“预演后面几步有什么额外用途”。它和开头的事后最优对照分别检验了不同解释。\n@rights\n把接手者固定后，开头那套事后最优的定义也要跟着改。同一组上游动作分别给指定的后续策略执行，再看每一列最好的动作是否冲突。如果两列有一个共同最优解，系统即使非常擅长临场选人，提前透露接手身份也可能毫无额外价值。\n~表 1、§4.2、图 3 与表 8 · 最后一段为选题推论\n", "如果只看未来的一帧，能算出整段行动的价值吗？\n把一分钟录像里的每一帧都打分，然后相加，很直观。CompPlan 的起点更出人意料。只要抽取时间的方式合适，随机抽一帧、只给这一帧打分，就能在平均意义上算回一整段的折扣回报。\n::随机的一帧|先做一道不用强化学习基础的题\n假设机器人的动作已经给定，第 1 步没拿到分，第 2 步得 1 分，第 3 步得 2 分，此后始终是 0。越晚得到的分数打折越多。把每过一步的折扣设为一半，整段加权得分是 0 ＋ ½ × 1 ＋ ¼ × 2 ＝ 1。\n现在改成抽一张照片。第 1 步被抽中的概率是 ½，第 2 步是 ¼，第 3 步是 ⅛，剩下的概率落在后面。抽到那一帧就只看它的得分。平均能拿 ½ × 0 ＋ ¼ × 1 ＋ ⅛ × 2 ＝ ½。把它乘 2，又回到刚才的 1。\n@discount\n这不是碰巧。原先的时间权重是 1、γ、γ²……总和为 1/(1−γ)。全部乘上 1−γ 之后，恰好变成一组和为 1 的概率。只要知道按这套概率抽到的未来状态服从什么分布，就能计算状态奖励的期望，再把刚才的缩放乘回来。\n**真正的跨步发生在预测问题上。** 模型学会从当前状态、首个动作、之后遵循的策略和时间尺度，直接生成这种随机未来的样本。中间那几十步不用每次都在模型里一帧帧重放。真实机器人仍要走完每一步。\n!一张照片没有告诉你的事\n单次抽样可能刚好抽到零分。等价指期望相等，抽得少时估计仍会抖。更重要的是，哪两个状态按什么顺序发生、路径中是否曾碰撞等整段性质，通常不能从一个随机时刻的边缘分布直接恢复。若要关心“先开门、后放物”，可能得把阶段信息也放进状态。\n~§2 式 1 和脚注 1 · 先看归一化这一步\n::两只时钟|什么时候换人，和什么时候看一眼，是两次不同的抽签\n现在不再只跟着一套策略走。先让甲把手伸向杯子，再让乙负责放置。规定每走完一步，甲有 α 的概率把控制权交给乙。这里先只考虑切换，暂时不考虑刚才抽帧的规则。\n@demo\n再把抽帧规则放回来。在折扣的数学解释里，每一步有 1−γ 的概率就在此刻读分，γ 的概率还要看更远。如果还想继续看，并且下一步仍由甲来做，就要同时满足两个条件。于是同一阶段的有效延续概率是 β ＝ γ × (1−α)。\n举个例子，γ 取 0.9，α 取 0.2。下一步还留在甲阶段的概率是 0.72。剩余的 0.28 里，0.10 表示在甲这里读分，0.18 表示继续看而且交给乙。所以最终在甲阶段读分的概率是 0.10 ÷ 0.28，约 35.7%。余下约 64.3% 落在乙阶段。\n这就解开了定理 1 看似复杂的权重。先抽甲可能留下的局面，再从这些局面模拟乙的后续分布。既要考虑有些奖励在甲工作时已经发生，也要考虑交接后才出现的收益。不能只看最后一项策略的终点。最后一项不会再切给别人，它的 α 为零。\n~§3.1 定义 1、定理 1 和引理 1 · 数值为两段示例\n::怎么接起来|为什么不能把两个可能的落点先平均？\n@fork\n假设甲有一半机会把机器人带到墙的上端，一半带到下端。平均坐标恰好在墙心里。用平均点喂给乙，等于请它从一个机器人根本不会出现的地方开始。即使平均点可达，乙也可能只会处理上端，不能用“平均位置的成功率”替代“各位置成功率的平均”。\n因此，模型要能给出多个可能的接力点。对第一段抽出的每个状态，下一段策略先读取这个状态并选择动作，再预测条件于这个起点的未来。这一步保留了一个很重要的依赖，**前面选了谁，改变了下一位需要面对的局面。**\n有了这种模型后，训练还有个难题。短跨度的状态好学，越远的未来分支越多。作者要求直接预测的长跨度分布，与从一步真实转移及较短跨度预测按相应权重组合得到的分布尽量一致。这里只要求整体分布协调，不强求两次采样恰好落到同一点。\n同一个模型又在给自己造训练目标，短期错误也可能被带到远处。作者只在一部分批样本上使用这个一致性约束，其余仍走基础的时序差分训练。读这一节，先理解哪些分布应当一致，再回看具体生成模型的损失，推导会轻很多。\n~§3.1–3.2、式 5 · 跨尺度一致性\n::实际搜索|这篇论文究竟在搜什么？\n论文实际使用的是目标条件策略。同一套控制网络，给它不同路标，就可以表现为不同的策略。比如给定门口，引导它先去门口。给定柜子，引导它向柜子移动。这样就有了很大的策略集合，不需要给每条路线单独训练一个网络。\n先从当前状态出发，用面向总目标的模型提出一批有可能经过的路标，也可以从数据中常见的行为分布提议。每串路标定义一条候选策略序列。接着，模型按各段的有效时间尺度抽样，组合这些样本，估计这整串行为的预期回报。挑出最有希望的序列，执行首个动作并跟随第一段策略，之后视需要重新规划。\n=式 6 的优化变量是首个动作 a₁ 和策略参数 z₁…zₙ。<br>每段的切换概率 α₁…αₙ₋₁ 在搜索前设定。\n这里的时间尺度可以因阶段而异。它能表达“第一段通常短一些，第二段通常久一些”。原文把这些概率作为超参数，不能从公式推断系统会为每个局面自动找出最佳交接时刻。若任务需要等“抓牢”这个事件发生再换人，还要额外考虑依赖状态的停止规则。\n~§3.3 式 6、算法 2 · 时间尺度与搜索变量分开\n::预测与使用|把很远的未来猜准，和今天做对选择，相差一步\n@evidence\n在 cube-4 上最清楚的比较，是同一种 HFBC 底层策略单独运行 34%，加入组合规划后 67%。但 antmaze-medium 上两者都是 94%。当现有策略单独就能走到，额外分段的空间会小很多。\n真正让人想停下来的是表 3 与表 9。作者在 γ＝0.995 的设置下衡量预测分布与真实分布的差异。按上面抽帧的理解，平均向前看 200 步。巨大迷宫里配合 GC-1S 策略，一致性训练把分布误差从 7.29 降到 5.25，约降 28%。但加入一致性后，论文汇总的规划表现平均只相对改善约 5%。\n两处的任务范围和指标不同，28% 与 5% 不能相减。更有用的解释是，规划实际采用的有效跨度多在 50 到 100 步。模型在 200 步上明显更准，规划器未必经常用得到。评价世界模型时，可以先问规划器到底会在什么跨度、什么状态、哪些候选之间做决定。\n~表 2–3、附录表 9 与 §4 的一致性分析\n", "把未来猜得完全正确，还会走错路吗？\n假设有个完美的预言家。你给它一串动作，它直接返回在仿真里真正执行后的图像。一个只需要穿过一道门的任务，机器人仍然可能卡在墙边。剩下的错误藏在哪里？\n::一道墙|先把实验里最难解释的部分删掉\n@demo\nTwoRoom 的好处是简单。固定的墙和门，房间里只有一个能动的点。只要知道位置，就能还原画面。你可以把点放到每一个合法位置，拍照、编码，再测它到目标编码的距离。把小距离涂得深一点，就得到一张“规划器最想去哪里”的地图。\n请注意这个操作有多重要。为了画这张图，根本不需要预测器猜下一步。作者直接在真实位置渲染图像。结果目标附近确实有个低谷，远处却也有一些离目标很远、代价意外低的区域。搜索一旦跑到那里，小范围内向任何方向挪都可能被判为更糟，于是越优化越难离开。\n图 2 最右边那对起点和目标尤其直观。离目标沿可行路径约 12 像素以内，直线代价还能排出合理顺序。把范围拉到整张图，这个例子的秩相关降到 −0.17。这个数只属于那组示例，别把它当成所有房间的统计。\n~§3 图 2–4 · 为什么作者先从二维环境下手\n::局部和整体|一张卷起来的纸，给你两种都合理的距离\n想象在纸上画两个点，再把纸弯成 U 形，让两端靠近。用直尺隔空量，两点可能只差一厘米。沿着纸面走，却要绕完整个弯。纸面没有断，点在纸上的位置也没有丢。变的是你拿什么路径去量。\n表征里的问题与物理墙要分开看。即使现实中没有墙，高维编码也可能把相距很远的局面折到彼此附近。反过来，即使房间真的有墙，编码器也从来没被直接要求把所有绕行代价写进欧氏距离。上面的门是帮助理解的类比，原文的图建在 192 维特征上。\n作者用几种依赖局部邻接的方法把表示摊到二维，能重新看见两个房间的结构。保留最大方差方向的线性投影反而容易把区域叠起来。这给出一个可检验的猜想。**如果小范围的距离还有意义，就试着把很多小段串起来。** 漂亮的降维图还不够，真正的验证是换了这把尺子后机器人能不能走出去。\n~图 3–5 · 低维流形是作者的解释假设\n::算一次距离|预测终点没在地图上，第一步怎么走？\n离线阶段，从训练图像里取一批样本，编码成节点。在常用设置中，每张图有 5,000 个节点。先找每个节点最近的 15 个邻居，只有两边都把对方列为近邻才直接连边。用两点的特征距离作边长，处理分离的图分量，提前算好任意两节点间的最短路。\n部署时，新预测出的终点 q 和给定目标 g 几乎肯定都不在节点上。作者给每一端各找 4 个附近的节点作为进入和离开这张图的接口。对 4 × 4 种搭配，分别算三段长度，再取最小值。\n=总长度 ＝ q 到入口的短距离 ＋ 图内从入口到出口的路程 ＋ 出口到 g 的短距离\n@anchors\n还有一条近距离特例。分别找 q 和 g 到各自第 15 个邻居的距离，作为局部半径。如果 q 和 g 的直接距离小到同时落在这两个半径内，作者直接用直线。否则两个几乎重合的点也得先走到路标再折返，反而白绕一圈。\n这里最容易读错的是“最短路”这个词。图里走过的那些节点只产生一个分数。机器人并不沿节点逐个执行，图里也没有存着一定能从一个节点到另一个节点的动作。候选动作依然由原规划器生成，预测器仍然负责把候选变成终点。\n~§4 式 2、图 5 与附录算法 1\n::关键对照|会不会只因为惩罚了离数据太远的幻想？\n这是一个比“图有用”更强的反驳。若预测器编出一个训练中从未见过的终点，它很可能离附近节点很远。上述公式里仅仅走到入口就要付出高代价。即使中间没有绕路信息，规划器也可能因此更谨慎。\n作者保留两端的接口和进入成本，只把中间的最短路换回节点间直线。如果这就足够，第二行应当已经接近第三行。\n@evidence\n在 TwoRoom 这组数据里，把中间那段直线换回图上路径，作者按题统计的增益是 53.2 个百分点，95% 区间为 48.0 至 58.3。图里的 41.3% 和 94.6% 分别经过四舍五入，直接相减会相差 0.1 个百分点。\n再看 PushT，目标间隔 100 步时，三者依次为 12.8%、9.8%、27.9%。只保留接口甚至比原始距离略低，能绕路的版本才明显提高。于是“图的作用全部来自惩罚离群终点”这个解释就不太站得住了。\n>三个规划随机种子重试同一对起点和目标，仍是这道题的三次尝试。作者把每种条件下的 300 对题目分成三组独立建图，在每对题内平均三次结果，再按题配对计算差值。这样不会把 900 次执行当成 900 道独立问题。\n~表 1 与 §5.3 · 两次替换分别排除不同解释\n::完美预测器|让仿真器把真实未来交出来，再换尺子\n@truth\n表 2 里，仿真器从精确的环境副本执行每条动作，给出的是真实终点。它没有告诉规划器哪条最终能赢。规划器仍须根据短期终点打分，搜索范围、动作预算和已有表征也没有因此消失。\n在 TwoRoom 的 75 步问题里，即使用真实终点，原始距离也只得到 19%，换成图上距离则是 100%。这比笼统地说“预测器不够强”更有说服力。看 Cube 的 100 步问题，同样保留图上距离，预测换成真值又从 50% 到 74%。两个任务的主要限制不相同。\n还要小心把 24% 与 19% 读成“错误预测反而更好”。搜索会根据每轮分数重新采样，换预测器可能改变之后看到的候选。这个子实验也只用 100 对题目和一个规划种子。小差距不宜拿来推断预测误差有益。\n最后把门改成只能从左往右推开的单向门。原文用的互近邻无向图，在相反方向上给出同样的路径长度。即使图在几何上足够精细，执行者有没有能力打开这扇门仍未知。走到这里，第八篇和第四篇接上了。一个估计见过的局面怎样连在一起，一个追问从这里出发某项本领能做到什么。\n~表 2 与 §5.4 · 单向门是进一步的思想实验\n"];
+const fmt=x=>Math.round(x*100)/100, pct=(x,d=1)=>Number(x).toFixed(d)+'%', pad=x=>String(x).padStart(2,'0')
+function meters(rows,hi=rows.length-1,suffix='%',cap=100,digits=1){
+ return rows.map(([k,v],i)=>`<div class="barrow ${i===hi?'best':''}"><span class="label">${k}</span><div class="bar"><i style="width:${v*100/cap}%"></i></div><span class="num">${v.toFixed(digits)}${suffix}</span></div>`).join('')
+}
+const pills=(labels,pick,kind='pick')=>'<div class="pills">'+labels.map((l,i)=>`<button data-${kind}="${i}" class="${i===pick?'sel':''}" aria-pressed="${i===pick}">${l}</button>`).join('')+'</div>'
+const wrapfig=(title,src,example,box,line)=>`<div class="figtop"><span>${title}</span><span class="tag ${example?'example':''}">${src}</span></div><div class="figcore">${box}</div><div class="figbottom"><div>${line}</div></div>`
+const grid=(w,h)=>`<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="#ccdcd4"/></pattern></defs><rect width="${w}" height="${h}" rx="12" fill="#f1f6f2"/><rect width="${w}" height="${h}" rx="12" fill="url(#dots)"/>`
+const vsvg=(view,label,content)=>`<svg viewBox="0 0 ${view}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`
+const point=(x,y,color,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
+const lbl=(x,y,w,c='#36545a',size=15,anchor='middle')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="550" text-anchor="${anchor}" fill="${c}">${w}</text>`
+const P='#006962',B='#3868ad',O='#b54e1f'
+let idx=0,timer=0,frame=0
+const tblock='M -47 -47 H 47 V -15 H 16 V 54 H -16 V -15 H -47Z'
+function pose(step,choice){
+ let f=step/25,dx=[138,194,0][choice]*Math.max(0,(f-.16)/.84)
+ let cx=139+dx,cy=121,ax=choice===2?45+f*256:Math.min(45+f*175,73)+dx,ay=choice===2?90-55*Math.min(f*4,1):90
+ return {cx,cy,ax,ay,dist:Math.abs(277-cx)/138}
+}
+function vector(v,color){return '<div class="vector">'+v.map(x=>`<i style="background:${color};opacity:${.08+x*.9}"></i>`).join('')+'</div>'}
+function vectext(d){return vector([.66,.38,.85,.15,.4,.63,.23,.98,.24,.68,.49,.84].map((n,i)=>n*(1-d)+[.12,.88,.73,.83,.19,.4,.8,.1,.65,.34,.89,.1][i]*d),B)}
+function updatePose(s){
+ const {cx,cy,ax,ay,dist}=pose(s,idx)
+ el('block').setAttribute('transform','translate('+cx+' '+cy+')')
+ el('puck').setAttribute('transform','translate('+ax+' '+ay+')')
+ el('curvec').innerHTML=vectext(dist);el('position').textContent=s+'/25';el('scrub').value=s
+ el('blockn').textContent=(s===0?'起点':'第 '+s+' 步')
+ el('targetD').textContent=dist.toFixed(2)
+}
+function pushFig(){
+ let board=vsvg('404 221','圆盘推动灰色 T 形块，虚线轮廓是教学目标',grid(404,221)+
+ `<path d="${tblock}" transform="translate(277 121)" fill="#b3e2c773" stroke="#208066" stroke-width="2.2" stroke-dasharray="6 4"/>`+
+ lbl(277,43,'目标位置',P)+`<path d="M277 50v15" stroke="#529a82"/><path d="${tblock}" transform="translate(139 121)" fill="none" stroke="#899d9f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M45 90 ${idx===2?'L109 35L301 35':'L'+[211,267][idx]+' 90'}" stroke="#638cc5" fill="none" stroke-width="2" stroke-dasharray="4 4"/>
+ <g id="block" transform="translate(139 121)"><path d="${tblock}" fill="#3c555e" transform="translate(0 3)"/><path d="${tblock}" fill="#76949d" stroke="#4b6c75" stroke-width="1.4"/><path d="M-41 -41H41" stroke="#b6cbcf" stroke-width="2.2"/></g>
+ <g id="puck" transform="translate(45 90)"><circle r="18" fill="#265d9f" cy="2"/><circle r="18" fill="#467ac5"/><path d="M-7 0H7M2 -5l5 5-5 5" stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g>`+
+ lbl(18,203,'●  推杆',B,14,'start')+lbl(141,203,'起始轮廓','#667a7d',14)+lbl(277,203,'目标轮廓',P,14))
+ const g=vector([.66,.38,.85,.15,.4,.63,.23,.98,.24,.68,.49,.84],P)
+ return wrapfig('换一种推法，看想象中的终点','教学示意 · 非模型输出',true,
+ `<div class="pushbox"><div>${board}<div class="player"><button class="play" id="play" data-do="play" aria-label="播放或暂停动作">▶</button><input aria-label="动作进度" type="range" id="scrub" min="0" max="25" value="0"><span id="position" class="mono">0/25</span></div></div>
+ <div class="latent"><div class="row between"><strong>模型在比较什么？</strong><span class="mini">示意编码</span></div><div class="row between mini"><span>预演状态</span><span id="blockn">起点</span></div><div id="curvec">${vectext(1)}</div><div class="mini">目标状态</div>${g}
+ <div class="distance">相对位置误差 <strong id="targetD">1.00</strong></div><div class="caption">这里只用横向偏差演示。论文比较的是完整表征向量。</div></div></div>
+ <div class="control pickrow">${pills(['恰好推到','推过了头','擦肩而过'],idx)}<span class="mini">25 步 · 每 5 步一组</span></div>`,
+ ['<strong>先在脑中试一次。</strong> 两排色条代表表征。预测推完后的表征，再和目标比较，就能给这条动作打分。','<strong>经过目标又离开。</strong> 中途离目标最近和最后离目标最近会选出不同的动作。看第六篇怎么处理。','<strong>推杆动，物体没动。</strong> 准确表示动作发生了，还需要预测它是否真的改变了任务对象。'][idx])
+}
+function halt(){cancelAnimationFrame(timer);timer=0;if(el('play')){el('play').textContent='▶';el('play').setAttribute('aria-label','播放动作')}}
+function play(){
+ if(timer){halt();return}
+ if(frame>=25)frame=0
+ const t=performance.now()-frame*130;el('play').textContent='Ⅱ';el('play').setAttribute('aria-label','暂停动作')
+ function step(now){if(!el('block'))return;frame=Math.max(0,Math.min(25,Math.floor((now-t)/130)));updatePose(frame);if(frame===25)halt();else timer=requestAnimationFrame(step)}
+ timer=requestAnimationFrame(step)
+}
+function pfiFig(){
+ const cols=[[70.2,29.4,22.4,8,58.8],[42.8,28.6,27.2,12.2,20.2],[52.8,36.2,32.6,20.6,30.6],[60.6,50.4,43.4,37.6,48.8],[84.6,70.8,61.6,59.4,74.2]]
+ const v=cols.map(a=>a[idx]),delta=v[3]-v[0],bcMore=[69.8,30.2,20.8,8.2,54.8][idx]
+ return wrapfig('换一个起点，规划优势还在吗？','作者数据 · 表 1',false,pills(['同一轨迹','随机动 3 步','随机动 10 步','跨轨迹目标','更远目标'],idx)+
+ `<div class="condition">${['取 50 步后的目标 · 可执行 100 步','先扰动 3 步 · 再控制 100 步','先扰动 10 步 · 再控制 100 步','目标借自另一回合 · 可执行 200 步','取 75 步后的目标 · 可执行 150 步'][idx]}</div>`+meters(['直接模仿','原始距离搜索','慢特征搜索','慢特征＋模仿先验','再用执行数据'].map((k,i)=>[k,v[i]]),3)+
+ '<div class="caption">PushT 成功率。绿色行与直接模仿共享原始示范来源，最下一行另加了实际执行数据。</div>'+ 
+ `<details class="fair"><summary>给直接模仿同样的额外数据，结果如何？</summary>${meters([['模仿＋执行数据',bcMore],['规划＋执行数据',v[4]]])}<p>在当前这列里，使用同样新增数据后，两种方法仍相差 ${(v[4]-bcMore).toFixed(1)} 个百分点。这能检验“只靠多拿数据就能解释全部增益”这一说法。</p></details>`,
+ `在这组条件下，先验加慢特征搜索比直接模仿<strong>${delta>0?'高':'低'} ${Math.abs(delta).toFixed(1)} 个百分点</strong>。${['同源目标，模仿本身已经很强。','偏离示范后，搜索有机会把它拉回来。','起点变化更大，绝对成功率也值得看。','搜索更有帮助，但仍有六成以上回合没完成。','仅把目标放远，模仿仍然有优势。'][idx]}`)
+}
+function rankFig(){
+ const ks=[63,32,16,8,4],v=[.895,.842,.621,.339,.108],u=[.798,.773,.560,.353,.126]
+ let out='',k=ks[idx]
+ for(let i=0;i<63;i++)out+='<i class="'+(i<k?'inside':'')+'"></i>'
+ return wrapfig('只看决赛圈，排序还准吗？','作者数据 · 附录表 11',false,
+ pills(ks.map(v=>'前 '+v+' 条'),idx)+'<div class="shortlist">'+out+'</div><div class="condition">按模型预测代价从低到高排列，深色是被保留的候选。</div>'+meters([['LeWM',v[idx]],['TD-JEPA',u[idx]]],0,'',1,3)+'<div class="caption">同一起点内的平均秩相关，越接近 1 表示两个顺序越一致。图中从 0 起显示本组正值。</div>',
+ `LeWM 在前 ${k} 条中的相关系数是 <strong>${v[idx].toFixed(3)}</strong>。${idx<3?'把范围继续缩小，观察靠近执行边界时的变化。':'缩小范围会减少可区分的差异，选第一名的证据比整体排名弱。'}`)
+}
+function valueFig(){
+ const pos=[[88,21,83],[87,23,82],[88,80,42]],names=['杯柄朝左','只改颜色','杯柄朝右']
+ let mir=idx===2?-1:1
+ let pic=vsvg('300 194','蓝杯与夹爪示意',grid(300,194)+`<ellipse cx="145" cy="165" rx="78" ry="8" fill="#163d4710"/><g transform="translate(145 0) scale(${mir} 1)"><path d="M-41 80C-105 56-102 133-39 129" fill="none" stroke="${idx===1?'#b96933':'#36699d'}" stroke-width="14"/><path d="M-54 62L-45 150Q0 173 45 150L54 62" fill="${idx===1?'#d88246':'#497db4'}"/><ellipse cy="62" rx="54" ry="13" fill="${idx===1?'#ffcc94':'#b9d8f5'}"/><ellipse cy="62" rx="45" ry="9" fill="${idx===1?'#a65b28':'#295583'}"/><path d="M-39 80L-34 138" stroke="#fff" opacity=".35" stroke-width="7" stroke-linecap="round"/></g><path d="M145 0V19M80 36V19H210V36" fill="none" stroke="#334f59" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`)
+ return wrapfig('同一个杯子，换个方向','教学数值 · 非论文结果',true,pills(names,idx)+`<div class="twofig"><div>${pic}</div><div><b>技能估值向量</b>${meters(['靠近杯子','右侧勾柄','左侧勾柄'].map((k,i)=>[k,pos[idx][i]/100]),idx===2?1:2,'',1,2)}<div class="caption">为便于理解，示例把估值放在 0 到 1 之间。</div></div></div>`,
+ ['把画面写成三个问题。能靠近吗？能从右侧或左侧勾住杯柄吗？','<strong>颜色变了，动作机会几乎没变。</strong> 当任务与颜色无关，这种压缩会很有用。','<strong>只转了杯柄，两个抓取技能的优先顺序就反过来了。</strong> 对行动来说，这是值得区分的变化。'][idx])
+}
+function recoveryFig(){
+ const rows=[[369,102,3000,'全部任务'],[86,5,300,'任务 0'],[9,12,300,'任务 2 · 酒瓶上柜'],[88,26,300,'任务 9 · 酒瓶上架'],[1,0,300,'任务 7']]
+ let [a,b,n]=rows[idx],gain=a-b
+ return wrapfig('逐对核算一次干预的收益','作者数据 · 表 I',false,pills(rows.map(r=>r[3]),idx)+
+ `<div class="account"><div><span>原败 → 现胜</span><b>${a}</b>救回</div><i>−</i><div><span>原胜 → 现败</span><b>${b}</b>误伤</div><i>=</i><div><span>${n} 对中净变化</span><b>${gain>0?'+':''}${gain}</b>次成功</div></div>`,
+ `净变化 <strong>${gain>0?'+':''}${(gain/n*100).toFixed(1)} 个百分点</strong>。${['看平均增益时，也要看误伤数量。','拉中间抽屉时，干预救回的次数远多于误伤。','救回 9 次仍然可能让总成绩变差。','同一只酒瓶，换成放上架子的任务，净多完成 62 次。','原策略已有 98% 成功率，额外帮助有限。'][idx]}`)
+}
+function policyFig(){
+ const data=[[.22,.5,.95,.60,.35],[.2,.34,.5,.70,.82]]
+ let x=i=>59+80*i,y=v=>166-v*140
+ let pic=''
+ for(let t of [0,.5,1])pic+=`<path d="M46 ${y(t)}H396" fill="none" stroke="#dce5e1" stroke-dasharray="4 3"/>`+lbl(32,y(t)+5,t.toFixed(1),'#697a7b',13,'end')
+ for(let i=0;i<5;i++)pic+=lbl(x(i),192,'第 '+(i+1)+' 步','#53666a',13)
+ let term=[]
+ data.forEach((a,j)=>{
+ const col=j===0?P:B,peak=idx?4:a.indexOf(Math.max(...a));term.push(a[peak])
+ pic+=`<polyline class="trace" pathLength="1" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`
+ a.forEach((v,i)=>{pic+=point(x(i),y(v),col,4.5);if(i===peak)pic+=`<circle cx="${x(i)}" cy="${y(v)}" r="10" fill="none" stroke="${col}" stroke-width="1.6"/>`+lbl(x(i),y(v)-15,v.toFixed(2),col,15)})
+ })
+ const win=term[0]>term[1]?0:1
+ return wrapfig('同一段预演，应该在哪一刻打分？','教学曲线 · 依据式 11',true,pills(['看全程峰值','只看最后一步'],idx)+
+ `<div class="twofig"><div>${vsvg('410 205','两条策略的平均价值随时间变化',pic)}</div><div><div class="mini">每个点已在三个动力学模型间取平均</div><div class="policykey"><b>● 甲　快进快出</b><b>● 乙　逐渐靠近</b></div>${meters([['策略甲',term[0]],['策略乙',term[1]]],win,'',1,2)}<b>本轮选择策略${win?'乙':'甲'}</b></div></div>`,
+ idx?'只看终点，乙以 <strong>0.82</strong> 取胜。这是一个对照规则。若任务需要到达后保持，峰值也许会高估甲。':'论文沿时间取最高值，甲在第 3 步以 <strong>0.95</strong> 取胜。最高价值对应的是想象中的机会，真实到达仍需执行验证。')
+}
+function jumpyFig(){
+ const a=[.1,.2,.5][idx],bars=Array.from({length:12},(_,i)=>a*Math.pow(1-a,i))
+ let g=''
+ for(const y of [0,25,50])g+=`<path d="M45 ${156-2.6*y}H440" stroke="#dbe4e1" stroke-dasharray="4 3"/>`+lbl(39,161-2.6*y,y+'%','#637675',12,'end')
+ bars.forEach((v,i)=>{let x=50+i*33
+ g+=`<rect x="${x}" width="22" y="${156-v*260}" height="${v*260}" fill="${i===0?P:'#72a69a'}" rx="3"/>`+lbl(x+11,177,i+1,'#53666a',13)})
+ return wrapfig('“走一段”有多长？','几何分布 · 教学推算',true,pills(['每步 10% 切换','每步 20% 切换','每步 50% 切换'],idx)+
+ `<div class="twofig"><div>${vsvg('450 198','在第几步后首次切换策略',g)}<div class="caption center">横轴为首次切换前的执行步数，纵轴为对应概率</div></div><div class="jumpstat"><span>平均持续</span><strong>${1/a} <small>步</small></strong><p>执行 1 步就切换的概率为 <b>${pct(a*100,0)}</b></p><p>超过 12 步的概率为 <b>${pct(100*Math.pow(1-a,12),2)}</b></p></div></div>`,
+ '这里假设至少执行一步，之后每步以固定概率切换。平均持续 <strong>'+1/a+' 步</strong> 只概括了分布，下一段策略可能从很多不同的状态开始。')
+}
+function ngcFig(){
+ let low=idx===2
+ const wall=low?'M211 0V143M211 204V222':'M211 0V19M211 79V222',door=low?176:48
+ const near=[165,128],goal=[263,128],via=[151,51]
+ let points=low?[[171,159],[194,176],[227,176],[251,156]]:[[173,48],[194,48],[227,48],[251,78]]
+ let g=grid(422,222)+`<path d="${wall}" stroke="#4e646e" stroke-width="12"/>`
+ let arr=idx?[low?near:via,...points,goal]:[near,goal],c=idx?P:O
+ if(idx)g+='<path d="M165 128H263" stroke="#b96b45" stroke-dasharray="4 4" stroke-width="2" opacity=".6"/>'
+ g+=`<polyline ${idx?'class="trace" pathLength="1"':''} points="${arr.map(v=>v.join(',')).join(' ')}" stroke="${c}" fill="none" stroke-width="3.5" stroke-linejoin="round" ${idx?'':'stroke-dasharray="6 4"'}/>`
+ if(idx)points.forEach(([x,y])=>g+=point(x,y,P,4.5))
+ if(!idx)g+='<path d="M204 120l14 16M218 120l-14 16" stroke="#ffc39c" stroke-width="3.5"/>'
+ g+=lbl(212,door-10,'门',P,12)+point(...near,B,7)+point(...via,B,7)+point(...goal,O,8)+lbl(144,133,'甲 · 靠墙',B,14,'end')+lbl(132,56,'乙 · 靠上',B,14,'end')+lbl(282,133,'目标',O,15,'start')
+ let expl=['直线看起来很短，却穿过了一堵墙。','乙已经在门边。沿着可通行的路径走，乙更有利。','候选点与目标都没动。门移到了下方，甲更靠近能通过的路线。'][idx]
+ return wrapfig('离目标更近，真的更容易到吗？','两室示意 · 非真实轨迹',true,pills(['直接量直线','沿图从上门走','把门移到下方'],idx)+`<div class="twofig"><div>${vsvg('422 222','蓝点表示动作后的候选状态，橙点为目标，墙上有一扇门',g)}</div><div class="copy"><span class="eyebrow">比较两条动作的预测终点</span><h3>更偏向${idx===1?'乙':'甲'}</h3><p>${expl}</p></div></div>`,
+ '这张图借用房间解释几何关系。真实方法用<strong>图像表征的近邻</strong>建图，没有拿到手绘墙壁，也无法从一条边推断谁能通过。')
+}
+function showFig(){
+ halt()
+ el('demo').innerHTML=[pushFig,pfiFig,rankFig,valueFig,recoveryFig,policyFig,jumpyFig,ngcFig][current-1]()
+ if(current===1){updatePose(frame);if(!reduced())play()}
+}
+
+const tables=[[[0,1],[1,0]],[[0,1],[1,0],[1,1]],[[0,0],[1,0]],[[0,0],[0,0]]]
+const acts=['甲','乙','丙','丁'],verbs=['先对准','留出角度','推到侧面','微调推杆']
+let mat=tables[0].map(r=>r.slice()),scenario=0,weight=50
+function chooseCase(n){scenario=n;mat=tables[n].map(r=>r.slice());weight=50;drawCase()}
+function drawCase(){
+ el('caseTop').innerHTML=pills(['偏好相反','多一个共同解','只有一方能做成','两方都无解'],scenario,'preset')
+ const cells=mat.map((r,i)=>`<tr><th scope="row"><b>${acts[i]}</b><span> · ${verbs[i]}</span></th>${r.map((v,j)=>`<td><button data-cell="${i}-${j}" class="cell ${v?'yes':'no'}" aria-pressed="${!!v}" aria-label="${acts[i]}由${j?'搜索':'模仿'}接手，目前${v?'成功':'失败'}，点击翻转">${v?'✓ 成功':'× 失败'}</button></td>`).join('')}<td class="mono" id="avg${i}"></td></tr>`).join('')
+ el('matrix').innerHTML='<table><thead><tr><th>先做什么</th><th>模仿接手</th><th>搜索接手</th><th>加权均值</th></tr></thead><tbody>'+cells+'</tbody></table>'
+ el('ratio').value=weight;el('addRow').disabled=mat.length>=4;el('subRow').disabled=mat.length<=2;updateGain()
+}
+function updateGain(){
+ let w=weight/100,a=Math.max(...mat.map(r=>r[0])),b=Math.max(...mat.map(r=>r[1])),scores=mat.map(([x,y])=>x*w+y*(1-w))
+ let known=a*w+b*(1-w),unknown=Math.max(...scores),gain=Math.round(100*(known-unknown))
+ el('wa').textContent='模仿 '+weight+'%';el('wb').textContent='搜索 '+(100-weight)+'%'
+ scores.forEach((v,i)=>{el('avg'+i).textContent=pct(v*100,0);el('avg'+i).classList.toggle('highlight',v===unknown)})
+ const winners=j=>mat.map((r,i)=>r[j]?acts[i]:'').filter(Boolean).join('、')||'无解'
+ const win=acts.filter((k,i)=>scores[i]===unknown).join('、')
+ let message=!a&&!b?'所有选项都失败。先要有能完成任务的候选和后续能力。':!a||!b?'只有一位接手者有成功选项。把那条动作作为共同选择也能拿到全部可得的成功。':mat.some(r=>r[0]&&r[1])?'已有共同解。即使另两条动作的偏好完全相反，给两位同一个答案也够了。':!gain?'只有一位接手者会出现，知道身份没有额外收益。':'各自有解，却没有共同解。若只能给一个答案，就得牺牲较少出现的那位。'
+ el('outcome').innerHTML=`<div class="gain"><div><span>先知道谁接手 · K</span><b>${pct(known*100,0)}</b><p>模仿选 ${winners(0)}<br>搜索选 ${winners(1)}</p></div><div><span>统一选一个 · U</span><b>${pct(unknown*100,0)}</b><p>${unknown===0?'无有效选择':win+' 可取最高分'}</p></div><div><span>知道身份的价值 · Δ</span><b>${gain} <small>个百分点</small></b><p>K 减去 U</p></div></div><p class="verdict">${message}</p>`
+ el('calculation').innerHTML=`<p>先算 K。两列的最高值分别为 ${a} 和 ${b}。按出现频率加权，${weight}% × ${a} ＋ ${100-weight}% × ${b} ＝ <b>${pct(known*100,0)}</b>。</p><p>再算 U。每行都先平均，得到 ${scores.map(v=>pct(v*100,0)).join('、')}。其中最高的是 <b>${pct(unknown*100,0)}</b>。</p><p>两者相减，Δ 为 <b>${gain} 个百分点</b>。已知身份时可以照搬统一的选择，所以理想差值永远不会是负数。</p>`
+}
+function handoff(){
+ return `<div class="eyebrow">研究问题　/　A 决策 × B 表征 × C 技能</div><h1>知道谁接手，值多少？</h1>
+ <p class="lead">你只负责先推一下。接下来由系统指定的控制器继续完成任务。如果提前告诉你它是谁，你会换个推法吗？</p>
+ <div class="byline"><span class="tag example">思想实验 · 假设数据</span><span>同一起点、同一目标、同样的剩余时间</span></div>
+ <div class="panel"><div class="figtop"><strong>先看两条动作，再点「多一个共同解」</strong><button class="link" data-preset="0">从头试</button></div>
+ <div class="figcore"><div id="caseTop"></div><div id="matrix"></div>
+ <div class="row between"><span class="mini">点击成功或失败可改写任意结果。</span><div class="row"><button class="sq" id="subRow" data-do="sub">− 一行</button><button class="sq" id="addRow" data-do="add">＋ 一行</button></div></div>
+ <div class="range"><b id="wa"></b><input type="range" min="0" max="100" step="5" id="ratio" aria-label="模仿策略作为接手者的概率"><b id="wb"></b></div><div id="outcome" aria-live="polite"></div></div></div>
+ <div class="article"><details class="readmore"><summary>按当前的数字，逐行算给我看</summary><div id="calculation"></div></details>
+ <section class="block"><div class="overline">01　/　先找一个必要条件</div><h2>有分歧，还得没有共同解</h2>
+ <p>在确定成败、两人各有一半概率的例子里，只有双方分别有解、又没有一行能同时成功时，知道接手者才值 50 个百分点。假设其他局面都没有收益，这种局面占 10%，平均就值 5 个百分点。</p>
+ <div class="reason warn"><h4>这个差值能说明什么？</h4><p>它比较两个已知整张结果表的理想决策者，限定了候选、预算与接手者。实际部署前拿不到这张表。它无法保证模型学得出来，也不能限制一个方法相对弱基线的提升。若动作带随机性，格子应换成成功概率，选择和评估需使用独立样本。</p></div></section>
+ <section class="block"><div class="overline">02　/　把问题拆回八篇论文</div><h2>哪一步丢掉了有用信息？</h2>
+ <div class="researchlines">
+ <div><b>A</b><div><h3>决策 · 值得换推法吗？</h3><p>固定起点与候选，分别问两位接手者能否完成。若多数时候存在共同解，就先问研究的现象是否足够常见。</p>${jumpLinks([2,3,5])}</div></div>
+ <div><b>B</b><div><h3>表征 · 预测里看得出差别吗？</h3><p>对照真实物理状态、真实终点图像的编码和预测的编码。第一处差距提示可见信息或编码问题，第二处提示预测损失。还需排除读出器能力的影响。</p>${jumpLinks([1,4,8])}</div></div>
+ <div><b>C</b><div><h3>技能 · 谁有权决定下一步？</h3><p>此处下游已指定，只能改上游动作。如果系统能自由换人，就要和策略仲裁及组合规划比较。换成抓取、搬运、放置后，才更接近真正的技能链。</p>${jumpLinks([4,6,7])}</div></div></div></section>
+ <section class="block"><div class="overline">03　/　给自己的反驳</div><h2>为什么一定需要世界模型？</h2><p>有可能根本用不到。直接用当前图、候选动作、剩余时间和接手者身份预测成功率，也可能选得很好。只有在相同数据、候选与预算下，引入预测未来能带来额外收益，才能把贡献归给世界模型。</p>
+ <div class="research"><h4>通向智能体的下一步</h4><p>如果允许机器人自行决定继续、换技能或重新规划，就要共同计算成功收益、切换成本和推理延迟。这里先把决定权固定住，才看得清接手信息单独贡献了多少。</p></div>
+ </section></div><div class="pagebuttons"><a class="action" href="#compare-4-6">对照两种技能视角</a><a class="primary" href="#more">延伸阅读 →</a></div>`
+}
+
+const contrasts={
+ '1-2':['明明都是 LeWM，96% 和 42.8% 怎么差这么大？','第一篇附录表 5 的目标在 25 步后，最多执行 50 步。第二篇表 1 的同轨迹目标在 50 步后，最多执行 100 步，42.8% 对应其原始距离搜索。目标跨度、预算和评测实现都需对齐。两张表无法单独证明模型退步。'],
+ '1-3':['预测对得多，和选得对有什么区别？','让未来编码接近真实结果，是逐条预测。给 63 个可选动作排顺序，是比较动作。很小的误差若刚好把第一和第二颠倒，选择就会变。'],
+ '1-4':['保留变化规律，还是保留行动机会？','LeWM 用动作预测塑造表示，VFS 直接把多项技能的估值当坐标。两个画面若只因光线不同，前者有可能继续记录变化，后者在技能不受影响时可以合并。'],
+ '1-5':['预测器什么时候才能帮到原策略？','能预演未来还得知道什么时候要介入，以及介入后哪种状态适合交还原策略。可以分别检查误报次数和纠偏动作质量。'],
+ '1-6':['给定动作，和给定策略差在哪？','动作串可以提前写死。策略却会读取每一个想象状态，决定下一步动作。预测误差也会改变它接下来做什么。'],
+ '1-7':['时间跨度来自哪里？','LeWM 在预测器里连续滚动动作块。CompPlan 直接学某套策略在随机跨度下会访问的状态分布，便于把上一段的不同落点交给下一段。'],
+ '1-8':['好表征是否自带好距离？','不一定。训练时学到的向量可以保留位置，却没有显式约束跨墙距离。冻结预测器只换代价，是把表示能力与距离规则分开的办法。'],
+ '2-3':['是候选里没有好动作，还是有却选不中？','模仿先验会改变搜索看见的候选，组内重排主要改变从候选里挑谁。先统计候选里有没有成功项，再看最终挑中了多少。'],
+ '2-4':['慢变化和技能价值，何时会意见相反？','触碰杯柄的一瞬间，画面可能只变一点，抓取成功的机会却突然很高。慢特征和能力向量对这一小段变化的敏感度值得分开检查。'],
+ '2-5':['规划和模仿，谁在主导？','PFI 让模仿成为规划的起点。Back on Track 平时把执行交给原策略，需要时才临时介入。两者使用规划器的频率、时机和计算代价都可能不同。'],
+ '2-6':['把模仿当建议，和把它当完整策略有何区别？','PFI 允许搜索改写模仿给出的动作。WMPA 比较多位控制器各自走一段的未来，再把当前执行权交给其中一位。'],
+ '2-7':['模仿能不能既做起点，又做规划的单位？','PFI 的搜索可以修改每个动作块。CompPlan 在策略层面拼接行为，按事先给定的切换概率搜索策略序列。两者的可选空间不同。'],
+ '2-8':['两篇都换了距离，改的是同一件事吗？','PFI 偏重时间上变化较慢的方向。NGC 在训练见过的状态上寻找可绕行的路径。比较时应固定编码器、候选和目标跨度，不能用不同表的成功率直接排名。'],
+ '3-4':['同一个“好”，相对于什么而言？','D-JEPA 问与这一组其他动作相比，哪一条更好。VFS 问从这里出发，每个已有技能分别能做多好。前者改变候选集合，后者改变技能集合。'],
+ '3-5':['局部重排的收益，能否延续到整场任务？','一次选对 25 步动作，与纠偏后交还原策略最终做成，是两个时间范围。共同可用的诊断是记录同一起点从失败到成功、从成功到失败各有多少。'],
+ '3-6':['比较未来时，到底让什么东西参选？','D-JEPA 排序固定动作段，WMPA 比较在想象轨迹里不断反馈的策略。把相同动作交给不同策略继续完成，能从两者之间提出一个独立问题。'],
+ '3-7':['比较一组候选，还是组合一串策略？','前者整合候选间的横向信息，后者估计多个阶段接续后的回报。候选多不代表能看得更远，时间长也不代表能分清前两名。'],
+ '3-8':['有了错误排序，先修什么？','若原因是隔墙距离失真，图上的度量可能直接修正。如果已经有合理的距离，决赛圈仍常颠倒，利用执行反馈校准相对排序更有针对性。'],
+ '4-5':['估计一种能力，能否指导一次救援？','对技能估值能描述什么局面对它有利。要做干预，还得区分一时绕路和真的失败，并验证纠偏后的净收益。'],
+ '4-6':['一张能力清单，和选一位执行者差在哪？','VFS 把各个技能自己的价值估计并排列给高层。WMPA 用同一套价值标准衡量不同策略想象出的未来，然后直接决定当前由谁执行。'],
+ '4-7':['现在能做什么，和做完之后能接什么？','VFS 提供面向当前技能库的状态表示。CompPlan 让第一段产生可能的落点，再接下一套策略。前者以能力为坐标，后者将未来分支组合起来。'],
+ '4-8':['同样可以到，为什么还要看谁来做？','近邻图说明相似状态之间可能存在一条短路。技能价值把特定执行者能否走通也算进去。数据里曾经存在的路，某位控制器未必走得通。'],
+ '5-6':['临时纠偏与主动换人，决定权在谁？','Back on Track 以一个原策略为主，规划器介入后要交还。WMPA 每轮可在策略库中重新选人。当后续执行者被外部指定时，这两种自由度都需要重新说明。'],
+ '5-7':['为什么干预动作短，后续效果却很长？','纠偏器要把局面推回原策略能完成的区域。组合规划显式预测不同策略交接后的分布。两者都提示检查交接后的表现，不能只盯着交接瞬间。'],
+ '5-8':['到目标的路线，和回到原策略熟悉区域的路线一样吗？','目标很近也可能卡在原策略不会处理的姿态。一个几何上合理的动作，仍可能让后半段更难。把两种评价放在同一批候选上才有可比性。'],
+ '6-7':['轮到谁，和整条接力顺序，差了几步？','WMPA 让多条策略各自试走后竞争当前执行权。CompPlan 把下一段的策略也放进当前候选。前者可以反复换人，后者显式比较换人次序。'],
+ '6-8':['共同的打分规则，需要未来状态还是整条路线？','WMPA 按共享价值给每个时刻评分，再取峰值。NGC 改变预测终点到目标的几何代价。比较前先把时间上的汇总与空间上的距离分开。'],
+ '7-8':['为什么平均地点和直线距离都可能把人带进墙里？','两条可行路线的平均位置可能落在墙中，两个真实位置的直线也可能穿墙。CompPlan 保留多种未来落点，NGC 沿数据邻域量距离，处理两种不同的近似。']
+}
+function comparePage(a,b){
+ const A=papers[a-1],C=papers[b-1],key=[a,b].sort((i,j)=>i-j).join('-'),[headline,comment]=contrasts[key]
+ const selector=(cur,tag)=>`<select aria-label="选择${tag==='a'?'左':'右'}侧论文" id="compare${tag}">${papers.map(p=>`<option value="${p.id}" ${cur===p.id?'selected':''}>${pad(p.id)}　${p.name} · ${p.nav}</option>`).join('')}</select>`
+ const presets=[['1-2','同一模型，不同分数'],['2-8','两种距离'],['3-5','局部与全程'],['4-6','表示与选择'],['6-7','切换与组合']]
+ const rows=[['研究问题',A.ask,C.ask],...['改了哪一步','拿到什么','怎么判断','交出什么','结论边界'].map((t,j)=>[t,A.cmp[j],C.cmp[j]]),['关键证据',A.cite,C.cite]]
+ return `<div class="eyebrow">交叉阅读　/　28 组对照</div><h1>两篇论文，哪里真正不同？</h1>
+ <div class="pills presets">${presets.map(([s,n])=>`<a href="#compare-${s}" class="chip ${s===key?'sel':''}">${n}</a>`).join('')}</div>
+ <div class="chooser">${selector(a,'a')}<button class="sq" data-do="swap" aria-label="互换左右两篇">⇄</button>${selector(b,'b')}</div>
+ <div class="insight"><h3>${headline}</h3><p>${comment}</p></div>
+ <div class="panel comparetable"><div class="cmp header"><b>同一问题</b>${[A,C].map(p=>`<a href="#p${p.id}">${p.name} ↗</a>`).join('')}</div>${rows.map(r=>'<div class="cmp"><b>'+r[0]+'</b><div>'+r[1]+'</div><div>'+r[2]+'</div></div>').join('')}</div>
+ <p class="caption space">对照的是每篇在流程里承担的作用。不同评测的成功率不能直接比较。</p>
+ <div class="pair references">${[A,C].map(p=>`<div><b>${p.name}　/　回原文验证</b><p>${p.where}</p><div class="links">${ext(...p.links[0])}<a class="link" href="#p${p.id}">读中文讲解 →</a></div></div>`).join('')}</div>
+ <div class="pagebuttons"><a class="action" href="#map">回到知识框架</a><a class="primary" href="#handoff">看接手者问题 →</a></div>`
+}
+
+const flow=[
+ ['看见','画面里，什么值得记住？','记录桌面、杯柄和推杆，还是只留下“从这里能做什么”？预测未来和帮助技能决策，会鼓励模型压缩出不同的信息。',[1,4]],
+ ['提议','有哪些动作可以试？','在一整片动作空间里盲目抽样，可能一条可行方案都找不到。让模仿策略先提建议，再围绕它搜，能改变候选的起点。',[2,3]],
+ ['预演','推完会变成什么样？','可以把动作分块，一步步猜未来的编码。也可以给定一套会看状态的策略，直接预测它在一段时间后可能到达哪些地方。',[1,7]],
+ ['打分','哪个未来更值得去？','从三个角度检查。目标距离能不能绕墙？最接近的几条候选排得准吗？在这个局面交给不同技能，成功机会还一样吗？',[8,3,4]],
+ ['执行','由谁完成剩下的事？','发现原策略失误，可以临时接管，也可以在多套策略中另选一位。若后续人选已被指定，能改变的只剩下前面那一步。',[5,6,7]]
+]
+let flowIndex=0
+function flowView(){
+ const f=flow[flowIndex]
+ el('chain').innerHTML='<div class="steps flowsteps">'+flow.map((r,i)=>`<button class="${i===flowIndex?'sel':''}" aria-pressed="${i===flowIndex}" data-flow="${i}"><small>0${i+1}</small>${r[0]}</button>`).join('')+'</div>'+
+ `<div class="stepbody"><h3>${f[1]}</h3><p>${f[2]}</p>${jumpLinks(f[3])}</div>`
+}
+function mapPage(){
+ const prompts=['为什么预测不必画图？为什么 96% 与 42.8% 不能直接比？','前 63 条的排序，能替前 4 条做担保吗？','如果增加一个新技能，原来的状态够用吗？','一次干预救了多少次，又打断了多少次？','选谁上场，和已知谁接手，分别能改什么？','为什么要预测多个可能的落点？','最近的目标，何时需要走最远的路？']
+ return `<div class="eyebrow">知识框架　/　7 天 · 8 篇 · 预计 4 小时 55 分</div><h1>从预测未来，到选择行动</h1><p class="lead">把世界模型想成一次脑内预演。即使下一步猜得分毫不差，机器人还得知道，哪一种未来更适合接下来要做的事。</p>
+ <div class="block article"><h3>点开五个环节，看每篇改在哪里</h3><div id="chain"></div>
+ <div class="loopback">↶　执行一小段后，重新观察，再走一轮。</div></div>
+ <div class="block"><div class="overline">三条研究线</div><h2>同一个问题，分三层看</h2><div class="triad">
+ ${[['A','决策','动作怎么选？','好的评价要帮助选对第一名。换候选、评分和接手者，分别会改变什么？',3,5],['B','表征','状态该记什么？','在照片、预测编码和技能价值之间，哪些信息会影响下一步？',1,4],['C','技能','后半程怎么接？','是临时帮忙、重新选人，还是从一开始就把多段组合起来？',6,7]].map(([letter,name,question,copy,a,b])=>`<a href="#compare-${a}-${b}" class="panel"><b>${letter}　${name}</b><h3>${question}</h3><p>${copy}</p><span>对照 ${pad(a)} 与 ${pad(b)} →</span></a>`).join('')}</div></div>
+ <div class="block"><div class="overline">第一周　/　可跳读</div><h2>每天带走一个能复述的答案</h2><p class="subtle">时间包含回原文查图表。只想抓住主线，可以先读 01、03、04，再看接手者示例。</p><div class="days">${prompts.map((t,i)=>{const chapters=papers.filter(p=>p.day===i+1);return `<div class="day"><div><b>第 ${i+1} 天</b><small>${chapters.reduce((s,p)=>s+p.min,0)} 分钟</small></div><div><h4>${t}</h4>${jumpLinks(chapters.map(p=>p.id))}</div><span class="mini">${chapters.every(p=>state.done[p.id])?'✓ 已读完':''}</span></div>`}).join('')}</div></div>
+ <div class="pagebuttons"><a class="action" href="#p1">从第一篇开始</a><a class="primary" href="#handoff">试一试接手者问题 →</a></div>`
+}
+
+const further=[
+ ['技能与动作','Skill-JEPA','为什么随机抽到的推法，总像没练过？','一段真实动作 → 结合当前状态压成技能向量 → 规划器在技能空间采样 → 解码执行。','普通搜索从高斯分布里抽动作，但示范里的动作有强烈的状态依赖。作者用条件变分自编码器让短动作的编码贴近规划器的采样分布，世界模型也直接预测技能产生的结果。','对照 PFI。一个改变搜索的坐标，一个给出更好的初始动作。这里的技能可以很短，尚不能直接当成“开柜门”这样的有名技能。','2611.26825','tcouso/Skill-JEPA',2],
+ ['技能与动作','BOSS','上一段已经成功，下一段怎么还会失败？','单项技能基线 → 改变与前提无关的场景因素 → 再测单项与接续表现。','想象把红杯放下，再去开抽屉。杯子没挡住抽屉，视觉策略却没见过桌上多了红杯的画面。BOSS 在 LIBERO 上用 44 项单技能操作，检查前序技能改变观测后出现的问题。','对照 VFS。要区分物理上已经不能完成，还是仍能完成、现有视觉控制器却不适应。两者对应不同的研究贡献。','2502.15679','Boss-Benchmark/BOSS',4],
+ ['长任务规划','SAGE','远处的目标，如何指导眼前十几步？','当前与目标 → 先猜指定时长后的子目标 → 按子目标提候选 → 冻结模型评价并改进。','一次搜遍所有动作很难。先猜一个眼下有希望到达的中间状态，再围绕它生成动作，使候选与评价有共同的参照。不同跨度的子目标兼顾局部控制与长期进度。','对照 PFI。候选的先验来自哪里？一个直接借用示范推法，一个先产生分阶段的目标，再提出行动。','2607.17973','PKU-ML/SAGE',2],
+ ['长任务规划','FCP','要选下一个落脚点，为什么先想更远？','生成后面几个关键状态 → 暂时固定这些远景 → 求下一个子目标 → 世界模型选局部动作。','拿起杯子以后还要放进柜子，抓住杯子的哪一面可能早就重要。FCP 用后续稀疏状态作为上下文，再单独生成眼前的子目标。执行后，重新看画面并更新两阶段。','对照 SAGE 时先看子目标怎么生成。再读真实未来与生成未来的训练对照，别误以为测试时系统能偷看后续录像。','2612.18243','TexasOmertosa/FCP',7],
+ ['长任务规划','H-JEPA','预测越远，是否越应该舍弃细节？','近处的表征 → 更慢的上层表征 → 上层给路标 → 下层找动作。','每层用自己的表征向不同的未来跨度做预测。上层可以忽略快速又难预测的扰动，保留较慢的变化。需要验证上层表征和分段规划各自带来多少收益。','对照 CompPlan。一个让多层预测器给下层设目标，另一个在策略执行一段后的状态分布上做组合。','2610.06805','kevinghst/H-JEPA',7],
+ ['智能体与可达性','Preplay','两张图相邻，拿得出走过去的动作吗？','逆动力学建议动作 → 冻结的正向模型预演 → 校验转移 → 沿图规划。','用训练轨迹拼路线时，不能只看状态距离。先让一个小模型猜出连接两点的动作，再让现有世界模型检查能否走到。这个检验还可以帮助重新规划绕路。','对照 NGC。图的边来自几何邻近还是来自可执行性检验？模型验证仍有误差，不能替代环境里的真实执行。','2612.21260','Zihan-Zoe/PreplayWM',8],
+ ['智能体与可达性','SURVEYOR','什么时候值得重想，什么时候沿用旧计划？','草拟一串子目标 → 对照实际进展 → 一致就沿用 → 能直达时跳过分解。','每一步都重新分解目标可能浪费代价。它用已到达的表征判断旧路标是否可信，再用预测判断执行器是否已经能直接完成。','对照 Back on Track。前者决定是否继续分解计划，后者决定是否暂时接管执行。两者都要检查触发动作的时机和开销。','2612.28989','ssrhaso/surveyor',5],
+ ['智能体与可达性','RoboJEPA','扩大训练规模后，该看哪种误差？','多种机器人数据 → 训练动作条件预测器 → 测量多步想象误差 → 对照机器人规划表现。','作者在覆盖 12 种机器人形态的数据上研究算力、预测误差与规划能力的关系。先看同一套方法扩大规模时的趋势，再看下游机器人任务是否同步改善。','对照 D-JEPA。跨模型的总体误差趋势很有用，同一模型在一个起点分辨最好的几条动作仍是另一个问题。','2610.10515','facebookresearch/robo_jepa',3]
+]
+let group=0
+function furtherView(){
+ const groups=['全部','技能与动作','长任务规划','智能体与可达性']
+ el('extensions').innerHTML=pills(groups,group,'group')+'<div class="extensions">'+further.map(([label,name,title,steps,intro,reflect,link,repo,p],i)=>group&&label!==groups[group]?'':`<details class="expand"><summary><div><span class="eyebrow">${label}　/　${name}　·　${'20'+link.slice(0,2)+'.'+link.slice(2,4)}</span><h3>${title}</h3></div></summary><div class="essay"><p>${intro}</p><div class="route">${steps}</div><p>${reflect}</p><div class="links">${ext('原文','https://arxiv.org/abs/'+link)}${ext('代码','https://github.com/'+repo)}<a class="link" href="#p${p}">回看 ${papers[p-1].name} →</a></div></div></details>`).join('')+'</div>'
+}
+function morePage(){return `<div class="eyebrow">延伸阅读　/　8 张选读卡</div><h1>从一个问题，找到下一篇</h1><p class="lead">想研究技能衔接，先看 BOSS。想让世界模型直接帮助智能体决定是否重规划，先看 SURVEYOR。点开问题就能看到方法、对照和代码。</p>
+ <div id="extensions"></div><div class="block article"><h3>还有一个需要认真区分的近邻</h3><p>${ext('HandoffSelect 预印本','https://arxiv.org/abs/2612.05107')} 已经用世界模型预览不同上游技能会给下一技能留下什么局面。因此，“考虑后续技能”这一想法本身已有相近工作。尚未核实公开实现，此处只标出选题重合点。</p><div class="research"><h4>可以继续追问的差别</h4><p>固定同一批候选和剩余时间，让每个候选分别交给多位预先指定的接手者。多大比例的局面必须知道身份才选得好？预测表征能把这些局面辨认出来吗？这是待验证的研究问题。</p></div></div>
+ <div class="pagebuttons"><a class="action" href="#handoff">回到接手者示例</a><a class="primary" href="#map">回看知识框架 →</a></div>`}
+
+
+const featureMap={}, fState={}
+function tableR(head,rows,styl=''){
+ return '<div class="tableR '+styl+'"><table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function explainBox(heading,line,html,aside='',real=false){
+ return '<figure class="learnFig panel"><div class="figtop"><b>'+heading+'</b><span class="tag '+(real?'':'example')+'">'+line+'</span></div><div class="figcore">'+html+'</div>'+(aside?'<figcaption class="figbottom"><div>'+aside+'</div></figcaption>':'')+'</figure>'
+}
+function toggleR(k,labels,n){
+ return '<div class="pills">'+labels.map((v,i)=>'<button data-viz="'+k+'" data-n="'+i+'" aria-pressed="'+(n===i)+'" class="'+(n===i?'sel':'')+'">'+v+'</button>').join('')+'</div>'
+}
+function renderR(k,n,keep=false){
+ const target=el('lab-'+k)
+ const opened=target.querySelector('details[open]')
+ fState[k]=n;target.innerHTML=featureMap[k](n)
+ if(opened&&target.querySelector('details'))target.querySelector('details').open=true
+ if(keep)target.querySelector('button[aria-pressed="true"]')?.focus({preventScroll:true})
+}
+function initFeatures(){
+ document.querySelectorAll('[data-lab]').forEach(t=>{let k=t.dataset.lab;renderR(k,0)})
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-viz]');if(btn)renderR(btn.dataset.viz,+btn.dataset.n,true)
+})
+const diagram=(routes)=>'<div class="rails">'+routes.map(([name,...cs])=>'<div class="rail"><b>'+name+'</b><div>'+cs.map(x=>'<span>'+x+'</span>').join('<i>→</i>')+'</div></div>').join('')+'</div>'
+featureMap.teach=()=>explainBox('把同一段录像沿两条路读','依据原文图 1 简化',diagram([['先猜','此刻照片','编码 E','带上动作','预测 ẑ′'],['再核对','真实下一帧','同一个 E','目标 z′']]),'训练时让两个结果相近。对照两条路线，找一找哪一端也会跟着误差一起改变。')
+featureMap.projection=(n=0)=>{
+ const angle=fState.angle??0
+ return explainBox('旋转观察的方向，寻找丢掉的那一维','几何示意 · 可拖动',
+ toggleR('projection',['两维重复','全都相同','两维有变化'],n)+
+ '<div class="projgrid"><div id="pointCloud">'+projection(n,angle)+'</div><div><b>在所选方向上的投影</b><div id="shadows">'+spreadR(n,angle)+'</div><label class="range">转动角度 <input id="turnAxis" type="range" min="-90" max="90" step="1" value="'+angle+'"><b id="angvalue">'+angle+'°</b></label><div class="row"><button class="action" data-angle="0">看横轴</button><button class="action" data-angle="-45">转到 −45°</button></div></div></div>',
+ ['先点「转到 −45°」。横纵坐标看起来都在变，投影却全部重合。保持角度，再换到「两维有变化」。','任何方向上的点都重合。这是直接把每张图写成同一个向量的极端情况。','多个方向上都能看到变化。点云只演示分散程度，实际的正态性检验还关心投影的形状。'][n])
+}
+function projData(n,a){
+ const rad=a*Math.PI/180,u=Math.cos(rad),v=Math.sin(rad)
+ const pts=Array.from({length:35},(_,i)=>{
+  let x=(i-17)*3.72,y=x
+  if(n===1)x=y=0
+  if(n===2){const r=Math.sqrt(-2*Math.log((i+.6)/35))*30,t=i*2.39996;x=r*Math.cos(t);y=r*Math.sin(t)}
+  return {x,y,t:x*u+y*v}
+ })
+ return {pts,u,v}
+}
+function projection(n,a){
+ const {pts,u,v}=projData(n,a),hx=130+111*u,hy=119-111*v
+ return vsvg('260 238','点云、投影方向和交到轴上的垂线',
+ '<rect x="0" y="0" width="260" height="238" fill="#f2f6f3" rx="11"/><path d="M12 119H248M130 10V228" stroke="#b5c5c3" stroke-dasharray="4 3"/>'+
+ pts.filter((p,i)=>i%3===0).map(({x,y,t})=>'<line x1="'+(130+x)+'" y1="'+(119-y)+'" x2="'+(130+t*u)+'" y2="'+(119-t*v)+'" stroke="#a7b6be" stroke-width="1"/>').join('')+
+ '<path d="M'+(260-hx)+' '+(238-hy)+'L'+hx+' '+hy+'" stroke="'+P+'" stroke-width="2"/>'+
+ pts.map(({x,y})=>point(130+x,119-y,B,3.3)).join('')+pts.map(({t})=>point(130+t*u,119-t*v,O,2)).join('')+
+ '<path d="M-9 -5L1 0L-9 5Z" fill="'+P+'" transform="translate('+hx+' '+hy+') rotate('+(-a)+')"/>')
+}
+function spreadR(n,a){
+ const {pts}=projData(n,a),t=pts.map(p=>p.t),mean=t.reduce((a,b)=>a+b)/t.length,sd=Math.sqrt(t.reduce((s,z)=>s+(z-mean)**2,0)/t.length)/35
+ return vsvg('278 61','投影值沿轴的位置','<path d="M8 34H270" stroke="#adc4bd" stroke-width="2"/>'+t.map(x=>point(139+x*1.28,34,O,3)).join(''))+'<div class="ministat">投影标准差 <b>'+sd.toFixed(2)+'</b></div>'
+}
+function updateAngle(a){
+ const n=fState.projection
+ fState.angle=a;el('angvalue').textContent=a+'°';el('turnAxis').value=a
+ el('pointCloud').innerHTML=projection(n,a);el('shadows').innerHTML=spreadR(n,a)
+}
+document.addEventListener('input',e=>{if(e.target.id==='turnAxis')updateAngle(+e.target.value)})
+document.addEventListener('click',e=>{const b=e.target.closest('[data-angle]');if(b)updateAngle(+b.dataset.angle)})
+featureMap.oracle=n=>explainBox('同一个双块任务，允许你做几次决定？','作者数据 · cube-double-play',
+ '<div class="levels">'+[['36','整个数据集固定一位'],['57','每局看完结果再挑一位'],['69','在一局中多次选择']].map(([v,l],i)=>'<button class="'+(n===i?'levsel':'')+'" data-viz="oracle" data-n="'+i+'" aria-pressed="'+(n===i)+'"><strong>'+v+'<small>%</small></strong><span>'+l+'</span></button>').join('')+'</div>',
+ ['先找出平均成绩最高的一套，再让它负责所有局面。点中间的 57%，给它开局预知结果的特权。','只要有任一选手单独跑完全程能赢，这局就算赢。仍有 43% 的局面，六人各自从头做到尾全都失败。','允许交接，平均成功率比逐局事后挑人高 12 个百分点。即便不看真实未来，也可以拼出任何一人独立执行时都做不出的轨迹。'][n],true)
+featureMap.branches=()=>explainBox('只看同一个策略的两条想象分支','抓积木 · 教学示意',diagram([
+ ['模型一','伸手','预测已接触','根据接触调整','提起'],
+ ['模型二','伸手','预测留有缝隙','根据缝隙调整','前伸']
+ ]),'只换动力学模型，第二个动作就可能不同。原文是六套策略各走三条分支，产生十八条想象轨迹。')
+featureMap.commit=n=>{
+ const cells=[[5,5,69,3,38,3],[1,1,63,4,147,3.9],[5,1,65,4,107,15.5],[10,1,64,3,90,27.6],[10,5,75,3,30,5.9],[10,10,73,4,19,2.9]]
+ const [k,c,success,ci,sw,time]=cells[n]
+ let track='<div class="ticktrack">'+Array.from({length:10},(_,i)=>'<span class="'+(i<c?'execute':i<k?'imagine':'')+'">'+(i+1)+'</span>').join('')+'</div>'
+ return explainBox('预演 k 步，真实执行 c 步','作者数据 · 附录表 3',toggleR('commit',cells.map(([k,c])=>'看 '+k+' 走 '+c),n)+track+
+ '<div class="caption">深绿表示承诺执行，浅绿表示只预演。第 '+c+' 步结束后重新选择。</div>'+
+ '<div class="measure"><div><b>'+success+' ± '+ci+'%</b>成功率</div><div><b>'+sw+' 次</b>每局平均换人</div><div><b>'+time.toFixed(1)+' 毫秒</b>每步延迟</div></div>',
+ '平均每个真实步需要 <strong>'+18*k/c+' 次</strong>动力学计算。'+(k===c?'每步计算量相同，真实决策的间隔仍会变化。':'预演跨度大于执行长度。更频繁地重新想象，平均开销会更大。')+' 数值来自双块 play，± 为作者报告的 95% 区间半宽。',true)
+}
+featureMap.rights=()=>tableR(['问题','提前给定什么','允许改变什么'],[
+ ['WMPA','现有策略库','谁来执行眼下这一段'],
+ ['CompPlan','可组合的策略','首个动作和策略序列，切换概率预设'],
+ ['我们的假设','已经指定的接手者','交给它之前做哪段动作']])
+
+featureMap.slow=n=>{
+ const beta=[0,1,2][n],x=1*Math.pow(4,beta)+4,y=4*Math.pow(4,beta)
+ return explainBox('只改慢方向的权重，推法会换吗？','自设二维例子 · 非论文成绩',toggleR('slow',['β = 0','β = 1','β = 2'],n)+
+ tableR(['候选','慢方向的差','快方向的差','总代价'],[['甲','1','2',x],['乙','2','0',y]])+
+ '<p class="explain">假定慢方向 λ = 0.25，快方向 λ = 1。慢方向权重变为 '+Math.pow(4,beta)+'，快方向保持 1。以甲为例，1² × '+Math.pow(4,beta)+' ＋ 2² × 1 ＝ '+x+'。</p>',
+ '代价小的更好。此刻选择 <strong>'+(x<y?'甲':'乙')+'</strong>。'+(n?'甲在快速变化的方向上有偏差，换来慢方向更接近目标。':'乙在快速变化的方向上恰好对齐，因此总分占优。'))
+}
+featureMap.rounds=n=>{
+ const vals=[[42.8,52.8,60.6,77.6,79.6,81.4,84.6],[28.6,36.2,50.4,62,66,69,70.8],[12.2,20.6,37.6,46.2,52.2,58,59.4]],i=[2,0,1][n],arr=vals[i],gain=arr.map((v,j)=>j?(v-arr[j-1]).toFixed(1):'')
+ return explainBox('每次读相邻两行，找出收益从哪一步出现','作者数据 · 表 2',toggleR('rounds',['跨轨迹','同轨迹','扰动 3 步'],n)+
+ '<div class="deltaBars">'+['原始距离搜索','换成慢特征','加模仿起点','执行数据 1 轮','累计 3 轮','第 4 轮更新先验','累计 9 轮'].map((name,j)=>'<div><span>'+name+'</span><div class="rtrack"><i style="width:'+arr[j]+'%"></i></div><b>'+arr[j].toFixed(1)+'%</b><em>'+(j?'+'+gain[j]:'—')+'</em></div>').join('')+'</div>',
+ '末列是本行比上一行增加的百分点。相同评测条件下，原始先验直接执行为 <strong>'+[70.2,29.4,8][i].toFixed(1)+'%</strong>，九轮后的先验直接执行为 <strong>'+[67.6,25.6,6.6][i].toFixed(1)+'%</strong>。',true)
+}
+featureMap.swaprank=n=>{
+ const k=[4,8,16,32,63][n],r=1-12/(k*(k*k-1))
+ return explainBox('只交换前两名，给名单加一些陪跑者','数学反例 · 无并列',toggleR('swaprank',[4,8,16,32,63].map(x=>x+' 条'),n)+
+ '<div class="rankdots">'+Array.from({length:k},(_,j)=>'<i class="'+(j===0?'bad':j===1?'good':'')+'">'+(j===0?2:j===1?1:j+1)+'</i>').join('')+'</div><div class="rankresult"><span>整体秩相关 <b>'+r.toFixed(5)+'</b></span><span>第一名 <b class="badtext">选错</b></span></div>',
+ '格内数字是真实名次，按模型偏好的顺序排列。橙色的动作总被选中，真正能成功的绿色动作仍在第二位。')
+}
+featureMap.bound=n=>{
+ const b=[.35,.65][n]
+ return explainBox('每条动作最多改 0.2，名次翻得过来吗？','按式 1 构造',toggleR('bound',['两条接近','两条相差很远'],n)+
+ tableR(['动作','初始代价','允许的最低值','允许的最高值'],[['甲','0.10','−0.10','0.30'],['乙',b.toFixed(2),(b-.2).toFixed(2),(b+.2).toFixed(2)]])+ '<p class="explain">表中是修正范围的理论边界，代价越小越好。</p>',
+ n?'让甲变差、乙变好，两边各尽最大努力仍追不上。初始差超过 0.4，顺序受保护。':'若甲加 0.15，乙减 0.15，代价变成 0.25 和 0.20。乙反超。')
+}
+featureMap.modules=()=>explainBox('把最终系统拆开看','作者数据 · 同一批 256 个起点',tableR(['怎么选','成功局数','成功率'],[['TD-JEPA','197','76.95%'],['LeWM','214','83.59%'],['单独调整预测器','204','79.69%'],['单独用候选关系','223','87.11%'],['校准后组合','225','87.89%']]),'附录表 9。每一行都从同一批备选动作里挑，先比较 214、223 和 225。',true)
+
+featureMap.keydoor=n=>explainBox('你会先走到门口，还是先去拿钥匙？','虚构估值 · 三项技能',toggleR('keydoor',['还在原地','先去门口','先取钥匙'],n)+meters(['走到门口','拿到钥匙','解锁开门'].map((k,i)=>[k,[[.98,.65,.02],[1,.53,.02],[.9,1,.88]][n][i]]),2,'',1,2),
+ ['最容易的是到门口，真正限制进展的是绿色的开门能力。','到门口成功了，开锁的机会仍然很低。','钥匙到手，开门的估值从 0.02 变成 0.88。调用一项技能，另一项技能的机会变了。'][n])
+featureMap.vfcompare=()=>tableR(['对照项','LeWM','VFS 的模型规划'],[['当前状态','画面编码','各技能的价值向量'],['给出的条件','一段动作','一项闭环技能'],['预测目标','下一画面的编码','执行后的整张清单'],['一步多长','设定长度的动作块','技能运行至终止或时限'],['终点与谁比','目标图编码','目标状态的能力向量']])
+featureMap.vfsresults=n=>explainBox('三张表在验证不同问题','论文原表 1–3',toggleR('vfsresults',['迷宫内训练','跨环境','模拟机械臂'],n)+[
+ tableR(['表征','两房间','六房间','十房间'],[['原始观测','64%','42%','29%'],['VAE','79%','58%','49%'],['CURL','82%','63%','43%'],['VFS','98%','83%','77%']]),
+ tableR(['表征','四房间','十房间'],[['原始观测','15%','3%'],['自编码器','41%','23%'],['CURL','27%','7%'],['VFS','87%','67%'],['在目标环境训练的参照','92%','77%']]),
+ tableR(['表征','五件物品','十件物品'],[['原始图像','25%','10%'],['VAE','60%','30%'],['CPC','65%','40%'],['VFS','100%','80%'],['仿真器状态','100%','85%']])
+ ][n],['MultiRoom 内训练。另一个任务 KeyCorridor 的三房间设置，CURL 为 83%，VFS 为 82%。','在 KeyCorridor 训练后迁移到 MultiRoom。最后一行给出在目标环境重新训练的参照。','高层分别向前规划 7 或 15 项技能。两个设置分别有 20 次测试。'][n],true)
+
+featureMap.handover=()=>explainBox('观察控制权的去向','按论文图 1 重绘',diagram([['未触发','读取状态','检查原策略前景','继续原动作'],['已触发','读取原动作','预演邻近改法','短暂纠偏','重新检查']]),'两条路线最后都会回到监控器。换一种纠偏动作，也可能让之后的触发时刻随之改变。')
+featureMap.alarm=n=>{
+ const t=[20,60,90][n],th=1/(1+Math.exp((t-60)/10)),vals=[.17,.31,.42],avg=.3
+ const curve=Array.from({length:121},(_,j)=>[40+3*j,138-112/(1+Math.exp((j-60)/10))])
+ return explainBox('同样的三帧，早一点和晚一点','论文门槛公式 · 虚构观测',toggleR('alarm',['第 20 帧','第 60 帧','第 90 帧'],n)+
+ '<div class="twofig"><div>'+vsvg('425 173','深绿线是逐渐降低的阈值，橙点是三帧均值',
+ '<path d="M40 22V138H402" stroke="#acc3b9" fill="none"/><polyline fill="none" stroke="'+P+'" stroke-width="3" points="'+curve.map(v=>v.join(',')).join(' ')+'"/><path d="M'+(40+3*t)+' 18V138" stroke="'+O+'" stroke-dasharray="4 3"/>'+
+ point(40+3*t,138-avg*112,O)+[0,30,60,90,120].map(x=>lbl(40+x*3,160,x+'帧',P,13)).join('')+[0,.5,1].map(x=>lbl(21,143-x*112,x,'#576e73',13)).join(''))+'</div><div class="explain">三帧估值为 '+vals.join('、')+'<br>平均值 <b>0.300</b>　门槛 <b>'+th.toFixed(3)+'</b><p class="outsize">'+(avg>th?'触发纠偏':'原策略继续')+'</p></div></div>',
+ '绿线表示门槛，橙点表示教学样本。三帧均值严格高于门槛才触发。横轴为帧数，图中只画出值为正的区域。')
+}
+featureMap.accumulate=()=>explainBox('最后更好，还是一路更好？','三步假设 · 代价越小越好',tableR(['纠偏路线','第 1 步','第 2 步','第 3 步','总和'],[['甲','0.9','0.8','−0.8','0.9'],['乙','0.1','−0.2','−0.4','−0.5']]),'只看末步，甲胜出。按论文式 3 累加，乙胜出。原文在想象轨迹上用的是估计器均值。')
+featureMap.monitorAblate=()=>explainBox('只改监控器会怎样？','表 IV · 四项任务子集',meters([['完整方法',82.3],['固定门槛',73.8],['只用一个网络',74],['不平滑',78]],0),'这里每项测 100 次，仅比较这四行。上面的十项任务主表每项测 300 次，不宜跨表相减。',true)
+
+featureMap.discount=n=>{
+ const g=[.5,.8,.9][n],a=1-g,pr=[a,a*g,a*g*g,g*g*g],t=x=>x.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')
+ return explainBox('换个折扣，两种算法还会相等吗？','式 1 的数字示例',toggleR('discount',['γ = 0.5','γ = 0.8','γ = 0.9'],n)+
+ tableR(['哪一帧','当步奖励','被抽中的概率','概率 × 奖励'],[0,1,2,3].map(i=>[['第 1 步','第 2 步','第 3 步','之后所有步'][i],[0,1,2,0][i],t(pr[i]),t(pr[i]*[0,1,2,0][i])]))+
+ '<p class="explain">整段加权相加　'+g+' × 1 ＋ '+g+'² × 2 ＝ <b>'+t(g+2*g*g)+'</b></p>',
+ '随机一帧的期望奖励是 '+t(pr[1]+2*pr[2])+'。再乘回 '+t(1/a)+'，得到 <strong>'+t(g+2*g*g)+'</strong>。')
+}
+featureMap.fork=n=>{
+ const route=n?'<path class="trace" pathLength="1" d="M40 108L150 39H260L360 106M40 108L150 176H260L360 106" stroke="'+P+'" stroke-width="3.5" fill="none"/>':'<path d="M40 108H360" fill="none" stroke="'+O+'" stroke-width="3" stroke-dasharray="6 4"/>'
+ const draw=vsvg('400 214','两条路线绕过中央障碍，平均位置在墙内','<rect x="165" y="64" width="65" height="86" fill="#59727c" rx="6"/>'+route+point(40,108,B,7)+point(360,106,P,7)+point(196,39,B)+point(196,176,B)+lbl(40,133,'起点')+lbl(360,132,'目标')+lbl(196,23,'上方交接',B)+lbl(196,201,'下方交接',B)+(n?lbl(197,113,'墙','white'):point(196,108,'#ffb472',7)+lbl(197,92,'均值','white')))
+ return explainBox('给下一位一个平均位置，会发生什么？','两条等概率路线 · 示意',toggleR('fork',['先取平均位置','保留两个分支'],n)+'<div class="twofig">'+draw+'<p class="explain">'+(n?'假如乙在上方有 90% 机会完成，在下方只有 10%，综合成功率是 50%。':'把两个可行交接点取平均，得到一个落在障碍物里的点。')+'</p></div>')
+}
+featureMap.anchors=n=>{
+ const paths=[['甲 → 丙',.3,8,.2],['甲 → 丁',.3,7.5,.8],['乙 → 丙',1,6.8,.2],['乙 → 丁',1,4.5,.8]]
+ return explainBox('两端各留两个接口，哪条路最便宜？','简化算例 · 单位任意',toggleR('anchors',['只看最近接口','所有搭配一起比'],n)+tableR(['入口 → 出口','进入','图内','离开','总计'],paths.slice(0,n?4:1).map(([label,a,b,c])=>[label,a,b,c,(a+b+c).toFixed(1)])),
+ n?'选择乙和丁。进入与离开虽然多花了 1.3，图内却省下 3.5。总长度从 8.5 降为 6.3。':'两端各自选最近，只会尝试甲和丙。点「所有搭配一起比」，检查局部最省的一对是否全程也最省。')
+}
+featureMap.truth=n=>{
+ const r=[[24,19,94,100],[31,38,50,74],[43,58,61,84],[14,13,28,36]][n]
+ return explainBox('横着换预测器，竖着换终点代价','作者数据 · 表 2',toggleR('truth',['两室 75 步','方块 100 步','推块 50 步','推块 100 步'],n)+
+ tableR(['终点代价','模型预测终点','仿真给真实终点'],[['原始直线距离',r[0]+'%',r[1]+'%'],['图上距离',r[2]+'%',r[3]+'%']],'truthgrid')+
+ '<div class="measure twins"><div><b>+'+(r[3]-r[1])+' 个百分点</b>拿到真实终点后，改用图上距离</div><div><b>+'+(r[3]-r[2])+' 个百分点</b>保持图上距离，改用真实终点</div></div>',
+ ['预测器即便完全准确，原始距离仍然常常选错。','几何和预测两处限制都很明显，改完一处还有另一处。','两个方向都能带来约二十多个百分点的增益，不能只归因于一个组件。','图上距离下换成真实终点，差值的 95% 区间为 −2 到 +18 个百分点，尚不能断言这一项收益稳定。'][n]+' 表 2 样本少于表 1。',true)
+}
+
+let skim=false
+const glance={
+ 1:['防坍塌是训练目标的一半。另一半才是预测下一个表征。','训练时，一段录像给两个答案，预测器要去猜下一帧的编码。部署时，目标图给出希望到达的编码，搜索器再去找动作。','同一个角度，换个读出网络就能从 0.902 提到 0.990 的相关系数。能把角度读出来，仍需验证动作排序里有没有用到它。'],
+ 2:['模仿先提案，搜索再修改。越偏离练过的路线，这种分工越值得检查。','先验决定从哪找，慢特征代价让远处的差别看得清，执行数据专门纠正搜索最容易挑中的错误。','同一跨轨迹设置里，20.6% 到 37.6% 只换搜索起点。到 59.4% 还用了多轮实际执行数据。'],
+ 3:['先把排名靠后的容易题去掉，看看模型是否真能挑出要执行的那个动作。','将同一起点的整批动作放在一起比较，保留各模型的目标偏差和相对名次。用执行标签监督集合内的有限修正。','相同的 256 个起点，关系分支单独成功 223 次，完整组合 225 次。回到成对结果，完整系统比 LeWM 救回 19 局、失去 8 局。'],
+ 4:['一张图可以写成“从这里，每项技能能做到什么程度”。','让高层挑技能有两条路。可以直接学哪个技能对整场有用，也可以预测做完这个技能后，整张能力清单会怎样变化。','十物品重排，VFS 成功 16/20，使用仿真器状态是 17/20。只相差一局，样本量很重要。'],
+ 5:['预估原策略自己能否恢复，这件事既可以决定何时帮忙，也可以指导往哪儿帮。','过去三帧的平滑分数决定要不要接管。对每种纠偏动作，累加想象轨迹的进度代价。执行前几步后把控制还回去。','3,000 对起点里，369 次救回和 102 次误伤同时发生。任务 2 的误伤次数超过救回，整体增益并不普遍。'],
+ 6:['每局开头选一个人跑到底，和在局内反复换人，可以实现的行为不同。','六套冻结策略各自在三个模型里闭环试走。用共享标准给不同人的后果打分，先在同一时刻平均，再沿时间取峰值。','双块任务里，最强固定策略 36%，看完结果再挑一位 57%，允许中途交接 69%。关键差别是决策权限。'],
+ 7:['把每一步的折扣权重归一化，就能用随机未来状态上的期望奖励算回折扣回报。','在预设的切换概率下，搜索首个动作和一串目标条件策略。前段的多种落点成为后一段的起点。','模型在平均跨度 200 步时分布更准，规划实际常用 50 到 100 步。换模型前先问规划器会用到哪部分提升。'],
+ 8:['编码里仍有位置，直线距离却可能跨过整堵墙。局部可靠的距离可以拼成一条绕行路径。','离线连接互为近邻的样本。在线把候选终点和目标接入图，比较“进入＋沿图走＋离开”。搜索器继续负责产生动作。','两室 75 步，仿真器提供真实终点时，原始距离 19%，图上距离 100%。这个对照最能分离预测和评价。']
+}
+const mapsR={
+ 1:[['学习','画面和动作','猜下一个编码','对照真实编码','约束分布'],['使用','抽取推法','连续预演','比较目标','执行再观察']],
+ 2:[['一次搜索','模仿给初始值','预测候选终点','慢特征计分'],['一轮改进','执行选中动作','收集偏差','更新预测与先验']],
+ 3:[['从左到右','相同的动作集合','各模型预演','组内排序','选一条'],['训练监督','逐条执行','标记哪些成功','校准排序']],
+ 4:[['高层控制','画面','各项技能估值','按总任务挑技能'],['世界模型','能力清单与技能','预测新清单','比较目标清单']],
+ 5:[['平时','看到状态','估计原策略前景','按时间门槛判断'],['告警后','预演改法','累加代价','执行一段','归还']],
+ 6:[['想象','相同起点','每人各自行动','在想象状态里再反应'],['决定','共同标准打分','选一位','执行 c 步','再次仲裁']],
+ 7:[['提出','当前状态','采样路标','得到策略序列'],['筛选','跨步预测','按交接点续推','组合回报','执行']],
+ 8:[['离线','编码训练图像','互近邻连图','预计算路程'],['在线','预演终点','接入附近节点','取最小总代价']]
+}
+const inkR=s=>s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+function parsePaper(text){
+ const [title,deck,...rest]=text.trim().split('\n'),sections=[]
+ for(let line of rest){
+  if(!line.trim())continue
+  if(line.startsWith('::')){const [label,h]=line.slice(2).split('|');sections.push({label,h,parts:[]})}
+  else sections[sections.length-1].parts.push(line)
+ }
+ return {title,deck,sections}
+}
+const reads=lessons.map(parsePaper)
+function authorChart(p){
+ const highlight=p.id===1?0:p.rows.length-1
+ return '<figure class="learnFig panel evi"><div class="row between"><b>'+p.plot+'</b><span class="tag">作者数据</span></div>'+meters(p.rows,highlight,'%',100,p.id===3?2:1)+'<p class="caption">'+p.cite+'</p></figure>'
+}
+function elementR(s,p){
+ let t=inkR(s.slice(1)),url=p.id===7?p.links[1][1]:p.id===4?'https://arxiv.org/pdf/2111.03189':p.links[0][1]
+ if(s==='@demo')return '<figure id="demo" class="panel"></figure>'
+ if(s==='@evidence')return authorChart(p)
+ if(s[0]==='@')return '<div id="lab-'+t+'" data-lab="'+t+'"></div>'
+ if(s[0]==='!')return '<h3>'+t+'</h3>'
+ if(s[0]==='=')return '<div class="formulaR">'+t+'</div>'
+ if(s[0]==='>')return '<aside class="readingNote">'+t+'</aside>'
+ if(s[0]==='~')return '<div class="inlinecite">'+ext('回原文',url)+'<span>'+t+'</span></div>'
+ return '<p>'+inkR(s)+'</p>'
+}
+function longStory(p,r){
+ return r.sections.map(({label,h,parts},k)=>`<section class="longsec" id="topic${k}"><div class="rubric"><span>${label}</span></div><h2>${h}</h2>${parts.map(s=>elementR(s,p)).join('')}</section>`).join('')
+}
+function shortStory(p,r){
+ const [key,a,b]=glance[p.id]
+ return `<section class="longsec" id="quicklook"><div class="rubric">速读</div><h2>${key}</h2><p>${a}</p>${diagram(mapsR[p.id])}<p>${b}</p><div class="readingNote">${p.limit}</div>
+ <h3>哪一个问题值得细看？</h3><div class="topiclist">${r.sections.map(({label,h},k)=>`<button data-topic="${k}"><span>${label}</span><b>${h}</b><i>→</i></button>`).join('')}</div></section>`
+}
+function studies(p){
+ const id=p.id,q=p.quiz
+ return `<section class="endpaper" id="connect">
+ <div class="rubric">交叉阅读</div>
+ <div class="crossRead">
+ ${p.rel.map(j=>{const [headline]=contrasts[[id,j].sort((x,y)=>x-y).join('-')];return `<a href="#compare-${id}-${j}"><span>${papers[j-1].name}</span><b>${headline}</b><i>⇄</i></a>`}).join('')}</div>
+ <details class="after"><summary>如果把思路用在“谁来接手”上</summary><p>${relevance[id-1]}</p><p>${p.try}</p><a class="link" href="#handoff">改一改接手结果 →</a></details>
+ </section>
+ <section class="endpaper" id="quiz"><div class="row between"><div class="rubric">合上论文想一想</div><span class="mini">可跳过</span></div><h3>${q[0]}</h3>
+ <div class="choice">${q[1].map((s,i)=>`<button class="action" data-answer="${i}"><span class="letter">${'ABC'[i]}</span><span>${s}</span></button>`).join('')}</div>
+ <div class="feedback" id="feedback" aria-live="polite"></div><button class="link" data-do="reveal" id="reveal">直接看解析</button></section>
+ <section class="endpaper" id="sources"><div class="row between"><div class="rubric">原文与笔记</div><span class="tag">${p.status}</span></div>
+ <h3 class="engtitle" lang="en">${p.en}</h3><p>${p.where}</p><div class="links space">${p.links.map(x=>ext(...x)).join('')}</div>
+ <div class="readmore"><div class="row between"><label for="note"><b>读到这里，我想记下……</b></label><span class="caption" id="saveInfo">${writable?'自动保存在当前浏览器':'当前会话有效，可导出'}</span></div>
+ <textarea class="note" id="note" rows="4" placeholder="哪一点改变了我的理解？哪一组对照还没说服我？">${esc(state.notes[id])}</textarea></div>
+ </section>
+ <div class="nextbox"><div class="overline">接着想</div><p>${p.bridge}</p>
+ <div class="pagebuttons"><div class="row"><button id="complete" data-do="done" class="action"></button><a class="link" href="#compare-${id}-${p.rel[0]}">两篇对照</a></div><a class="primary" href="${id<8?'#p'+(id+1):'#handoff'}">${id<8?'下一篇　'+papers[id].nav:'试算接手者的价值'} →</a></div></div>`
+}
+function article(p){
+ const id=p.id,r=reads[id-1]
+ const topics=skim?[['quicklook','速读要点']]:r.sections.map((s,i)=>['topic'+i,s.label])
+ const navitems=topics.concat([['connect','对照'],['quiz','自测'],['sources','笔记']])
+ return `<div class="reader2">
+ <div class="row between"><div class="kicker"><span>第 ${p.day} 天　·　${pad(id)} / 08</span><i class="sep"></i><a class="axes" href="#map" title="查看三条研究线">${p.axis.replace('A','A 决策').replace('B','B 表征').replace('C','C 技能')}</a><i class="sep"></i><span class="meta">含原文约 ${p.min} 分钟</span></div><button id="bookmark" class="bookbtn" data-do="bookmark"></button></div>
+ <h1>${r.title}</h1><p class="lead">${skim?p.gist:r.deck}</p>
+ <div class="byline"><strong>${p.name}　${p.nameCN}</strong><span>${p.by}</span><span>${p.date}</span><span>${ext('原文',p.links[0][1])}</span></div>
+ <nav class="essayNav" aria-label="本篇导航"><div class="modeR" role="group" aria-label="阅读模式"><button data-mode="full" aria-pressed="${!skim}" id="full">精读</button><button data-mode="fast" aria-pressed="${skim}" id="quick">速读</button></div>
+ <div class="anchorR">${navitems.map(([a,b])=>`<button data-scroll="${a}">${b}</button>`).join('')}</div>
+ <button class="jumpnav" data-do="localnav" aria-label="打开本篇目录"><svg viewBox="0 0 20 20" width="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h2m2 0h12M2 10h2m2 0h12M2 15h2m2 0h12"/></svg></button>
+ </nav>
+ <article class="story">${skim?shortStory(p,r):longStory(p,r)}${studies(p)}</article></div>`
+}
+function outline(){
+ const n=el('drawer'),r=reads[current-1]
+ n.innerHTML=`<div class="dhead"><h2 id="dh">${papers[current-1].name} · 本篇目录</h2><button class="sq" data-do="close">关闭 ×</button></div><div class="dbody"><div class="topiclist">${r.sections.map(({label,h},k)=>`<button data-topic="${k}"><span>${label}</span><b>${h}</b><i>→</i></button>`).join('')}</div><div class="row space"><button class="action" data-jumpto="connect">交叉阅读</button><button class="action" data-jumpto="quiz">自测</button><button class="action" data-jumpto="sources">原文与笔记</button></div></div>`
+ n.setAttribute('aria-labelledby','dh');n.showModal();n.scrollTop=0
+}
+function refreshArticle(){
+ halt();fState.angle=0;main.innerHTML=article(papers[current-1])
+ if(!skim){initFeatures();showFig()}
+ bookButtons()
+}
+function switchMode(toQuick,focus){
+ if(el('drawer').open)el('drawer').close()
+ if(skim!==toQuick){
+  skim=toQuick
+  const footer=main.querySelector('footer')
+  refreshArticle()
+  if(footer)main.appendChild(footer)
+ }
+ if(focus)el(focus).scrollIntoView({behavior:'instant'})
+ else window.scrollTo(0,0)
+ markScroll()
+}
+
+
+const el=id=>document.getElementById(id),main=el('main'),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const ext=(name,url)=>`<a class="link" href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`
+const jumpLinks=ids=>'<div class="links jump">'+ids.map(i=>`<a href="#p${i}">${pad(i)}　${papers[i-1].name} →</a>`).join('')+'</div>'
+const key='wm-reader-icml-27-v1'
+let state={done:{},saved:{},notes:{},last:1,size:0,compact:false},writable=true,toastTimer,screenName='',current=1,leftId=1,rightId=2
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'));localStorage.setItem(key,JSON.stringify(state))}catch(e){writable=false}
+function persist(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){writable=false}}
+function flash(content){clearTimeout(toastTimer);el('toast').textContent=content;el('toast').style.display='block';toastTimer=setTimeout(()=>el('toast').style.display='none',2300)}
+const noteIds=()=>papers.filter(p=>(state.notes[p.id]||'').trim())
+function counters(){el('noteCount').textContent=noteIds().length?' · '+noteIds().length:''}
+function applySize(){document.documentElement.style.setProperty('--fs',[17,19,21][state.size]+'px')}
+function nav(){
+ const done=papers.filter(p=>state.done[p.id]).length,percent=done/8*100
+ const links=[['p'+state.last,'论文精读','paper'],['map','知识框架','map'],['compare-'+leftId+'-'+rightId,'两篇对照','compare'],['handoff','谁来接手','handoff'],['more','延伸阅读','more']]
+ el('global').innerHTML=links.map(([href,n,k])=>`<a href="#${href}" ${screenName===k?'class="current" aria-current="page"':''}>${n}</a>`).join('')
+ const before=el('side').scrollTop
+ el('side').innerHTML=`<div class="row between"><div class="eyebrow">七天精读</div><div class="mini mono">${done} / 8</div></div><div class="track"><i style="width:${percent}%"></i></div>
+ ${papers.map((p,i)=>(['一　从照片到决策','','','二　从状态到技能','','','三　跨越时间和空间',''][i]?`<div class="sideclass">${['一　从照片到决策','','','二　从状态到技能','','','三　跨越时间和空间',''][i]}</div>`:'')+`<a href="#p${p.id}" class="booklink ${current===p.id?'active':''}" ${current===p.id?'aria-current="page"':''}><span class="num">${state.done[p.id]?'<span class="done" aria-label="已读完">✓</span>':pad(p.id)}</span><div><strong>${p.nav}</strong><small>${p.name}</small></div>${state.saved[p.id]?'<span class="mark" aria-label="已收藏">◆</span>':''}</a>`).join('')}
+ <div class="sidefooter">${links.slice(1).map(([href,n,k])=>`<a href="#${href}" class="${screenName===k?'highlight':''}"><span>${n}</span><span>→</span></a>`).join('')}
+ <p>世界模型 · 专题阅读<br>从表征到行动　2026 年 12 月</p></div>`
+ el('side').scrollTop=before;counters()
+}
+const bookIcon=active=>`<svg aria-hidden="true" viewBox="0 0 20 21"><path fill="${active?'currentColor':'none'}" d="M4 3Q4 2 5 2H15Q16 2 16 3V18L10 14 4 18Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`
+function bookButtons(){
+ const st=!!state.saved[current],done=!!state.done[current]
+ el('bookmark').innerHTML=bookIcon(st)+(st?'已收藏':'收藏');el('bookmark').classList.toggle('active',st);el('bookmark').setAttribute('aria-pressed',String(st))
+ el('complete').textContent=done?'✓ 已读完 · 撤销':'标为已读';el('complete').setAttribute('aria-pressed',String(done))
+}
+const relevance=[
+ '把每种推法的预测终点作为交接状态。若真实终点的编码足以分辨谁能接住，预测的编码却分不出来，就值得检查多步误差。',
+ '把起点扰动、目标来源、候选生成方式分开。若只在某一类起点出现分歧，就要说清现象依赖哪种评测条件。',
+ '保留同一份候选集合，把结果表从每条动作一个分数改成每位接手者各一个分数。看这种变化是否会迫使第一名换人。',
+ '同一状态能同时对技能甲有利、对技能乙不利。用一串能力分数表示状态，恰好解释了为什么只看离目标多远可能不够。',
+ '它会把局面交还给原策略。再问一步，换一位接手者后，同一段纠偏动作究竟还会救回多少次，又会误伤多少次？',
+ '如果系统有权任选后续执行者，策略仲裁就是重要对照。若外部已指定接手者，当前能够改变的是交给它什么局面。',
+ '把动作和后续策略一起放进规划已有先例。可以更具体地问，固定后续执行者与剩余预算，只透露它的身份，收益有多大？',
+ '先用图上距离检验几何绕行能解释多少困难。若换接手者后偏好依然相反，再追究某个控制器独有的限制。'
+]
+function reveal(i){
+ const q=papers[current-1].quiz,ok=q[2]===i,all=i<0
+ document.querySelectorAll('[data-answer]').forEach((b,j)=>{b.classList.toggle('right',j===q[2]);b.classList.toggle('wrong',j===i&&!ok);b.setAttribute('aria-pressed',String(j===i))})
+ el('feedback').classList.toggle('miss',!ok&&!all)
+ el('feedback').innerHTML='<b>'+(all?'答案为 '+('ABC'[q[2]])+'。':ok?'答对了。':'看看 '+('ABC'[q[2]])+' 这一项。')+'</b> '+q[3];el('reveal').textContent='再想一次';el('reveal').dataset.do='retry'
+}
+
+const glossary=[
+ ['世界模型 · WM','给定现在和动作，预想之后会发生什么。把“推一下会怎样”交给它，把“应该往哪边推”留给决策。',1],
+ ['状态、观测与表征 · z','状态是足以描述接下来会发生什么的信息。相机拍到的是观测，模型从观测提取的一串数叫表征。单张照片通常看不全速度。',1],
+ ['联合嵌入预测架构 · JEPA','用编码器把输入和预测目标放到表示空间，训练模型预测目标的表示。在本文主线里，动作也是预测的条件。',1],
+ ['表征坍塌 · SIGReg','把每幅图都压成同一个数，预测会很容易，却分不出不同局面。SIGReg 用随机投影约束一批向量的分布，减少这种风险。',1],
+ ['潜空间 · latent space','每幅图变成一个向量后，就像被放到一张多维地图上。两个点贴得近，未必代表机器人容易从一个走到另一个。',8],
+ ['动作块与滚动预测 · rollout','把连续的几次动作当一个单位。预测出一个未来，再从预测结果继续往前猜，就得到一条想象轨迹。',1],
+ ['交叉熵方法 · CEM','先抽一批推法，按代价选出靠前的一小批，再围着它们抽。反复几轮，逐渐集中到看起来最好的推法。',1],
+ ['模型预测控制 · MPC','先在模型里想一段，只真的做其中一部分，重新观察后再规划。它规定什么时候重新决定，CEM 可以负责内部怎样找动作。',2],
+ ['行为克隆与模仿先验 · BC','从示范学会“看到这幅图应当怎么做”。可以直接出手，也可以拿它的答案当规划器的搜索起点。',2],
+ ['慢特征分析 · SFA','寻找随时间变化较慢的表征方向。推杆可能来回抖，物块的位置相对稳定。哪些变化该保留取决于具体任务。',2],
+ ['秩相关 · Spearman','比较两份名次表的顺序有多一致。正一表示完全同序，负一表示完全反序。相关高也可能排错第一名。',3],
+ ['成对比较与消融','配对指拿相同的起点分别测两个方法。消融指有意拿掉一个组件再比较，两者结合可以更清楚地查是哪步起作用。',5],
+ ['策略、控制器和技能 · policy','策略按观察到的状态选择动作。控制器是实际执行这条规则的系统。技能常指能反复使用的一段行为，在不同论文里也可能只指短动作的编码。',4],
+ ['技能价值 · V','给定当前局面和一套做事规则，估计之后能得到多少回报。只在一次成功记一分、没有折扣等条件下，它才可直接当成功概率。',4],
+ ['开环与闭环','开环提前写好一串动作。闭环每走到一个新状态就重新决定。偏离原计划后，两者可能产生完全不同的结果。',6],
+ ['子目标与分层规划','先确定一个较近的中间局面，再决定怎样走到那里。上层选路标，下层想动作，执行后的反馈决定要不要改路。',7],
+ ['几何时间跨度','每走一步都有相同概率决定切换。平均走五步也可能第一步就切换，因此要考虑很多潜在交接点。',7],
+ ['流形、近邻图与可达性','图像编码可能集中在一片弯曲区域。把相近样本连接起来，可以近似沿这片区域的距离。某个控制器能否真的走完，还需单独判断。',8],
+ ['评测环境 · PushT / TwoRoom','PushT 用圆盘把 T 形物块推向目标姿态。TwoRoom 有两个房间，墙和门让直线距离与实际路程不一致。',8],
+ ['评测套件 · LIBERO / OGBench','LIBERO 含多项机械臂操控任务。OGBench 用离线数据评测给定目标的控制能力。先看任务、输入、预算和成功判据，再读分数。',6],
+ ['世界动作模型 · WAM','常指联合处理行动与未来状态预测的模型，不同论文定义有差别。读时先分清动作由谁生成，未来由谁预测，最终由谁挑选。',2],
+ ['智能体 · Agentic','在此指能根据反馈在继续、换技能、重新规划之间做选择的系统。评估它要同时看成功率、延迟和选择成本。',6],
+ ['百分点与相对提升','从 40% 到 50%，绝对差是 10 个百分点，相对提升是 10 除以 40，即 25%。图中差值默认用百分点。',5]
+]
+function findTerms(v=''){
+ const res=glossary.filter(([k,n])=>(k+n).toLowerCase().includes(v.trim().toLowerCase()))
+ el('dictionary').innerHTML=res.map(([t,d,i])=>`<div class="entry"><h4>${t}</h4><p>${d}</p><a class="link" href="#p${i}">见 ${papers[i-1].name} →</a></div>`).join('')||'<p>还没有这个词，换个关键词试试。</p>'
+}
+function drawer(dict){
+ const n=el('drawer'),saved=papers.filter(p=>state.saved[p.id])
+ n.innerHTML=`<div class="dhead"><h2 id="dh">${dict?'查一个术语':'我的笔记与收藏'}</h2><button class="sq" data-do="close">关闭 ×</button></div><div class="dbody">${dict?'<input type="search" id="search" class="search" aria-label="搜索术语" placeholder="试试 JEPA、策略、表征…"><div id="dictionary"></div>':
+ `<div class="entry"><div class="row between"><h4>已收藏 · ${saved.length}</h4><button class="action" data-do="export">导出笔记和进度 ↓</button></div>${saved.length?jumpLinks(saved.map(p=>p.id)):'<p class="caption">在篇首点「收藏」，就能从这里快速返回。</p>'}</div>${noteIds().map(p=>`<div class="entry"><a href="#p${p.id}" class="highlight">${pad(p.id)}　${p.name} · ${p.nav} →</a><p class="noteview">${esc(state.notes[p.id])}</p></div>`).join('')||'<p>每篇结尾都有笔记框。试着写下你会向作者追问的一句话。</p>'}<p class="caption">${writable?'笔记和进度存放在本浏览器中。移动文件或更换浏览器前，建议先导出。':'本次只能暂存，请在关页前导出记录。'}</p>`}</div>`
+ n.setAttribute('aria-labelledby','dh');n.showModal();n.scrollTop=0
+ if(dict){findTerms();el('search').focus()}
+}
+function exportNotes(){
+ const contents=['# 世界模型研读室 · 阅读记录',...papers.map(p=>'## '+pad(p.id)+' '+p.name+' · '+p.title+'\n\n'+(state.done[p.id]?'已读完':'未标记读完')+(state.saved[p.id]?' · 已收藏':'')+'\n\n[原文]('+p.links[0][1]+')\n\n'+(state.notes[p.id]||''))].join('\n\n')
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([contents],{type:'text/markdown;charset=utf-8'}))
+ a.href=url;a.download='世界模型研读笔记.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+
+function route(){
+ halt();document.body.classList.remove('menuOpen');el('drawer').close();main.classList.remove('compact')
+ const id=location.hash.substr(1)||('p'+state.last),ids=id.match(/^compare-([1-8])-([1-8])$/)
+ screenName=['map','more','handoff'].includes(id)?id:ids||id==='compare'?'compare':'paper'
+ current=screenName==='paper'?(/^p[1-8]$/.test(id)?+id.slice(1):1):0
+ if(current){state.last=current;persist()}
+ if(ids&&ids[1]!==ids[2]){leftId=+ids[1];rightId=+ids[2]}
+ idx=0;frame=0;nav()
+ if(current){
+ refreshArticle()
+ }else if(screenName==='compare')main.innerHTML=comparePage(leftId,rightId)
+ else if(screenName==='handoff'){main.innerHTML=handoff();drawCase()}
+ else if(screenName==='map'){main.innerHTML=mapPage();flowView()}
+ else {main.innerHTML=morePage();furtherView()}
+ main.insertAdjacentHTML('beforeend','<footer class="foot row between"><span>世界模型研读室　·　中文导读　/　资料整理于 2026 年 12 月</span><button data-do="top">回到顶部 ↑</button></footer>')
+ document.title=main.querySelector('h1').textContent+' · 世界模型研读室'
+ window.scrollTo(0,0);markScroll()
+}
+function markScroll(){
+ if(!current)return
+ let active=skim?'quicklook':'topic0'
+ document.querySelectorAll('[data-scroll]').forEach(b=>{const s=el(b.dataset.scroll);if(s.offsetHeight&&s.getBoundingClientRect().top<=175)active=s.id})
+ document.querySelectorAll('[data-scroll]').forEach(b=>{
+  const now=b.dataset.scroll===active
+  if(now&&!b.classList.contains('on')){
+    const wrap=b.parentElement
+    if(b.offsetLeft<wrap.scrollLeft||b.offsetLeft+b.offsetWidth>wrap.scrollLeft+wrap.clientWidth)
+     wrap.scrollLeft=Math.max(0,b.offsetLeft-12)
+  }
+  b.classList.toggle('on',now)
+ })
+}
+const smooth=()=>reduced()?'instant':'smooth'
+function switchCompare(a,b){location.hash='compare-'+a+'-'+b}
+function refocus(q){const b=document.querySelector(q);if(b)b.focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(a){if(a.hash&&a.getAttribute('href').startsWith('#')){if(el('drawer').open)el('drawer').close();document.body.classList.remove('menuOpen');if(a.hash===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:smooth()})}}return}
+ const b=e.target.closest('button,[data-do]')
+ if(!b){if(e.target===el('drawer')){let r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}return}
+ const d=b.dataset,act=d.do
+ if(d.scroll){el(d.scroll).scrollIntoView({behavior:smooth()});return}
+ if(d.pick!=null){idx=+d.pick;frame=0;showFig();refocus('[data-pick="'+idx+'"]');return}
+ if(d.answer!=null)return reveal(+d.answer)
+ if(d.preset!=null){chooseCase(+d.preset);return}
+ if(d.cell){const [i,j]=d.cell.split('-').map(Number);mat[i][j]=1-mat[i][j];scenario=-1;drawCase();refocus('[data-cell="'+d.cell+'"]');return}
+ if(d.group!=null){group=+d.group;furtherView();refocus('[data-group="'+group+'"]');return}
+ if(d.flow!=null){flowIndex=+d.flow;flowView();refocus('[data-flow="'+flowIndex+'"]');return}
+ if(act==='menu')document.body.classList.toggle('menuOpen')
+ if(act==='top')window.scrollTo({top:0,behavior:smooth()})
+ if(act==='play')play()
+ if(act==='swap')switchCompare(rightId,leftId)
+ if(act==='add'||act==='sub'){if(act==='add'&&mat.length<4)mat.push([0,0]);else if(act==='sub'&&mat.length>2)mat.pop();scenario=-1;drawCase()}
+ if(act==='larger'){state.size=(state.size+1)%3;persist();applySize();flash(['标准字号','较大字号','大字号'][state.size])}
+ if(act==='bookmark'||act==='done'){
+ const prop=act==='done'?'done':'saved';state[prop][current]=!state[prop][current];persist();bookButtons();nav()
+ flash(prop==='done'?state.done[current]?'已更新阅读进度':'已撤销读完标记':state.saved[current]?'已加入收藏，可从笔记查看':'已取消收藏')}
+ if(act==='localnav'){outline();return}
+ if(d.topic!=null){switchMode(false,'topic'+d.topic);return}
+ if(d.jumpto){el('drawer').close();el(d.jumpto).scrollIntoView({behavior:'instant'});return}
+ if(d.mode){if((d.mode==='fast')!==skim)switchMode(!skim);return}
+ if(act==='reveal')reveal(-1)
+ if(act==='retry'){el('feedback').textContent='';el('reveal').dataset.do='reveal';el('reveal').textContent='直接看解析';document.querySelectorAll('[data-answer]').forEach(b=>{b.className='action';b.removeAttribute('aria-pressed')})}
+ if(act==='dict'||act==='notes')drawer(act==='dict')
+ if(act==='close')el('drawer').close()
+ if(act==='export')exportNotes()
+})
+document.addEventListener('input',e=>{
+ const t=e.target
+ if(t.id==='search')findTerms(t.value)
+ if(t.id==='note'){state.notes[current]=t.value;persist();counters();el('saveInfo').textContent=writable?'已保存在当前浏览器':'暂存于当前页面，可导出'}
+ if(t.id==='ratio'){weight=+t.value;updateGain()}
+ if(t.id==='scrub'){halt();frame=+t.value;updatePose(frame)}
+})
+document.addEventListener('change',e=>{
+ let t=e.target,a=+t.value
+ if(t.id==='comparea')switchCompare(a,a===rightId?leftId:rightId)
+ if(t.id==='compareb')switchCompare(a===leftId?rightId:leftId,a)
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(el('drawer').open){e.preventDefault();el('drawer').close()}else document.body.classList.remove('menuOpen')}})
+window.addEventListener('scroll',markScroll,{passive:true})
+window.addEventListener('hashchange',route)
+applySize();route()
+
+</script></body></html>

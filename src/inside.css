@@ -1,0 +1,13 @@
+
+.room-x{font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#153f42;background:#eef5ef;border:1px solid #ccdfd7;padding:19px 22px;margin:22px 0;border-radius:13px;text-align:left;overflow-wrap:anywhere}
+.room-x .x-title{font-size:12px;font-weight:720;letter-spacing:.08em;color:#1b7163;margin-bottom:8px}
+.room-x .x-row{display:flex;align-items:center;gap:14px}
+.room-x .x-row+.x-row{padding-top:14px;margin-top:12px;border-top:1px solid #c9dcd5}
+.room-x .x-main{flex:1;min-width:0}
+.room-x .x-main b{display:block;font-size:16px;line-height:1.55;margin:0 0 4px;color:#133944}
+.room-x .x-link,.room-x .x-pair{font:inherit;font-weight:650;color:#0b6a60;margin:0;border:0;background:transparent;cursor:pointer;display:inline-block;padding:5px 0 0;text-align:left}
+.room-x .x-pair{padding:6px 11px;white-space:nowrap;font-size:13px;border:1px solid #bad4cb;border-radius:9px}
+.room-x .x-link:hover,.room-x .x-pair:hover{text-decoration:underline}
+@media(max-width:520px){.room-x{padding:15px}.room-x .x-row{display:block}.room-x .x-pair{margin-top:5px}}
+@media print{.room-x{break-inside:avoid}}
+
